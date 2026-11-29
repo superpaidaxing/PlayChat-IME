@@ -103,6 +103,11 @@ std::string PickHttpsProxyFromWindowsList(const std::wstring &proxy_list)
 
 HINTERNET OpenWinHttpSession(const wchar_t *user_agent)
 {
+#ifdef PLAYCHAT_OFFLINE
+    (void)user_agent;
+    SetLastError(ERROR_NETWORK_UNREACHABLE);
+    return nullptr;
+#else
     const NetworkProxyConfig config = GetConfiguredNetworkProxy();
     const std::string custom = CustomServer(config);
     if (!custom.empty())
@@ -114,12 +119,20 @@ HINTERNET OpenWinHttpSession(const wchar_t *user_agent)
         return WinHttpOpen(user_agent, WINHTTP_ACCESS_TYPE_NO_PROXY, WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0);
     return WinHttpOpen(user_agent, WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY, WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS,
                        0);
+#endif
 }
 
 void ApplyToCurl(CURL *curl)
 {
     if (curl == nullptr)
         return;
+#ifdef PLAYCHAT_OFFLINE
+    // Keep the base product's online features from making requests even if an old config enables them.
+    curl_easy_setopt(curl, CURLOPT_PROTOCOLS_STR, "file");
+    curl_easy_setopt(curl, CURLOPT_REDIR_PROTOCOLS_STR, "file");
+    curl_easy_setopt(curl, CURLOPT_PROXY, "");
+    return;
+#endif
     const NetworkProxyConfig config = GetConfiguredNetworkProxy();
     std::string server = CustomServer(config);
     if (server.empty() && config.mode == "none")

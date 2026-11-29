@@ -868,6 +868,18 @@ STDAPI CMetasequoiaIME::OnTestKeyDown(ITfContext *pContext, WPARAM wParam, LPARA
     {
         return E_INVALIDARG;
     }
+    if (wParam == VK_RETURN)
+    {
+        const bool repeat = (static_cast<ULONG_PTR>(lParam) & (ULONG_PTR(1) << 30)) != 0;
+        if (!repeat)
+            _sentenceEnterHoldArmed =
+                _IsCompositionActiveForKeyGuard() || !_deferredKeyDowns.empty() || _hasDeferredKeyInFlight;
+        else if (_sentenceEnterHoldArmed)
+        {
+            *pIsEaten = TRUE;
+            return S_OK;
+        }
+    }
     if (IsSelfGeneratedSendInputExtraInfo(static_cast<ULONG_PTR>(GetMessageExtraInfo())))
     {
         _capsLockTestKeyDownPending = false;
@@ -1032,6 +1044,18 @@ STDAPI CMetasequoiaIME::OnKeyDown(ITfContext *pContext, WPARAM wParam, LPARAM lP
     if (pContext == nullptr || pIsEaten == nullptr)
     {
         return E_INVALIDARG;
+    }
+    if (wParam == VK_RETURN)
+    {
+        const bool repeat = (static_cast<ULONG_PTR>(lParam) & (ULONG_PTR(1) << 30)) != 0;
+        if (!repeat)
+            _sentenceEnterHoldArmed =
+                _IsCompositionActiveForKeyGuard() || !_deferredKeyDowns.empty() || _hasDeferredKeyInFlight;
+        else if (_sentenceEnterHoldArmed)
+        {
+            *pIsEaten = TRUE;
+            return S_OK;
+        }
     }
     if (IsSelfGeneratedSendInputExtraInfo(static_cast<ULONG_PTR>(GetMessageExtraInfo())))
     {
@@ -1371,6 +1395,14 @@ CMetasequoiaIME::KeyDownDispatchResult CMetasequoiaIME::_DispatchKeyDown(
         Global::Keycode = code;
         Global::wch = wch;
         Global::ModifiersDown = capturedModifiers;
+        if (code == VK_ESCAPE && KeystrokeState.Function == FUNCTION_SERVER_CANDIDATE_KEY &&
+            _pCompositionProcessorEngine->GetVirtualKeyLength() != 0)
+        {
+            if (_msgWndHandle && SupportsSentenceDraftCancelSpelling())
+                Global::ModifiersDown |= FanyImePipeFlags::SentenceDraftCancelSpelling;
+            else
+                KeystrokeState.Function = FUNCTION_CANCEL;
+        }
         if (KeystrokeState.Function == FUNCTION_SERVER_COMPOSITION_REWRITE)
         {
             // Same re-check as the horizontal arrows below: the flag is what makes the Server answer this key with
@@ -1440,9 +1472,12 @@ CMetasequoiaIME::KeyDownDispatchResult CMetasequoiaIME::_DispatchKeyDown(
                                 L"", KeyEventPayloadWriteMask(includeCaretAnchor));
 
         PerfTimer sendKeyEventTimer;
+        const auto keySendCounter = TsfPlayChatTimingCounter();
         const KeyEventSendResult sendResult = SendKeyEventToUIProcess(
             &requestId,
             sendInputStateAction ? static_cast<unsigned>(FanyImeInputStateShortcuts::Action::EnglishCandidates) : 0);
+        if (keySendCounter != 0 && IsDeliveredServerRequestId(requestId))
+            DebugTsfPlayChatTiming(L"key-send", requestId, 0, keySendCounter, S_OK);
         if (KeystrokeState.Function == FUNCTION_TOGGLE_ENGLISH_CANDIDATES)
             KeystrokeState.Function = FUNCTION_CANCEL;
         if (KeystrokeState.Function == FUNCTION_TOGGLE_CHARACTER_SET)

@@ -46,7 +46,8 @@ int main()
            FanyImeProtocol::TemporaryJapaneseLongVowel) == 0);
     CHECK(FanyImeWorkerReplyType::TemporaryJapanesePolicyChanged == 36);
     CHECK(FanyImeWorkerReplyType::UpdateInstallerReady == 40);
-    CHECK(FanyImeWorkerReplyType::MaxKnown == FanyImeWorkerReplyType::DirectHelpcodeEndTriggerChanged);
+    CHECK(FanyImeWorkerReplyType::SentenceTranslationReady == 42);
+    CHECK(FanyImeWorkerReplyType::MaxKnown == FanyImeWorkerReplyType::SentenceTranslationReady);
     for (wchar_t payload = L'0'; payload <= L'3'; ++payload)
     {
         CHECK(FanyImeTemporaryJapanese::IsValidPayload(payload));
@@ -130,7 +131,8 @@ int main()
           0); // old client/new server
     CHECK(FanyImeReplyType::CompositionRestored == 14);
     CHECK(FanyImeReplyType::TrilingualCycle == 15);
-    CHECK(FanyImeReplyType::MaxKnown == FanyImeReplyType::TrilingualCycle);
+    CHECK(FanyImeReplyType::SentenceDraft == 16);
+    CHECK(FanyImeReplyType::MaxKnown == FanyImeReplyType::SentenceDraft);
     CHECK(FanyImeReplyType::TransportUnavailable > FanyImeReplyType::MaxKnown);
 
     const auto cycleCapabilities = FanyImeProtocol::Capabilities | FanyImeProtocol::TrilingualCycle;
@@ -245,7 +247,8 @@ int main()
     CHECK(FanyImeWorkerReplyType::HorizontalArrowSelectionChanged == 39);
     CHECK(FanyImeWorkerReplyType::UpdateInstallerReady == 40);
     CHECK(FanyImeWorkerReplyType::DirectHelpcodeEndTriggerChanged == 41);
-    CHECK(FanyImeWorkerReplyType::MaxKnown == FanyImeWorkerReplyType::DirectHelpcodeEndTriggerChanged);
+    CHECK(FanyImeWorkerReplyType::SentenceTranslationReady == 42);
+    CHECK(FanyImeWorkerReplyType::MaxKnown == FanyImeWorkerReplyType::SentenceTranslationReady);
     // EnumerationCommaKeysChanged 的载荷：\ 和 / 各一位，两个都没勾按只有 \ 发。
     CHECK(FanyImeEnumerationComma::PayloadFor(true, false) == L'1' &&
           FanyImeEnumerationComma::PayloadFor(false, true) == L'2' &&

@@ -57,8 +57,8 @@ inline HANDLE toTsfWorkerThreadPipeThread = NULL;
 // Events from server to tsf
 //
 inline const std::vector<std::wstring> FANY_IME_EVENT_PIPE_ARRAY = {
-    L"FanyImeTimeToWritePipeEvent",   // Event sent to thread that used to send pipe data to tsf
-    L"FanyImeCancelToWritePipeEvent", // Event sent to thread that used to cancel sending pipe data to tsf
+    L"PlayChatImeTimeToWritePipeEvent",   // Event sent to thread that used to send pipe data to tsf
+    L"PlayChatImeCancelToWritePipeEvent", // Event sent to thread that used to cancel sending pipe data to tsf
 };
 
 //
@@ -126,6 +126,7 @@ uint64_t RegisterToTsfPipeClient(uint64_t client_id, HANDLE pipe);
 // optional CompositionRestore capability. Server-to-client replies that older
 // DLLs would reject must be gated on it.
 bool ClientNegotiatedCompositionRestore(uint64_t client_id);
+bool ClientNegotiatedSentenceDraftCancelSpelling(uint64_t client_id);
 // True only for a versioned client that advertised CaretStateIndicator, i.e.
 // its character-set shortcut KeyEvent carries a caret anchor in point[].
 bool ClientNegotiatedCaretStateIndicator(uint64_t client_id);

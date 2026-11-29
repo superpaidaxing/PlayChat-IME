@@ -1,0 +1,86 @@
+name: PlayChat private Windows build
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: playchat-build
+  cancel-in-progress: false
+env:
+  VCPKG_MAX_CONCURRENCY: 2
+  CMAKE_BUILD_PARALLEL_LEVEL: 2
+jobs:
+  tsf:
+    runs-on: windows-2025
+    timeout-minutes: 35
+    strategy:
+      max-parallel: 2
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x64
+            triplet: x64-windows-static
+          - arch: Win32
+            triplet: x86-windows-static
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          submodules: recursive
+          persist-credentials: false
+      - uses: ./.github/actions/vcpkg-cache
+        id: deps
+        with:
+          scope: playchat-tip-${{ matrix.triplet }}
+      - name: Configure TSF
+        shell: pwsh
+        run: cmake -S windows -B windows/build -A ${{ matrix.arch }} -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake" -DVCPKG_TARGET_TRIPLET=${{ matrix.triplet }}
+      - name: Build TSF
+        run: cmake --build windows/build --config Release --parallel 2
+      - name: Test TSF contracts and policies
+        run: ctest --no-tests=error --test-dir windows/build -C Release --output-on-failure
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        if: always() && steps.deps.outputs.matched-key != format('{0}-complete', steps.deps.outputs.key)
+        with:
+          path: ${{ steps.deps.outputs.path }}
+          key: ${{ steps.deps.outputs.key }}-complete
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: tsf-${{ matrix.arch }}
+          path: windows/build/Release/*
+          retention-days: 7
+  server:
+    runs-on: windows-2025
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          submodules: recursive
+          persist-credentials: false
+      - uses: ./.github/actions/vcpkg-cache
+        id: deps
+        with:
+          scope: playchat-server
+      - uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756
+      - name: Install Boost
+        shell: pwsh
+        run: ./scripts/ci/install-boost.ps1
+      - name: Configure Server
+        shell: pwsh
+        run: cmake -S server -B server/build-release -G "Ninja Multi-Config" -DCMAKE_TOOLCHAIN_FILE="$env:VCPKG_INSTALLATION_ROOT/scripts/buildsystems/vcpkg.cmake" -DVCPKG_TARGET_TRIPLET=x64-windows
+      - name: Build Server and tests
+        run: cmake --build server/build-release --config Release --parallel 2
+      - name: Test with locked dictionaries
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: ./scripts/ci/test-server.ps1 -ServerRoot server -StagingRoot "$env:RUNNER_TEMP/product-data" -BuildDir build-release
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9
+        if: always() && steps.deps.outputs.matched-key != format('{0}-complete', steps.deps.outputs.key)
+        with:
+          path: ${{ steps.deps.outputs.path }}
+          key: ${{ steps.deps.outputs.key }}-complete
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: server
+          path: server/build-release/bin/Release/*
+          retention-days: 7

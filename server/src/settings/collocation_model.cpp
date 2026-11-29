@@ -231,7 +231,7 @@ bool HasMirror(const CatalogEntry &entry)
 bool ProbeRemoteIdentity(const wchar_t *host, const wchar_t *path, const wchar_t *method, const wchar_t *range,
                          std::string &source, RemoteIdentity &identity)
 {
-    HINTERNET session = NetworkProxy::OpenWinHttpSession(L"MetasequoiaImeServer/1.0");
+    HINTERNET session = NetworkProxy::OpenWinHttpSession(L"PlayChatImeServer/1.0");
     if (session == nullptr)
         return false;
     // 探测必须短：它跑在设置进程的后台线程里，但一次挂住会拖慢「打开设置即可见更新」。
@@ -415,7 +415,7 @@ void DownloadThread(CatalogEntry entry, bool replacing)
     std::string failure;
     bool failure_stalled = false;
 
-    HINTERNET session = NetworkProxy::OpenWinHttpSession(L"MetasequoiaImeServer/1.0");
+    HINTERNET session = NetworkProxy::OpenWinHttpSession(L"PlayChatImeServer/1.0");
     if (session == nullptr)
     {
         SetState(model_id, DownloadState::Error, 0, "无法初始化网络");

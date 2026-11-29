@@ -22,7 +22,7 @@ param(
 #     run-settings.cmd               双击即可运行，帮你设好数据目录
 #     README.txt                     说明它是什么、不能做什么
 #
-# 数据目录用 run-settings.cmd 里的 METASEQUOIA_IME_DATA_DIR 指向包内的 data\，不碰注册表，
+# 数据目录用 run-settings.cmd 里的 PLAYCHAT_IME_DATA_DIR 指向包内的 data\，不碰注册表，
 # 也不碰 %LOCALAPPDATA% 里已安装版本的配置。删掉整个目录就是卸载。
 
 $ErrorActionPreference = 'Stop'
@@ -102,11 +102,11 @@ set "METASEQUOIA_IME_SETTINGS_INSTANCE=portable"
 rem Default the data directory to the copy inside this folder. Assign it outside the if-block
 rem on purpose: cmd expands the whole block when it parses it, so a set inside is easy to get
 rem wrong later.
-set "METASEQUOIA_IME_DATA_DIR=%~dp0data"
+set "PLAYCHAT_IME_DATA_DIR=%~dp0data"
 if /I "%~1"=="live" (
     rem Must clear the inherited value: a developer shell usually sets this to a test profile,
     rem and leaving it would send live mode to that profile instead of the installed one.
-    set "METASEQUOIA_IME_DATA_DIR="
+    set "PLAYCHAT_IME_DATA_DIR="
     echo Using the installed data directory. Changes are written to it.
 ) else (
     echo Using the isolated data directory inside this folder.

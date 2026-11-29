@@ -1,0 +1,112 @@
+# PlayChat built-in Dota 2 phrasebook: exact short messages (punctuation and spaces ignored).
+# Players can add their own lines in %LOCALAPPDATA%\PlayChatIME\data\playchat-phrases.tsv (same format, wins over this file).
+# 中文<TAB>English
+撤	back
+撤退	back
+快撤	back now
+撤撤撤	back back back
+回	back
+推	push
+推塔	push tower
+推中	push mid
+推上	push top
+推下	push bot
+上	go
+冲	go
+打	fight
+别打	don't fight
+先别打	don't fight yet
+开	engage
+开团	engage
+别开	don't engage
+先别开	don't engage yet
+等我	wait for me
+等等我	wait for me
+等我一下	wait for me
+等人	wait for everyone
+等大	wait for ult
+等我大	wait for my ult
+我没大	no ult
+我有大	I have ult
+我大好了	my ult is ready
+我没买活	no bb
+我有买活	I have bb
+我没蓝	no mana
+我没TP	no tp
+我没tp	no tp
+小心	care
+注意	care
+小心点	be careful
+miss	mia
+人不见了	mia
+中路不见了	mid mia
+上路不见了	top mia
+下路不见了	bot mia
+打盾	rosh
+打肉山	rosh
+去打盾	go rosh
+打盾吗	rosh?
+要不要打盾	rosh?
+有人打盾	they're taking rosh
+集合	group up
+抱团	group up
+集合推	group and push
+守家	def
+守高	def hg
+回防	def base
+上高	push hg
+别上高	don't go hg
+插眼	ward
+买眼	buy wards
+买真眼	buy sentry
+需要真眼	need sentry
+带粉	bring dust
+开雾	smoke
+开雾抓人	smoke gank
+来抓	gank
+来中路	come mid
+来上路	come top
+来下路	come bot
+支援	help
+救我	help me
+快来	come fast
+谢谢	thanks
+谢了	thx
+抱歉	sorry
+对不起	sorry
+我的锅	my bad
+没事	np
+没关系	np
+打得好	wp
+好球	nice
+漂亮	nice
+稳住	stay calm
+别吵了	stop arguing
+别骂了	stop flaming
+加油	let's go
+能赢	we can win
+还能打	we can still win
+投吧	gg
+gg	gg
+GG	gg
+暂停	pause pls
+暂停一下	pause pls
+我掉线了	I dc'd
+掉线了	dc
+卡了	lag
+好卡	so laggy
+继续	unpause
+可以继续了	ready to unpause
+好的	ok
+好	ok
+收到	ok
+明白	got it
+可以	ok
+行	ok
+不行	no
+等一下	wait
+稍等	wait a sec
+在哪	where?
+你在哪	where are you?
+什么情况	what happened?
+怎么了	what's wrong?

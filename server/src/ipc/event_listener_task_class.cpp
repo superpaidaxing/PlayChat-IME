@@ -25,6 +25,7 @@ TaskClass ClassifyTask(TaskType type)
     case TaskType::ClientDeactivated:
     case TaskType::ClientSuspended:
     case TaskType::StatusSnapshot:
+    case TaskType::AcknowledgeSentenceTranslation:
     case TaskType::IMESwitch:
     case TaskType::PuncSwitch:
     case TaskType::DoubleSingleByteSwitch:
@@ -50,6 +51,7 @@ TaskClass ClassifyTask(TaskType type)
 
     // 后台算完的富化结果：晚一轮就可能随下一次按键失效，但绝不能挡住下一次按键。
     case TaskType::ApplyCloudCandidate:
+    case TaskType::ApplySentenceTranslation:
     case TaskType::ApplyAiCandidate:
     case TaskType::ApplyEnglishCandidates:
     case TaskType::ApplyCandidateTranslations:

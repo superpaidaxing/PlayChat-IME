@@ -37,7 +37,7 @@
 #define MyWatchdogTaskName "Metasequoia IME Watchdog"
 #define MyReplayName   "MetasequoiaImeDictionaryReplay.exe"
 #define MyDictionaryBuildName "MetasequoiaImeDictionaryBuild.exe"
-; 与 windows\src\IME\MetasequoiaIME.cpp 的 SERVER_LAUNCH_MUTEX_NAME 是同一个名字（installer/tests/package-files.ps1 核对）。
+; 与 windows\src\IME\PlayChatIME.cpp 的 SERVER_LAUNCH_MUTEX_NAME 是同一个名字（installer/tests/package-files.ps1 核对）。
 #define MyServerLaunchMutex "Local\MetasequoiaImeServer.Launch"
 #define MyVersionDirBase "msime_v" + MyAppVersion
 #define MySourceRoot   "."
@@ -48,8 +48,8 @@
 ; ApplyPathRedirRulesForCurrentProcess 是 Inno Setup 7 的 support function，
 ; windows-2025 runner 的 6.7.1 没有它，不加 #if Ver 判断 ISCC 直接报 Unknown identifier
 ; （#925 引入后第一次在 hosted runner 上编安装包就炸了，见 installer/README.md）。
-#define MyTsfRoot64    "{sys}\IME\MetasequoiaIME"
-#define MyTsfRoot32    "{syswow64}\IME\MetasequoiaIME"
+#define MyTsfRoot64    "{sys}\IME\PlayChatIME"
+#define MyTsfRoot32    "{syswow64}\IME\PlayChatIME"
 #ifdef LightPackage
 #define MyOutputSuffix "_light"
 #else
@@ -57,11 +57,11 @@
 #endif
 
 [Setup]
-AppId={{A7C3E91F-4B2D-4E8A-9F1C-6D5E8B0A2C4D}
+AppId={{21f5e1db-cc40-51ea-862b-524120da073f}
 AppName={#MyAppName}
 AppVersion={#MyAppVersion}
 AppPublisher={#MyAppPublisher}
-DefaultDirName={autopf}\metasequoiaime
+DefaultDirName={autopf}\playchatime
 DefaultGroupName={#MyAppName}
 DisableDirPage=yes
 ; DisableDirPage=yes 时就绪页默认不显示目标目录，显式打开以便用户确认装到哪。
@@ -194,18 +194,18 @@ Name: "{group}\{#MyAppName}"; \
 Name: "{group}\卸载 {#MyAppName}"; Filename: "{uninstallexe}"
 
 [Registry]
-Root: HKLM; Subkey: "Software\Metasequoia\MetasequoiaIME"; \
+Root: HKLM; Subkey: "Software\PlayChat\PlayChatIME"; \
     ValueType: string; ValueName: "VersionDir"; ValueData: "{code:GetVersionDir}"; \
     Flags: uninsdeletevalue
-Root: HKLM; Subkey: "Software\Metasequoia\MetasequoiaIME"; \
+Root: HKLM; Subkey: "Software\PlayChat\PlayChatIME"; \
     ValueType: string; ValueName: "ServerPath"; \
     ValueData: "{commonpf64}\metasequoiaime\server\{#MyAppExeName}"; \
     Flags: uninsdeletevalue
 ; 用户数据目录的唯一权威来源。Server、TSF DLL 和引擎都按
-; METASEQUOIA_IME_DATA_DIR → 这个键 → %LOCALAPPDATA%\metasequoiaime 的顺序解析；
+; PLAYCHAT_IME_DATA_DIR → 这个键 → %LOCALAPPDATA%\metasequoiaime 的顺序解析；
 ; 32 位 TSF DLL 用 KEY_WOW64_64KEY 读，所以这里必须写在 64 位视图里
 ; （ArchitecturesInstallIn64BitMode 已经保证了这一点）。
-Root: HKLM; Subkey: "Software\Metasequoia\MetasequoiaIME"; \
+Root: HKLM; Subkey: "Software\PlayChat\PlayChatIME"; \
     ValueType: string; ValueName: "DataDir"; ValueData: "{code:GetDataDir}"; \
     Flags: uninsdeletevalue
 
@@ -359,7 +359,7 @@ begin
     if
       RegQueryStringValue(
         HKLM,
-        'Software\Metasequoia\MetasequoiaIME',
+        'Software\PlayChat\PlayChatIME',
         'DataDir',
         Recorded
       ) and (Trim(Recorded) <> '')
@@ -965,7 +965,7 @@ function InitializeUninstall(): Boolean;
 begin
   RegQueryStringValue(
     HKLM,
-    'Software\Metasequoia\MetasequoiaIME',
+    'Software\PlayChat\PlayChatIME',
     'VersionDir',
     VersionDirName
   );
@@ -1890,7 +1890,7 @@ begin
   if RegQueryStringValue(HKCU, 'Control Panel\International\User Profile',
     'InputMethodOverride', OverrideId) and
     (CompareText(OverrideId,
-      '0804:{E3062E9A-D834-4637-8958-ED8CFA427D01}{4D59B1B4-D503-44AE-9259-BAD9BB2778AB}') = 0) then
+      '0804:{adf79c1c-4bfb-52eb-9636-606978b96b31}{9856b2e5-8d1e-58b3-9c7b-2757158eb039}') = 0) then
     RegDeleteValue(HKCU, 'Control Panel\International\User Profile',
       'InputMethodOverride');
 end;
@@ -1902,7 +1902,7 @@ begin
     ClearOurInputMethodOverride;
     { 设置页「游戏兼容」记下的登记名称。升级时要留着（TSF DLL 注册时读它），卸载时不能留：
       否则日后重装会悄悄沿用别名。}
-    RegDeleteValue(HKLM, 'Software\Metasequoia\MetasequoiaIME', 'GameCompatProfileName');
+    RegDeleteValue(HKLM, 'Software\PlayChat\PlayChatIME', 'GameCompatProfileName');
     DeleteWatchdogLogonTask;
     RegDeleteValue(
       HKLM,

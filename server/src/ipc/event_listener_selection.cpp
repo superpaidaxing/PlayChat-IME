@@ -315,6 +315,16 @@ void ProcessSelectionKey(UINT keycode, uint64_t client_id, uint64_t activation_e
 
     if (is_valid_selection)
     {
+        const auto segment = string_to_wstring(GlobalIme::composition.creating_word.prefix_text + curWordItem.word);
+        const bool punctuation = keycode != 0 && PlayChat::IsSentencePunctuation(Global::Wch);
+        if (!PlayChat::IsSingleLine(segment) ||
+            !PlayChat::CanStageGameSegment(g_sentence_draft.text().size(), segment.size(), punctuation))
+        {
+            // Reject before select_candidate/reset_state: the unconfirmed spelling must remain editable.
+            Global::MsgTypeToTsf = FanyImeReplyType::SentenceDraft;
+            Global::candidate_ui.selected_text = SentenceDraftPayload();
+            return;
+        }
         // Capture ranking keys before reset_state()/composition advance clears the
         // input sequence. CandidateDatabaseKey() consults get_pinyin_sequence(),
         // and for single-code lists (e.g. "n") it must keep item.pinyin ("na"/"nv")

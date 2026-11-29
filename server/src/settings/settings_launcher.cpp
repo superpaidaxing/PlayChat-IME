@@ -7,10 +7,10 @@
 
 namespace
 {
-constexpr wchar_t kSettingsWindowClass[] = L"MetasequoiaImeSettingsWindow";
-constexpr wchar_t kEmojiPanelWindowClass[] = L"msimeui.EmojiPanel";
-constexpr wchar_t kKeyboardPanelWindowClass[] = L"msimeui.KeyboardDemo";
-constexpr wchar_t kHandwritingPanelWindowClass[] = L"msimeui.HandwritingDemo";
+constexpr wchar_t kSettingsWindowClass[] = L"PlayChatImeSettingsWindow";
+constexpr wchar_t kEmojiPanelWindowClass[] = L"PlayChat.EmojiPanel";
+constexpr wchar_t kKeyboardPanelWindowClass[] = L"PlayChat.KeyboardPanel";
+constexpr wchar_t kHandwritingPanelWindowClass[] = L"PlayChat.HandwritingPanel";
 constexpr UINT kActivateSettings = WM_APP + 1;
 constexpr UINT kOpenSettingsAbout = WM_APP + 2;
 constexpr UINT kQuitSettings = WM_APP + 5;
@@ -63,7 +63,7 @@ bool OpenSettingsApplication()
     if (const HWND existing_window = FindWindowW(kSettingsWindowClass, nullptr))
         return ActivateSettingsWindow(existing_window, kActivateSettings);
 
-    return OpenSiblingApplication(L"MetasequoiaImeSettings.exe", nullptr);
+    return OpenSiblingApplication(L"PlayChatImeSettings.exe", nullptr);
 }
 
 // 打开设置并停在某一页：已在运行就投对应消息，否则带参数启动（参数与消息由 settings_app.cpp 解释）。
@@ -79,7 +79,7 @@ static bool OpenSettingsSection(UINT message, const wchar_t *argument)
     module_path.resize(length);
 
     const std::filesystem::path application_path =
-        std::filesystem::path(module_path).parent_path() / L"MetasequoiaImeSettings.exe";
+        std::filesystem::path(module_path).parent_path() / L"PlayChatImeSettings.exe";
     const HINSTANCE result = ShellExecuteW(nullptr, L"open", application_path.c_str(), argument,
                                            application_path.parent_path().c_str(), SW_SHOWNORMAL);
     return reinterpret_cast<INT_PTR>(result) > 32;
@@ -105,7 +105,7 @@ bool CloseSettingsApplication()
 
 bool OpenEmojiPanelApplication()
 {
-    return OpenSiblingApplication(L"MetasequoiaImeEmojiPanel.exe", kEmojiPanelWindowClass);
+    return OpenSiblingApplication(L"PlayChatImeEmojiPanel.exe", kEmojiPanelWindowClass);
 }
 
 bool CloseEmojiPanelApplication()
@@ -115,7 +115,7 @@ bool CloseEmojiPanelApplication()
 
 bool OpenKeyboardPanelApplication()
 {
-    return OpenSiblingApplication(L"MetasequoiaImeKeyboardPanel.exe", kKeyboardPanelWindowClass);
+    return OpenSiblingApplication(L"PlayChatImeKeyboardPanel.exe", kKeyboardPanelWindowClass);
 }
 
 bool CloseKeyboardPanelApplication()
@@ -125,7 +125,7 @@ bool CloseKeyboardPanelApplication()
 
 bool OpenHandwritingPanelApplication()
 {
-    return OpenSiblingApplication(L"MetasequoiaImeHandwritingPanel.exe", kHandwritingPanelWindowClass);
+    return OpenSiblingApplication(L"PlayChatImeHandwritingPanel.exe", kHandwritingPanelWindowClass);
 }
 
 bool CloseHandwritingPanelApplication()

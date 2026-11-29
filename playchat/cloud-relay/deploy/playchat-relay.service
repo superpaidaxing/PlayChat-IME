@@ -1,0 +1,26 @@
+[Unit]
+Description=PlayChat IME cloud translation relay (MiniMax)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=playchat
+Group=playchat
+EnvironmentFile=/etc/playchat-relay/env
+Environment=PLAYCHAT_LOG_DIR=/var/lib/playchat-relay
+WorkingDirectory=/srv/playchat-relay/current
+ExecStart=/usr/local/bin/node /srv/playchat-relay/current/relay.mjs
+Restart=on-failure
+RestartSec=3
+MemoryMax=128M
+CPUQuota=50%
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/var/lib/playchat-relay
+StateDirectory=playchat-relay
+StateDirectoryMode=0700
+
+[Install]
+WantedBy=multi-user.target

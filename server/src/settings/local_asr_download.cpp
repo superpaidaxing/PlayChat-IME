@@ -436,7 +436,7 @@ std::vector<Task> MissingComponents(const ModelEntry &model)
 bool DownloadFile(const RemoteFile &file, const fs::path &destination,
                   const std::function<void(long long received)> &on_progress, std::string &error)
 {
-    HINTERNET session = NetworkProxy::OpenWinHttpSession(L"MetasequoiaImeSettings/1.0");
+    HINTERNET session = NetworkProxy::OpenWinHttpSession(L"PlayChatImeSettings/1.0");
     if (session == nullptr)
     {
         error = "无法初始化网络";

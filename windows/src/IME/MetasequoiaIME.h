@@ -55,6 +55,7 @@ const DWORD WM_AsyncCycleInputMode = WM_USER + 29;
 const DWORD WM_SyncCapsLockPunctuation = WM_USER + 30;
 const DWORD WM_ApplyUiLessCandidates = WM_USER + 31;
 const DWORD WM_ApplyCapsLockEdge = WM_USER + 32;
+const DWORD WM_CommitSentenceTranslation = WM_USER + 33;
 constexpr ULONG_PTR SMART_PUNCTUATION_SENDINPUT_EXTRA_INFO = 0x4D535050u;
 constexpr ULONG_PTR PAIRED_PUNCTUATION_SENDINPUT_EXTRA_INFO = 0x4D535051u;
 // Synthetic input that this tip generates carries a marker meaning "this tip
@@ -314,6 +315,7 @@ class CMetasequoiaIME : public ITfTextInputProcessorEx,
     // Applies a Server-driven composition rebuild carried by an asynchronous
     // candidate-key request. The payload is the ordinary creating-word frame.
     HRESULT _HandleApplyCompositionRestore(TfEditCookie ec, _In_ ITfContext *pContext, const std::wstring &payload);
+    HRESULT _HandleCommitSentenceTranslation(TfEditCookie ec, _In_ ITfContext *pContext, const std::wstring &payload);
     HRESULT _HandleCompositionDelete(TfEditCookie ec, _In_ ITfContext *pContext, uint64_t requestId);
     HRESULT _HandleCompositionArrowKey(TfEditCookie ec, _In_ ITfContext *pContext, KEYSTROKE_FUNCTION keyFunction,
                                        uint64_t requestId = FANY_IME_NO_REQUEST_ID);
@@ -980,6 +982,7 @@ class CMetasequoiaIME : public ITfTextInputProcessorEx,
     std::wstring _deferredProjectedRawInput;
     size_t _deferredProjectedCaret;
     bool _deferredProjectedCandidateActive;
+    bool _deferredProjectedSentenceActive = false;
     uint64_t _deferredKeyFocusGeneration;
     bool _deferredKeyDrainPosted;
     bool _serverUnavailableFallbackActive;
@@ -993,6 +996,7 @@ class CMetasequoiaIME : public ITfTextInputProcessorEx,
     // ITfThreadMgrEventSink::OnSetFocus: Chromium swaps its document manager on
     // almost every edit, which would disarm the guard mid-hold.
     bool _backspaceHoldArmed;
+    bool _sentenceEnterHoldArmed = false;
     DWORD _capsLockTestKeyDownMessageTime;
     bool _capsLockTestKeyDownPending;
 

@@ -187,7 +187,7 @@ Attempt FetchOnce(const std::string &url, const std::filesystem::path &target, C
     }
 
     // 与其它联网路径一致地走用户配置的代理，不在调用点各自 WinHttpOpen。
-    HINTERNET session = NetworkProxy::OpenWinHttpSession(L"MetasequoiaImeSettings/1.0");
+    HINTERNET session = NetworkProxy::OpenWinHttpSession(L"PlayChatImeSettings/1.0");
     if (!session)
     {
         attempt.message = "无法建立网络会话";

@@ -50,7 +50,7 @@ void StartWatchdogIfNeeded(const char *command_line)
     const size_t separator = watchdog_path.find_last_of(L"\\/");
     if (separator == std::wstring::npos)
         return;
-    watchdog_path.replace(separator + 1, std::wstring::npos, L"MetasequoiaImeWatchdog.exe");
+    watchdog_path.replace(separator + 1, std::wstring::npos, L"PlayChatImeWatchdog.exe");
     if (GetFileAttributesW(watchdog_path.c_str()) == INVALID_FILE_ATTRIBUTES)
         return;
 
@@ -93,7 +93,7 @@ int CALLBACK WinMain(_In_ HINSTANCE hInstance, _In_ HINSTANCE /*hPrevInstance*/,
                      _In_ int /*nCmdShow*/)
 {
     const bool pipe_probe = IsPipeProbe(lpCmdLine);
-    CommonUtils::SingleInstanceGuard single_instance(L"Local\\MetasequoiaImeServer_SingleInstance");
+    CommonUtils::SingleInstanceGuard single_instance(L"Local\\PlayChatImeServer_SingleInstance");
     if (!single_instance.is_valid())
     {
         (void)0;

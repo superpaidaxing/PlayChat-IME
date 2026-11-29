@@ -144,7 +144,7 @@ void ModelDownloader::DownloadThread()
         return;
     }
 
-    HINTERNET session = NetworkProxy::OpenWinHttpSession(L"MetasequoiaImeServer/1.0");
+    HINTERNET session = NetworkProxy::OpenWinHttpSession(L"PlayChatImeServer/1.0");
     if (session == nullptr)
     {
         SetState(State::Error, 0, "无法初始化网络");

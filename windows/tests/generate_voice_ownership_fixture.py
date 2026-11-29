@@ -11,7 +11,8 @@ generated = "// Generated from production voice ownership paths; do not edit.\n"
 for path, names in (
     (composition, ("_AddComposingAndChar", "_AddCharAndFinalize", "_InsertTextToComposition",
                    "_SetCompositionTextAndSelection")),
-    (keys, ("_HandleUpdateVoiceComposition", "_HandleCommitVoiceComposition", "_HandleCancelVoiceComposition")),
+    (keys, ("_HandleUpdateVoiceComposition", "_HandleCommitVoiceComposition", "_HandleCancelVoiceComposition",
+            "_HandleCommitSentenceTranslation")),
 ):
     source = path.read_text(encoding="utf-8")
     for name in names:

@@ -77,11 +77,11 @@ struct DataDir
     {
         std::filesystem::remove_all(path);
         std::filesystem::create_directories(path);
-        _wputenv_s(L"METASEQUOIA_IME_DATA_DIR", path.c_str());
+        _wputenv_s(L"PLAYCHAT_IME_DATA_DIR", path.c_str());
     }
     ~DataDir()
     {
-        _wputenv_s(L"METASEQUOIA_IME_DATA_DIR", L"");
+        _wputenv_s(L"PLAYCHAT_IME_DATA_DIR", L"");
         std::error_code ec;
         std::filesystem::remove_all(path, ec);
     }
@@ -259,7 +259,7 @@ int TestRealModel()
     const wchar_t *wav = _wgetenv(L"MSIME_LOCAL_ASR_TEST_WAV");
     if (!data || !model || !wav || !*data || !*model || !*wav)
         return 0;
-    _wputenv_s(L"METASEQUOIA_IME_DATA_DIR", data);
+    _wputenv_s(L"PLAYCHAT_IME_DATA_DIR", data);
     const std::vector<float> samples = ReadWav16(std::filesystem::path(wav));
     CHECK(!samples.empty());
     const auto started = GetTickCount64();

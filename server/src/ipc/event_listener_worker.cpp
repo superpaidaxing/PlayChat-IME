@@ -1,5 +1,7 @@
 // 任务队列与任务线程：Task 定义、WorkerThread 的分发循环，以及各个 Enqueue* 入口。
 #include "ipc/event_listener_internal.h"
+#include "ipc/local_sentence_translator.h"
+#include "ipc/tactical_translation.h"
 #include <Windows.h>
 #include <array>
 #include <string>
@@ -52,6 +54,13 @@ std::shared_ptr<IInputSession> PersistentInputSession()
 constexpr double kCandidateHideBacklogMs = 24.0;
 // 排队日志与按键分段使用同一个 8 ms 门槛。高精度时钟让这个门槛真正可用。
 constexpr double kSlowQueueThresholdMs = 8.0;
+
+void TraceSentenceTiming(const wchar_t *stage, const PlayChat::SentenceRequest &request, uint64_t key = 0)
+{
+    DIAG_LOGF(L"[playchat-timing] side=server stage={} client={} epoch={} key={} sentence={} qpc={}",
+              stage, request.origin.client, request.origin.activation, key, request.id,
+              DiagnosticLog::PerformanceCounter());
+}
 
 uint64_t g_last_status_snapshot_client_id = 0;
 
@@ -138,6 +147,8 @@ void ReplayDeferredClientActivation()
 
 struct Task
 {
+    std::optional<PlayChat::SentenceRequest> sentence_request;
+    std::wstring sentence_result;
     TaskType type;
     bool has_pipe_data = false;
     FanyImeNamedpipeData pipe_data = {};
@@ -190,6 +201,8 @@ uint64_t lastTaskSequence = 0;
 // 队列里已经有一个还没开始跑的 ApplyRescoredOrder（受 queueMutex 保护）。它跑起来时会读所有模型
 // 已算完的结果，所以排队期间再完成的批次不必再各排一个，免得每批都在按键前面重查一次词格。
 bool rescoreApplyQueued = false;
+PlayChat::LocalSentenceTranslator sentence_translator;
+std::optional<PlayChat::SentenceRequest> delivered_sentence;
 // 同理，停手重查最多排一个：排队期间再关一次闸不该叠出第二次全量重查（受 queueMutex 保护）。
 bool refreshEnrichmentQueued = false;
 
@@ -439,6 +452,50 @@ void WorkerThread()
         ThreadPriority::ScopedBoost foreground_boost(THREAD_PRIORITY_ABOVE_NORMAL, NeedsInputPriorityBoost(task_class));
         switch (task.type)
         {
+        case TaskType::AcknowledgeSentenceTranslation:
+            if (delivered_sentence && delivered_sentence->id == task.translation_generation)
+            {
+                if (g_sentence_draft.committed(*delivered_sentence))
+                    TraceSentenceTiming(L"acknowledged", *delivered_sentence);
+                delivered_sentence.reset();
+            }
+            break;
+        case TaskType::ApplySentenceTranslation:
+            if (task.sentence_request)
+            {
+                const auto &request = *task.sentence_request;
+                if (!IsPipeActivationCurrent(request.origin.client, request.origin.activation))
+                {
+                    TraceSentenceTiming(L"focus-stale", request);
+                    break;
+                }
+                if (task.sentence_result.empty())
+                {
+                    g_sentence_draft.failed(request);
+                    TraceSentenceTiming(L"model-failed", request);
+                }
+                else if (g_sentence_draft.complete(request, task.sentence_result, GetTickCount64()))
+                {
+                    const auto payload =
+                        std::to_wstring(request.id) + L"\t" + request.source + L"\t" + task.sentence_result;
+                    TraceSentenceTiming(L"delivery-begin", request);
+                    if (SendVoiceCompositionToTsfWorker(request.origin.client, request.origin.activation,
+                                                        FanyImeWorkerReplyType::SentenceTranslationReady, payload))
+                    {
+                        delivered_sentence = request;
+                        TraceSentenceTiming(L"reply-sent", request);
+                    }
+                    else
+                    {
+                        TraceSentenceTiming(L"reply-failed", request);
+                    }
+                }
+                else
+                {
+                    TraceSentenceTiming(L"draft-stale-or-invalid", request);
+                }
+            }
+            break;
         case TaskType::ShowCandidate: {
             static int cnt = 0;
             // A TSF ShowCandidate packet owns a complete candidate payload,
@@ -798,20 +855,7 @@ void WorkerThread()
             ProcessSelectionKey(0, task.client_id, task.activation_epoch, index_in_page,
                                 /*count_first_word=*/true,
                                 /*resolve_live_page=*/task.type == TaskType::UiCommitCandidateAt);
-            if (Global::MsgTypeToTsf == Global::DataFromServerMsgType::Normal)
-            {
-                // The worker packet is the complete edit-session-owned commit
-                // for a normal UI click. Do not also leave an unsolicited
-                // request-id-0 reply on the normal reverse pipe.
-                if (SendToTsfWorkerThreadClientViaNamedpipe(
-                        task.client_id, task.activation_epoch,
-                        Global::DataFromServerMsgTypeToTsfWorkerThread::CommitCandidate,
-                        Global::candidate_ui.selected_text))
-                {
-                    ClearState();
-                }
-            }
-            else if (SendCurrentDataToClient(task.client_id, task.activation_epoch, 0))
+            if (SendCurrentDataToClient(task.client_id, task.activation_epoch, 0))
             {
                 // NeedToCreateWord/OutOfRange require the normal reply's
                 // subtype. An empty worker packet is only the ordered trigger;
@@ -1104,9 +1148,60 @@ void WorkerThread()
     }
 
     // 进程停在打字中时退出，闸门状态不能留给下一个读它的人。
+    sentence_translator.stop();
     SetTypingInProgress(false);
     ShutdownPipeClients();
     WakeNamedPipeListenersForShutdown();
+}
+
+void PrewarmSentenceTranslator()
+{
+    sentence_translator.prewarm();
+}
+
+void EnqueueSentenceTranslation(uint64_t request_id)
+{
+    const auto request = g_sentence_draft.begin(GetTickCount64());
+    if (!request)
+        return;
+    TraceSentenceTiming(L"enter", *request, request_id);
+    auto deliver = [](PlayChat::SentenceRequest completed, std::wstring english) {
+        if (!pipe_running)
+            return;
+        {
+            std::lock_guard lock(queueMutex);
+            Task task;
+            task.type = TaskType::ApplySentenceTranslation;
+            task.sentence_request = std::move(completed);
+            task.sentence_result = std::move(english);
+            PushTaskLocked(std::move(task));
+        }
+        pipe_queueCv.notify_one();
+    };
+    if (auto english = PlayChat::TranslateTacticalSentence(request->source); !english.empty())
+    {
+        TraceSentenceTiming(L"tactical", *request);
+        deliver(*request, std::move(english));
+        return;
+    }
+    TraceSentenceTiming(L"model", *request);
+    if (!sentence_translator.start(*request, deliver))
+    {
+        g_sentence_draft.failed(*request);
+        TraceSentenceTiming(L"model-start-failed", *request);
+    }
+}
+
+void EnqueueSentenceAcknowledgement(std::uint64_t id)
+{
+    {
+        std::lock_guard lock(queueMutex);
+        Task task;
+        task.type = TaskType::AcknowledgeSentenceTranslation;
+        task.translation_generation = id;
+        PushTaskLocked(std::move(task));
+    }
+    pipe_queueCv.notify_one();
 }
 
 void EnqueueTask(TaskType type, const FanyImeNamedpipeData &pipeData, uint64_t activation_epoch)

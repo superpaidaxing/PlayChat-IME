@@ -1,0 +1,65 @@
+# PlayChat Dota 2 chat slang: Chinese game words replaced by the English teammates use, before the model translates.
+# Only words that are unambiguous in Dota chat. Generic news words (经济, 高地, 控制, 装备) are left to the model.
+# 中文<TAB>English   (longest match wins)
+没血	low hp
+残血	low hp
+丝血	1 hp
+满血	full hp
+血量	hp
+血条	hp bar
+回血	regen
+掉血	losing hp
+缺蓝	low mana
+回蓝	mana regen
+放大	ult
+交大	used ult
+网卡	lag
+天黑了	it's night
+天黑	night
+一号位	pos 1
+二号位	pos 2
+三号位	pos 3
+四号位	pos 4
+五号位	pos 5
+游走	roam
+补状态	heal up
+回城	tp back
+超神	godlike
+兵营	rax
+上高地	push high ground
+守高地	defend high ground
+上高	push high ground
+守高	defend high ground
+插眼	ward
+排眼	deward
+反眼	deward
+拉野	pull
+囤野	stack
+刷野	farm jungle
+带线	split push
+兵线	wave
+补刀	last hit
+反补	deny
+开雾	smoke
+打盾	rosh
+肉山	Roshan
+神符	rune
+集火	focus
+后排	backline
+前排	frontline
+绕后	flank
+送人头	feeding
+掉线	disconnected
+重连	reconnect
+挂机	afk
+单杀	solo kill
+团战	team fight
+买活	buyback
+魔棒	stick
+大魔棒	wand
+宝石	gem
+买粉	buy dust
+买个粉	buy dust
+真身	real one
+幻象	illusion
+输出	damage

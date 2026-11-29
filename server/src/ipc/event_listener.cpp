@@ -262,6 +262,8 @@ class CandidatePageSurface : public FanyImeIpc::CandidatePages::SurfacePort
         Global::candidate_page_generation.store(page.generation, std::memory_order_release);
         Global::PublishCandidatePageSnapshot(page.snapshot);
         ::WriteDataToSharedMemory(page.snapshot->candidate_string, true);
+        CAND_DIAG_LOGF(L"[playchat-timing] side=server stage=candidate-published page={} qpc={}",
+                      page.generation, DiagnosticLog::PerformanceCounter());
     }
 
     void request_show() override
@@ -428,7 +430,11 @@ bool HasCandidatePage()
 void NoteCandidatePagePainted(std::uint64_t generation, bool visible)
 {
     if (Pages().pages.Painted(generation, visible))
+    {
         Global::PublishRenderedCandidatePageGeneration(generation);
+        CAND_DIAG_LOGF(L"[playchat-timing] side=server stage=candidate-paint-accepted page={} qpc={} visible={}",
+                      generation, DiagnosticLog::PerformanceCounter(), visible);
+    }
 }
 
 void NoteCandidatePageGesture(std::uint64_t generation)
@@ -1099,11 +1105,50 @@ void RegisterStatusSnapshotWindow(HWND toolbar_window)
     }
 }
 
+std::wstring SentenceDraftPayload()
+{
+    const auto raw = g_inputSession ? string_to_wstring(g_inputSession->get_pinyin_sequence_with_cases()) : L"";
+    const auto prefix = string_to_wstring(GlobalIme::composition.creating_word.prefix_text);
+    return PlayChat::CompactSentencePayload(raw, g_sentence_draft.text() + prefix);
+}
+
 bool SendCurrentDataToClient(uint64_t client_id, uint64_t activation_epoch, uint64_t request_id)
 {
+    g_sentence_draft.activate({client_id, activation_epoch});
+    auto &type = Global::MsgTypeToTsf;
+    auto &text = Global::candidate_ui.selected_text;
+    if ((type == FanyImeReplyType::Normal || type == FanyImeReplyType::CommitExactText) && !text.empty())
+    {
+        if (type == FanyImeReplyType::Normal && request_id != 0 && PlayChat::IsSentencePunctuation(Global::Wch))
+            text += PlayChat::SentencePunctuation(Global::Wch);
+        // A pinyin candidate becomes a sentence segment, never a document commit.
+        // Bound the initial game's draft to the existing fixed-size preedit contract.
+        if (PlayChat::CanStageGameSegment(g_sentence_draft.text().size(), text.size(), false))
+        {
+            g_sentence_draft.append(text);
+            ClearState(true);
+        }
+        type = FanyImeReplyType::SentenceDraft;
+        text = SentenceDraftPayload();
+    }
+    else if (type == FanyImeReplyType::Preedit && !g_sentence_draft.text().empty())
+        text = g_sentence_draft.text() + text;
+    else if ((type == FanyImeReplyType::NeedToCreateWord || type == FanyImeReplyType::CompositionRestored) &&
+             !g_sentence_draft.text().empty())
+    {
+        const auto first = text.find(L'\t');
+        const auto second = first == std::wstring::npos ? first : text.find(L'\t', first + 1);
+        if (second != std::wstring::npos)
+        {
+            const auto third = text.find(L'\t', second + 1);
+            const auto caret = third == std::wstring::npos ? L"" : text.substr(third + 1);
+            text = PlayChat::CompactSentencePayload(
+                text.substr(0, first), g_sentence_draft.text() + text.substr(first + 1, second - first - 1), caret);
+        }
+    }
     const UINT msg_type = Global::MsgTypeToTsf;
-    FANY_IPC_LOGF(L"[msime]: [ipc] send-current-data: msg_type={}, text={}", msg_type,
-                  ::Global::candidate_ui.selected_text);
+    FANY_IPC_LOGF(L"[msime]: [ipc] send-current-data: msg_type={}, text_units={}", msg_type,
+                  ::Global::candidate_ui.selected_text.size());
     const ULONGLONG send_started_at_ms = GetTickCount64();
     const bool sent = SendToTsfClientViaNamedpipe(client_id, activation_epoch, msg_type, request_id,
                                                   ::Global::candidate_ui.selected_text);
@@ -1167,8 +1212,10 @@ void PushUiLessCandidatesToOwner()
                                             BuildUiLessPagePayload(L""));
 }
 
-void ClearState()
+void ClearState(bool preserve_sentence)
 {
+    if (!preserve_sentence)
+        g_sentence_draft.clear();
     const auto r_mode_original_session = g_r_mode_original_session;
     ResetRescoreRequeryBudget();
     ClearSpecialModeTriggers();

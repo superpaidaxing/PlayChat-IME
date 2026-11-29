@@ -17,8 +17,8 @@
 
 namespace GlobalIme
 {
-inline std::wstring AppName = L"metasequoiaime";
-inline std::wstring ServerName = L"metasequoiaime";
+inline std::wstring AppName = L"playchatime";
+inline std::wstring ServerName = L"playchatime";
 inline std::unordered_set<WCHAR> PUNC_SET = {
     L'`', //
     L'!', //

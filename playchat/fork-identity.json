@@ -1,0 +1,106 @@
+{
+  "baseline": "897b10180b9d086a4cd4b4f08f9a5cdb61a093b4",
+  "guids": {
+    "MetasequoiaIMECLSID": {
+      "upstream": "e3062e9a-d834-4637-8958-ed8cfa427d01",
+      "fork": "adf79c1c-4bfb-52eb-9636-606978b96b31"
+    },
+    "MetasequoiaIMEGuidProfile": {
+      "upstream": "4d59b1b4-d503-44ae-9259-bad9bb2778ab",
+      "fork": "9856b2e5-8d1e-58b3-9c7b-2757158eb039"
+    },
+    "MetasequoiaIMEGuidImeModePreserveKey": {
+      "upstream": "34764e82-ae6d-4f71-bb3a-96799aece466",
+      "fork": "0bbf1e08-706b-5140-936f-216da3c5046c"
+    },
+    "MetasequoiaIMEGuidImeModePreserveKey02": {
+      "upstream": "748c1d81-246b-4849-921f-143ba2bed3f5",
+      "fork": "9a609f63-89d2-5f0d-a7e0-983e98ef336f"
+    },
+    "MetasequoiaIMEGuidImeModePreserveKey03": {
+      "upstream": "b7e4f2a1-9c3d-4e8f-a1b2-c3d4e5f60718",
+      "fork": "c5244077-5510-5e11-9dfe-80c88b7adc57"
+    },
+    "MetasequoiaIMEGuidEnglishInputModePreserveKey": {
+      "upstream": "d625c0b1-5a8f-4cc4-9c65-6c536bff2d91",
+      "fork": "d21d0d36-8002-579d-bdac-8a135e523772"
+    },
+    "MetasequoiaIMEGuidDoubleSingleBytePreserveKey": {
+      "upstream": "4393748a-89dc-485c-a7f7-5fa232cec70b",
+      "fork": "a78ad76a-ad95-5ac6-9ceb-2cdcb8a378ae"
+    },
+    "MetasequoiaIMEGuidPunctuationPreserveKey": {
+      "upstream": "628dda3b-38d8-4521-bdd4-85ca38f475b8",
+      "fork": "2ebf30e2-7e8e-5c3d-abe1-8d04eec3b930"
+    },
+    "MetasequoiaIMEGuidCompartmentDoubleSingleByte": {
+      "upstream": "851bc7cb-8395-4fa6-9c95-db6efc2e648e",
+      "fork": "30077d9e-6784-5d7c-bf74-78526c689409"
+    },
+    "MetasequoiaIMEGuidCompartmentPunctuation": {
+      "upstream": "58da9e0f-88b2-426f-91c8-802c9b4d9115",
+      "fork": "dd4f05ad-1b7a-5ebf-917d-57d7b486fa81"
+    },
+    "MetasequoiaIMEGuidLangBarIMEMode": {
+      "upstream": "94b8fd94-e918-4667-93be-57a49d35b02d",
+      "fork": "f73e6ba4-e246-5c36-a843-5eab2e812fcb"
+    },
+    "MetasequoiaIMEGuidLangBarDoubleSingleByte": {
+      "upstream": "3e044725-9617-402e-b113-9865ad9b4f8e",
+      "fork": "aeec08d5-30a9-5465-8acf-34d4a186af05"
+    },
+    "MetasequoiaIMEGuidLangBarPunctuation": {
+      "upstream": "596e7ee3-b629-4895-a5b0-c60a82b47a04",
+      "fork": "47f95823-1202-538e-8676-1927df4593d3"
+    },
+    "MetasequoiaIMEGuidDisplayAttributeInput": {
+      "upstream": "688746ff-baf2-4153-93ed-96943436422f",
+      "fork": "d1af4ddb-c52c-5feb-aeaf-e60fbd7f87c3"
+    },
+    "MetasequoiaIMEGuidDisplayAttributeConverted": {
+      "upstream": "1e2209ea-13cd-4550-8a8f-b352e9744df2",
+      "fork": "05f44705-82ce-5c16-a036-7637f569a777"
+    },
+    "MetasequoiaIMEGuidCandUIElement": {
+      "upstream": "9fff12aa-b5ee-4477-a1aa-a4bf5f7b2447",
+      "fork": "238528b1-42ec-56a0-8c0c-1f74cf5d5a5e"
+    }
+  },
+  "registry": "Software\\PlayChat\\PlayChatIME",
+  "data_directory": "playchatime",
+  "changed_files": [
+    "windows/src/Global/GameCompat.h",
+    "windows/src/Global/Globals.cpp",
+    "windows/src/IME/MetasequoiaIME.cpp",
+    "windows/src/Register/Register.cpp",
+    "windows/src/Utils/FanyUtils.cpp",
+    "server/src/main.cpp",
+    "server/tests/src/test_config_non_ascii_path.cpp",
+    "server/tests/src/test_local_asr_download.cpp",
+    "server/tests/src/test_update_channel.cpp",
+    "server/tests/src/test_lattice_model.cpp",
+    "server/tests/src/test_dictionary_replay_non_ascii_path.cpp",
+    "server/tests/src/test_local_asr.cpp",
+    "server/tests/src/test_neural_model.cpp",
+    "server/tests/src/test_collocation_model.cpp",
+    "server/tests/src/test_user_dictionary_journal.cpp",
+    "server/tests/src/test_engine_shuangpin_session.cpp",
+    "server/tests/src/test_non_ascii_path_contract.cpp",
+    "server/tests/src/test_custom_shuangpin.cpp",
+    "server/tests/src/test_dictionary_validation.cpp",
+    "server/tests/src/benchmark_model_path.cpp",
+    "server/src/utils/common_utils.h",
+    "server/src/utils/ime_paths.cpp",
+    "server/src/global/globals.h",
+    "server/src/settings/input_method_install.cpp",
+    "server/src/settings/game_compat_name.cpp",
+    "server/src/settings/default_input_method.cpp",
+    "engine/contracts/windows_ipc.h",
+    "engine/core/data_path.h",
+    "installer/msime_setup.iss",
+    "scripts/test-server-local.ps1",
+    "scripts/ci/test-engine.ps1",
+    "scripts/ci/test-server.ps1",
+    "scripts/ci/make-portable-settings.ps1"
+  ]
+}

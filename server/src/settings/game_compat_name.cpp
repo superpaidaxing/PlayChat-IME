@@ -15,16 +15,16 @@ constexpr wchar_t kApplySwitch[] = L"--apply-game-compat-name";
 constexpr wchar_t kClearSwitch[] = L"--clear-game-compat-name";
 
 // Read by windows/src/Register/Register.cpp at registration time; keep the two in step.
-constexpr wchar_t kRecordKey[] = L"Software\\Metasequoia\\MetasequoiaIME";
+constexpr wchar_t kRecordKey[] = L"Software\\PlayChat\\PlayChatIME";
 constexpr wchar_t kRecordValue[] = L"GameCompatProfileName";
 // Where windows/src/Register/Register.cpp registers the profile, and the only place a TSF profile name lives:
 // GetLanguageProfileDescription and the language bar read Display Description if the key has one and Description
 // otherwise. What those views actually show is the keyboard list entry the user has, which is why the profile has to
 // be installed there (input_method_install.h) for a rename to be visible at all.
-constexpr wchar_t kTipProfileKey[] = L"SOFTWARE\\Microsoft\\CTF\\TIP\\{E3062E9A-D834-4637-8958-ED8CFA427D01}"
-                                     L"\\LanguageProfile\\0x00000804\\{4D59B1B4-D503-44AE-9259-BAD9BB2778AB}";
+constexpr wchar_t kTipProfileKey[] = L"SOFTWARE\\Microsoft\\CTF\\TIP\\{adf79c1c-4bfb-52eb-9636-606978b96b31}"
+                                     L"\\LanguageProfile\\0x00000804\\{9856b2e5-8d1e-58b3-9c7b-2757158eb039}";
 // TEXTSERVICE_DESC in windows/src/Register/Register.cpp: what the profile is called with the switch off.
-constexpr wchar_t kProductName[] = L"Metasequoia 水杉输入法";
+constexpr wchar_t kProductName[] = L"PlayChat 本地翻译输入法";
 
 enum ExitCode : int
 {

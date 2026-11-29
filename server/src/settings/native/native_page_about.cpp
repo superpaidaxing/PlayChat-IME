@@ -104,7 +104,7 @@ std::string HttpGet(const std::string &url)
     // 和其它联网路径一致地走用户配置的代理。这里以前直接用 AUTOMATIC_PROXY，
     // 只认系统代理，[network] 里填的自定义代理被整个跳过：清单走了直连，安装包
     // 却走代理，两条路结果不同，表现为检查时好时坏。
-    HINTERNET session = NetworkProxy::OpenWinHttpSession(L"MetasequoiaImeSettings/1.0");
+    HINTERNET session = NetworkProxy::OpenWinHttpSession(L"PlayChatImeSettings/1.0");
     if (!session)
         return {};
     WinHttpSetTimeouts(session, 10000, 10000, 10000, 10000);

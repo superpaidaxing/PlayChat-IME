@@ -57,7 +57,12 @@ add_test(NAME multiline_commit COMMAND test_multiline_commit)
 
 add_executable(test_input_state_shortcuts input_state_shortcuts.cpp)
 target_compile_features(test_input_state_shortcuts PRIVATE cxx_std_17)
-target_compile_definitions(test_input_state_shortcuts PRIVATE MSIME_SHORTCUT_FIXTURE_PATH="${CMAKE_CURRENT_SOURCE_DIR}/../../engine/contracts/tests/input_state_shortcuts.json")
+set(_shortcut_fixture "${CMAKE_CURRENT_SOURCE_DIR}/../../engine/contracts/tests/input_state_shortcuts.json")
+if(CMAKE_CROSSCOMPILING AND CMAKE_HOST_SYSTEM_NAME STREQUAL "Linux")
+    # Wine maps the host filesystem to Z:. A Linux absolute path is not a Windows absolute path.
+    set(_shortcut_fixture "Z:${_shortcut_fixture}")
+endif()
+target_compile_definitions(test_input_state_shortcuts PRIVATE MSIME_SHORTCUT_FIXTURE_PATH="${_shortcut_fixture}")
 add_test(NAME input_state_shortcuts COMMAND test_input_state_shortcuts)
 
 # The classifier and the event queue are compiled into this target directly:

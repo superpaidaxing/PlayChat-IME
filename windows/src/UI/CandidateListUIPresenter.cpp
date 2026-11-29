@@ -131,7 +131,8 @@ HRESULT CMetasequoiaIME::_HandleCandidateFinalize(TfEditCookie ec, _In_ ITfConte
             }
         }
         /* 处理造词的逻辑 */
-        else if (serverMsgType == Global::DataFromServerMsgType::NeedToCreateWord)
+        else if (serverMsgType == Global::DataFromServerMsgType::NeedToCreateWord ||
+                 serverMsgType == FanyImeReplyType::SentenceDraft)
         {
             CreatingWordPayload payload;
             if (ParseCreatingWordPayload(serverCandidateString, payload))

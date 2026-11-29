@@ -303,8 +303,8 @@ bool StopServer(std::string &message)
         message = "无法确定设置程序所在目录。";
         return false;
     }
-    const std::filesystem::path server_image = directory / L"MetasequoiaImeServer.exe";
-    const std::filesystem::path watchdog_image = directory / L"MetasequoiaImeWatchdog.exe";
+    const std::filesystem::path server_image = directory / L"PlayChatImeServer.exe";
+    const std::filesystem::path watchdog_image = directory / L"PlayChatImeWatchdog.exe";
     std::vector<DWORD> server_processes = FindProcesses(server_image);
     const std::vector<DWORD> watchdog_processes = FindProcesses(watchdog_image);
     if (server_processes.empty() && watchdog_processes.empty())
@@ -344,11 +344,11 @@ bool StartWatchdog(std::string &message)
         message = "无法确定设置程序所在目录，输入法未自动启动。";
         return false;
     }
-    const std::filesystem::path image = directory / L"MetasequoiaImeWatchdog.exe";
-    const std::filesystem::path server_image = directory / L"MetasequoiaImeServer.exe";
+    const std::filesystem::path image = directory / L"PlayChatImeWatchdog.exe";
+    const std::filesystem::path server_image = directory / L"PlayChatImeServer.exe";
     if (!std::filesystem::is_regular_file(image))
     {
-        message = "找不到 MetasequoiaImeWatchdog.exe，输入法未自动启动。";
+        message = "找不到 PlayChatImeWatchdog.exe，输入法未自动启动。";
         return false;
     }
     if (FindProcesses(image).empty())

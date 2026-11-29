@@ -1,4 +1,5 @@
 #include "Private.h"
+#include "../../../engine/contracts/sentence_translation.h"
 #include "Globals.h"
 #include "EditSession.h"
 #include "MetasequoiaIME.h"
@@ -211,7 +212,8 @@ HRESULT CMetasequoiaIME::_HandleEscapeCancel(TfEditCookie ec, _In_ ITfContext *p
     {
         struct FanyImeNamedpipeDataToTsf *receivedData =
             TryReadDataFromServerPipeWithTimeout(requestId, /*abortTransportOnTimeout=*/false);
-        if (receivedData->msg_type == Global::DataFromServerMsgType::CompositionRestored)
+        if (receivedData->msg_type == Global::DataFromServerMsgType::CompositionRestored ||
+            receivedData->msg_type == FanyImeReplyType::SentenceDraft)
         {
             CreatingWordPayload payload;
             if (ParseCreatingWordPayload(receivedData->candidate_string, payload))
@@ -236,6 +238,13 @@ void CMetasequoiaIME::_ClearCreatingWordState()
 
 HRESULT CMetasequoiaIME::_HandleToogleIMEMode(TfEditCookie ec, _In_ ITfContext *pContext)
 {
+    if (!GlobalIme::word_for_creating_word.empty())
+    {
+        // A language switch cancels the internal Chinese sentence; only translated English may commit it.
+        const auto result = _HandleCancel(ec, pContext);
+        _pCompositionProcessorEngine->ApplyPendingImeModeAfterCompositionCommit(_GetThreadMgr(), _GetClientId());
+        return result;
+    }
     CStringRange keyStrokebuffer = _pCompositionProcessorEngine->GetKeystrokeBuffer();
     std::wstring commitString = GlobalIme::word_for_creating_word;
 
@@ -434,6 +443,27 @@ HRESULT CMetasequoiaIME::_HandleCommitCandidateAndContinue(TfEditCookie ec, _In_
         pCompositionProcessorEngine->AddVirtualKey(ch);
     }
     return _HandleCompositionInputWorker(pCompositionProcessorEngine, ec, pContext, FANY_IME_NO_REQUEST_ID);
+}
+
+HRESULT CMetasequoiaIME::_HandleCommitSentenceTranslation(TfEditCookie ec, _In_ ITfContext *pContext,
+                                                          const std::wstring &payload)
+{
+    if (!_pComposition || !_pCompositionProcessorEngine || _pCompositionProcessorEngine->GetVirtualKeyLength())
+        return S_OK;
+    const auto delivery = PlayChat::ParseSentenceDelivery(payload, GlobalIme::word_for_creating_word);
+    if (!delivery)
+        return S_OK;
+    CStringRange english;
+    english.Set(delivery->english.c_str(), delivery->english.size());
+    HRESULT hr = _AddCharAndFinalize(ec, pContext, &english);
+    DebugTsfPlayChatTiming(L"edit-write-result", 0, delivery->id, TsfPlayChatTimingCounter(), hr);
+    if (FAILED(hr))
+        return hr;
+    hr = _HandleCompleteCommitFirst(ec, pContext);
+    DebugTsfPlayChatTiming(L"edit-finalize-result", 0, delivery->id, TsfPlayChatTimingCounter(), hr);
+    if (SUCCEEDED(hr))
+        SendToAuxNamedpipe(L"PlayChatSentenceAck|" + std::to_wstring(delivery->id));
+    return hr;
 }
 
 HRESULT CMetasequoiaIME::_HandleUpdateVoiceComposition(TfEditCookie ec, _In_ ITfContext *pContext,
@@ -1141,7 +1171,8 @@ HRESULT CMetasequoiaIME::_HandleCompositionBackspace(TfEditCookie ec, _In_ ITfCo
     {
         struct FanyImeNamedpipeDataToTsf *receivedData =
             TryReadDataFromServerPipeWithTimeout(requestId, /*abortTransportOnTimeout=*/false);
-        if (receivedData->msg_type == Global::DataFromServerMsgType::CompositionRestored)
+        if (receivedData->msg_type == Global::DataFromServerMsgType::CompositionRestored ||
+            receivedData->msg_type == FanyImeReplyType::SentenceDraft)
         {
             CreatingWordPayload payload;
             if (ParseCreatingWordPayload(receivedData->candidate_string, payload))
@@ -1224,7 +1255,8 @@ HRESULT CMetasequoiaIME::_HandleCompositionBackspaceSegment(TfEditCookie ec, _In
     {
         struct FanyImeNamedpipeDataToTsf *receivedData =
             TryReadDataFromServerPipeWithTimeout(requestId, /*abortTransportOnTimeout=*/false);
-        if (receivedData->msg_type == Global::DataFromServerMsgType::CompositionRestored)
+        if (receivedData->msg_type == Global::DataFromServerMsgType::CompositionRestored ||
+            receivedData->msg_type == FanyImeReplyType::SentenceDraft)
         {
             CreatingWordPayload payload;
             if (ParseCreatingWordPayload(receivedData->candidate_string, payload))
@@ -1463,7 +1495,8 @@ HRESULT CMetasequoiaIME::_HandleCompositionArrowKeySegment(TfEditCookie ec, _In_
     {
         struct FanyImeNamedpipeDataToTsf *receivedData =
             TryReadDataFromServerPipeWithTimeout(requestId, /*abortTransportOnTimeout=*/false);
-        if (receivedData->msg_type == Global::DataFromServerMsgType::CompositionRestored)
+        if (receivedData->msg_type == Global::DataFromServerMsgType::CompositionRestored ||
+            receivedData->msg_type == FanyImeReplyType::SentenceDraft)
         {
             CreatingWordPayload payload;
             if (ParseCreatingWordPayload(receivedData->candidate_string, payload))
@@ -1573,6 +1606,8 @@ HRESULT CMetasequoiaIME::_HandleCompositionPunctuation(TfEditCookie ec, _In_ ITf
             // client connects or a setting changes, so a comma/period may have
             // entered this punctuation path while the Server already treated it
             // as navigation. Never turn such a response into committed text.
+            if (receivedData->msg_type == FanyImeReplyType::SentenceDraft)
+                return _HandleApplyCompositionRestore(ec, pContext, receivedData->candidate_string);
             if (receivedData->msg_type == Global::DataFromServerMsgType::CommitExactText)
             {
                 punctuationStr.assign(receivedData->candidate_string);

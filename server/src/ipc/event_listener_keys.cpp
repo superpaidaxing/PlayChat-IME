@@ -1129,6 +1129,67 @@ void HandleImeKey(uint64_t client_id, uint64_t activation_epoch, uint64_t reques
     ::ReadDataFromNamedPipe(0b000111);
     read_packet.Stop();
 
+    g_sentence_draft.activate({client_id, activation_epoch});
+    const bool cancel_spelling = Global::Keycode == VK_ESCAPE &&
+                                 (Global::ModifiersDown & FanyImePipeFlags::SentenceDraftCancelSpelling) != 0 &&
+                                 ClientNegotiatedSentenceDraftCancelSpelling(client_id);
+    Global::ModifiersDown &= ~FanyImePipeFlags::SentenceDraftCancelSpelling;
+    if (cancel_spelling)
+    {
+        g_sentence_draft.resume_editing();
+        const auto &prefix = GlobalIme::composition.creating_word.prefix_text;
+        if (!prefix.empty())
+            g_sentence_draft.append(string_to_wstring(prefix));
+        if (g_inputSession)
+            ClearState(true);
+        Global::MsgTypeToTsf = FanyImeReplyType::SentenceDraft;
+        Global::candidate_ui.selected_text = SentenceDraftPayload();
+        SendCurrentDataToClient(client_id, activation_epoch, request_id);
+        return;
+    }
+
+    const bool no_raw = !g_inputSession || g_inputSession->get_pinyin_sequence_with_cases().empty();
+    if (no_raw && !g_sentence_draft.text().empty() && (Global::ModifiersDown & 6u) == 0 &&
+        (PlayChat::IsSentencePunctuation(Global::Wch) || Global::Wch == L' ' ||
+         (Global::Wch >= L'0' && Global::Wch <= L'9')))
+    {
+        if (g_sentence_draft.text().size() < 120)
+            g_sentence_draft.append(std::wstring(1, PlayChat::SentencePunctuation(Global::Wch)));
+        Global::MsgTypeToTsf = FanyImeReplyType::SentenceDraft;
+        Global::candidate_ui.selected_text = SentenceDraftPayload();
+        SendCurrentDataToClient(client_id, activation_epoch, request_id);
+        return;
+    }
+    if ((Global::ModifiersDown & 7u) == 0 && Global::Keycode == VK_RETURN)
+    {
+        if (!no_raw)
+        {
+            // Enter confirms a Chinese candidate. The response interceptor stages it.
+            ProcessSelectionKey(VK_SPACE, client_id, activation_epoch);
+            SendCurrentDataToClient(client_id, activation_epoch, request_id);
+            return;
+        }
+        if (!g_sentence_draft.text().empty())
+        {
+            EnqueueSentenceTranslation(request_id);
+            Global::MsgTypeToTsf = FanyImeReplyType::SentenceDraft;
+            Global::candidate_ui.selected_text = SentenceDraftPayload();
+            SendCurrentDataToClient(client_id, activation_epoch, request_id);
+            return;
+        }
+    }
+    if (no_raw && !g_sentence_draft.text().empty() && (Global::Keycode == VK_BACK || Global::Keycode == VK_ESCAPE))
+    {
+        if (Global::Keycode == VK_BACK)
+            g_sentence_draft.backspace();
+        else
+            g_sentence_draft.clear();
+        Global::MsgTypeToTsf = FanyImeReplyType::SentenceDraft;
+        Global::candidate_ui.selected_text = SentenceDraftPayload();
+        SendCurrentDataToClient(client_id, activation_epoch, request_id);
+        return;
+    }
+
     // TSF classifies VK_NUMPAD0..9 as candidate digit keys. Keep the IPC
     // contract symmetric before any selection/composition predicates run.
     Global::Keycode = FanyImeIpc::NormalizeNumpadDigitKey(Global::Keycode);
@@ -1503,6 +1564,15 @@ void HandleImeKey(uint64_t client_id, uint64_t activation_epoch, uint64_t reques
     }
     GlobalIme::composition.segmented_pinyin = g_inputSession->get_pinyin_segmentation_with_cases();
     GlobalIme::composition.raw_input_with_cases = g_inputSession->get_pinyin_sequence_with_cases();
+    if (input_before_key.empty() && !GlobalIme::composition.raw_input_with_cases.empty())
+        g_sentence_draft.resume_editing();
+    if (chinese_scheme && !g_english_input_mode && !sensitive_field && input_before_key.empty() &&
+        !GlobalIme::composition.raw_input_with_cases.empty() && Global::Keycode >= 'A' && Global::Keycode <= 'Z' &&
+        (Global::ModifiersDown & 7u) == 0 &&
+        !IsSpecialModeCompositionActive(GlobalIme::composition.raw_input_with_cases) && !IsJapaneseInputMode())
+    {
+        PrewarmSentenceTranslator();
+    }
     if (g_english_input_mode)
     {
         // English candidates are queried by the raw spelling. Do not expose
@@ -1584,7 +1654,7 @@ void HandleImeKey(uint64_t client_id, uint64_t activation_epoch, uint64_t reques
         // forced_index_in_page = 0 让结算不进入渲染等待（与鼠标点击同类），自动上屏的语义
         // 是「这个码只有一个候选」，必须显式取 0 而不是跟随页内选择。
         ScopedKeyStage prepare_auto_commit{client_id, activation_epoch, request_id, L"handle-candidates"};
-        PrepareCandidateList(client_id, activation_epoch);
+        PrepareCandidateList(client_id, activation_epoch, request_id);
         prepare_auto_commit.Stop();
         Global::candidate_ui.select_first_on_page();
         ScopedKeyStage select_auto_commit{client_id, activation_epoch, request_id, L"handle-selection"};
@@ -1633,7 +1703,7 @@ void HandleImeKey(uint64_t client_id, uint64_t activation_epoch, uint64_t reques
             GlobalIme::composition.creating_word.active))
     {
         ScopedKeyStage prepare_top_commit{client_id, activation_epoch, request_id, L"handle-candidates"};
-        PrepareCandidateList(client_id, activation_epoch);
+        PrepareCandidateList(client_id, activation_epoch, request_id);
         prepare_top_commit.Stop();
         Global::candidate_ui.select_first_on_page();
         ScopedKeyStage select_top_commit{client_id, activation_epoch, request_id, L"handle-selection"};
@@ -1658,7 +1728,7 @@ void HandleImeKey(uint64_t client_id, uint64_t activation_epoch, uint64_t reques
         SyncShuangpinPreeditForms();
         GlobalIme::composition.caret_position = GlobalIme::composition.raw_input_with_cases.size();
         ScopedKeyStage prepare_rebuild_top_commit{client_id, activation_epoch, request_id, L"handle-candidates"};
-        PrepareCandidateList(client_id, activation_epoch);
+        PrepareCandidateList(client_id, activation_epoch, request_id);
         prepare_rebuild_top_commit.Stop();
         // 组合被提交时 TSF 会送 HideCandidateWnd 把候选窗藏起来；顶字重建的新组合必须
         // 显式把窗口再请出来，否则后续整词的候选（xyyf 的统计）用户永远看不到。
@@ -1747,7 +1817,7 @@ void HandleImeKey(uint64_t client_id, uint64_t activation_epoch, uint64_t reques
         if (IsUiLessMode())
         {
             ScopedKeyStage prepare_reply_uiless{client_id, activation_epoch, request_id, L"handle-candidates"};
-            PrepareCandidateList(client_id, activation_epoch);
+            PrepareCandidateList(client_id, activation_epoch, request_id);
             prepare_reply_uiless.Stop();
             SendUiLessCompositionToClient(client_id, activation_epoch, request_id);
         }
@@ -1764,6 +1834,16 @@ void HandleImeKey(uint64_t client_id, uint64_t activation_epoch, uint64_t reques
     }
     else if (Global::Keycode == VK_BACK || Global::Keycode == VK_DELETE || composition_restored)
     {
+        if (!input_before_key.empty() && g_inputSession->get_pinyin_sequence().empty() &&
+            !g_sentence_draft.text().empty() && !GlobalIme::composition.creating_word.active)
+        {
+            // Removing the last unconfirmed letter leaves the confirmed sentence available.
+            ClearState(true);
+            Global::MsgTypeToTsf = FanyImeReplyType::SentenceDraft;
+            Global::candidate_ui.selected_text = SentenceDraftPayload();
+            SendCurrentDataToClient(client_id, activation_epoch, request_id);
+            return;
+        }
         if (IsUiLessMode())
         {
             if (g_inputSession->get_pinyin_sequence().empty())
@@ -1776,7 +1856,7 @@ void HandleImeKey(uint64_t client_id, uint64_t activation_epoch, uint64_t reques
             else
             {
                 ScopedKeyStage prepare_backspace_uiless{client_id, activation_epoch, request_id, L"handle-candidates"};
-                PrepareCandidateList(client_id, activation_epoch);
+                PrepareCandidateList(client_id, activation_epoch, request_id);
                 prepare_backspace_uiless.Stop();
                 SendUiLessCompositionToClient(client_id, activation_epoch, request_id);
             }
@@ -1827,7 +1907,7 @@ void HandleImeKey(uint64_t client_id, uint64_t activation_epoch, uint64_t reques
     else if (IsUiLessMode() && is_composition_edit_key && !is_caret_move_key && Global::Keycode != VK_BACK)
     {
         ScopedKeyStage prepare_edit_uiless{client_id, activation_epoch, request_id, L"handle-candidates"};
-        PrepareCandidateList(client_id, activation_epoch);
+        PrepareCandidateList(client_id, activation_epoch, request_id);
         prepare_edit_uiless.Stop();
         SendUiLessCompositionToClient(client_id, activation_epoch, request_id);
     }
@@ -1854,7 +1934,7 @@ void HandleImeKey(uint64_t client_id, uint64_t activation_epoch, uint64_t reques
         if (IsUiLessMode())
         {
             ScopedKeyStage prepare_arrow_uiless{client_id, activation_epoch, request_id, L"handle-candidates"};
-            PrepareCandidateList(client_id, activation_epoch);
+            PrepareCandidateList(client_id, activation_epoch, request_id);
             prepare_arrow_uiless.Stop();
             SendUiLessCompositionToClient(client_id, activation_epoch, request_id);
         }
@@ -1880,7 +1960,7 @@ void HandleImeKey(uint64_t client_id, uint64_t activation_epoch, uint64_t reques
                 // 必须显式请求显示；PrepareCandidateList 末尾自带 RefreshCandidatePageUi(false)。
                 {
                     ScopedKeyStage prepare_arrow_rebuild{client_id, activation_epoch, request_id, L"handle-candidates"};
-                    PrepareCandidateList(client_id, activation_epoch);
+                    PrepareCandidateList(client_id, activation_epoch, request_id);
                 }
                 RequestShowCandidateWindow();
                 break;

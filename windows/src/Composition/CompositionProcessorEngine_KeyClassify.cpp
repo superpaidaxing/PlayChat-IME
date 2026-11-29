@@ -2,6 +2,7 @@
 // the keystroke, candidate and number-range tests they use.
 
 #include "Private.h"
+#include "../../../engine/contracts/sentence_translation.h"
 #include "MetasequoiaIME.h"
 #include "CompositionProcessorEngine.h"
 #include "TfInputProcessorProfile.h"
@@ -277,6 +278,22 @@ BOOL CCompositionProcessorEngine::IsVirtualKeyNeed( //
     {
         pKeyState->Category = CATEGORY_NONE;
         pKeyState->Function = FUNCTION_NONE;
+    }
+
+    if (fComposing &&
+        (uCode == VK_RETURN ||
+         (!GlobalIme::word_for_creating_word.empty() &&
+          ((uCode == VK_ESCAPE && (!_keystrokeBuffer.GetLength() || SupportsSentenceDraftCancelSpelling())) ||
+           (!_keystrokeBuffer.GetLength() &&
+            (uCode == VK_BACK ||
+             (pwch && *pwch >= L' ' && !(*pwch >= L'a' && *pwch <= L'z') && !(*pwch >= L'A' && *pwch <= L'Z'))))))))
+    {
+        if (pKeyState)
+        {
+            pKeyState->Category = CATEGORY_CANDIDATE;
+            pKeyState->Function = FUNCTION_SERVER_CANDIDATE_KEY;
+        }
+        return TRUE;
     }
 
     if (candidateMode == CANDIDATE_ORIGINAL)
@@ -674,7 +691,7 @@ BOOL CCompositionProcessorEngine::IsVirtualKeyNeed( //
                 if (pKeyState)
                 {
                     pKeyState->Category = CATEGORY_CANDIDATE;
-                    pKeyState->Function = FUNCTION_FINALIZE_CANDIDATELISTForVKReturn;
+                    pKeyState->Function = FUNCTION_FINALIZE_CANDIDATELIST;
                 }
                 return TRUE;
             case VK_ESCAPE:

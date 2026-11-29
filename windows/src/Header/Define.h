@@ -1,7 +1,7 @@
 #pragma once
 #include "resource.h"
 
-#define IME_NAME L"MetasequoiaImeTsf"
+#define IME_NAME L"PlayChatImeTsf"
 
 #define TEXTSERVICE_MODEL L"Apartment"
 #define TEXTSERVICE_LANGID MAKELANGID(LANG_CHINESE, SUBLANG_CHINESE_SIMPLIFIED)

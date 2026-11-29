@@ -513,7 +513,7 @@ bool WritePipeHello(HANDLE hPipeHandle, UINT pipeRole)
                                    FanyImeProtocol::Capabilities | FanyImeProtocol::CharacterSetShortcut |
                                        FanyImeProtocol::CompositionRestore | FanyImeProtocol::CaretStateIndicator |
                                        FanyImeProtocol::TrilingualCycle | FanyImeProtocol::InputStateShortcuts |
-                                       FanyImeProtocol::TemporaryJapaneseLongVowel);
+                                       FanyImeProtocol::TemporaryJapaneseLongVowel | FanyImeProtocol::SentenceDraftCancelSpelling);
         BOOL ret = WriteFile(hPipeHandle, &hello, sizeof(hello), &bytesWritten, NULL);
         // Never authorize keys from merely writing a hello. An old Server
         // without negotiation times out into the existing raw-input fallback.
@@ -1020,6 +1020,12 @@ bool SupportsCharacterSetShortcut()
            (negotiatedServerCapabilities & FanyImeProtocol::CharacterSetShortcut) != 0;
 }
 
+bool SupportsSentenceDraftCancelSpelling()
+{
+    return hPipe && hPipe != INVALID_HANDLE_VALUE &&
+           (negotiatedServerCapabilities & FanyImeProtocol::SentenceDraftCancelSpelling) != 0;
+}
+
 bool SupportsCompositionRestore()
 {
     return hPipe && hPipe != INVALID_HANDLE_VALUE &&
@@ -1142,6 +1148,23 @@ int WriteDataToNamedPipe(              //
 KeyEventSendResult SendKeyEventToUIProcess(uint64_t *requestId, unsigned inputStateAction)
 {
     return SendKeyEventToUIProcessViaNamedPipe(requestId, inputStateAction);
+}
+
+long long TsfPlayChatTimingCounter()
+{
+    LARGE_INTEGER now{};
+    if (Global::TsfDiagnosticLogEnabled.load(std::memory_order_relaxed))
+        QueryPerformanceCounter(&now);
+    return now.QuadPart;
+}
+
+void DebugTsfPlayChatTiming(const wchar_t *stage, uint64_t key, uint64_t sentence, long long counter, HRESULT result)
+{
+    if (counter == 0)
+        return;
+    QueueTsfDiagnosticLog(
+        fmt::format(L"[playchat-timing] side=tsf stage={} client={} key={} sentence={} qpc={} result=0x{:08X}",
+                    stage, GetPipeClientId(), key, sentence, counter, static_cast<unsigned long>(result)));
 }
 
 void DebugTsfKeyLatency(const wchar_t *stage, uint64_t requestId, double elapsedMs, HRESULT result)

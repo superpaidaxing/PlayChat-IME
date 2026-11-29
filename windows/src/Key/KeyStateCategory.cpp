@@ -70,6 +70,16 @@ CKeyStateCategory::~CKeyStateCategory(void)
 
 HRESULT CKeyStateCategory::KeyStateHandler(KEYSTROKE_FUNCTION function, KeyHandlerEditSessionDTO dto)
 {
+    if (IsDeliveredServerRequestId(dto.requestId))
+    {
+        FanyImeNamedpipeDataToTsf *reply = nullptr;
+        if (TryReadCommitReplyFromServerPipe(dto.requestId, 0, &reply) == CommitReplyWaitStatus::Ready)
+        {
+            if (reply->msg_type == FanyImeReplyType::SentenceDraft)
+                return _pTextService->_HandleApplyCompositionRestore(dto.ec, dto.pContext, reply->candidate_string);
+            CacheCommitReplyForEditSession(dto.requestId, *reply);
+        }
+    }
     switch (function)
     {
     case FUNCTION_INPUT:
@@ -154,6 +164,8 @@ HRESULT CKeyStateCategory::KeyStateHandler(KEYSTROKE_FUNCTION function, KeyHandl
 
     case FUNCTION_APPLY_COMPOSITION_RESTORE:
         return _pTextService->_HandleApplyCompositionRestore(dto.ec, dto.pContext, dto.prefetchedText);
+    case FUNCTION_COMMIT_SENTENCE_TRANSLATION:
+        return _pTextService->_HandleCommitSentenceTranslation(dto.ec, dto.pContext, dto.prefetchedText);
 
     case FUNCTION_SERVER_COMPOSITION_REWRITE:
         // Never dispatched here: _DispatchKeyDown sends it through the async Server reply path, or downgrades it to

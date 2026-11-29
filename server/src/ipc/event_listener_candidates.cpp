@@ -825,7 +825,7 @@ std::vector<WordItem> PreservedMixedEnglishForInput(const std::vector<WordItem> 
     return FanyImeIpc::PreservedMixedEnglish(current, input);
 }
 
-void PrepareCandidateList(uint64_t client_id, uint64_t activation_epoch)
+void PrepareCandidateList(uint64_t client_id, uint64_t activation_epoch, uint64_t request_id)
 {
     CandidateBuildTimer segment;
     // Zero means the branch taken this keystroke has no such segment, not that
@@ -997,6 +997,12 @@ void PrepareCandidateList(uint64_t client_id, uint64_t activation_epoch)
     }
     RefreshCandidatePageUi(false);
     PublishCandidateUiOwner(client_id, activation_epoch);
+    if (request_id != 0)
+    {
+        CAND_DIAG_LOGF(L"[playchat-timing] side=server stage=candidate-built client={} epoch={} key={} page={} qpc={}",
+                      client_id, activation_epoch, request_id, Global::candidate_page_generation.load(),
+                      DiagnosticLog::PerformanceCounter());
+    }
     const double uiMs = segment.Split();
 
     const SchemeType scheme = g_inputSession->current_scheme_type();

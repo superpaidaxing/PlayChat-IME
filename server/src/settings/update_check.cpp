@@ -142,7 +142,7 @@ bool HttpGetText(const std::string &url, std::string &body)
     if (!WinHttpCrackUrl(wide.c_str(), 0, 0, &parts))
         return false;
 
-    HINTERNET session = NetworkProxy::OpenWinHttpSession(L"MetasequoiaImeServer/1.0");
+    HINTERNET session = NetworkProxy::OpenWinHttpSession(L"PlayChatImeServer/1.0");
     if (!session)
         return false;
     WinHttpSetTimeouts(session, 10000, 10000, 10000, 10000);

@@ -22,85 +22,85 @@ HFONT defaultlFontHandle; // Global font object we use everywhere
 //---------------------------------------------------------------------
 // MetasequoiaIME CLSID
 //---------------------------------------------------------------------
-// {E3062E9A-D834-4637-8958-ED8CFA427D01}
-extern const CLSID MetasequoiaIMECLSID = {0xe3062e9a, 0xd834, 0x4637, {0x89, 0x58, 0xed, 0x8c, 0xfa, 0x42, 0x7d, 0x01}};
+// {adf79c1c-4bfb-52eb-9636-606978b96b31}
+extern const CLSID MetasequoiaIMECLSID = {0xadf79c1c, 0x4bfb, 0x52eb, {0x96, 0x36, 0x60, 0x69, 0x78, 0xb9, 0x6b, 0x31}};
 
 //---------------------------------------------------------------------
 // Profile GUID
 //---------------------------------------------------------------------
-// {4D59B1B4-D503-44AE-9259-BAD9BB2778AB}
+// {9856b2e5-8d1e-58b3-9c7b-2757158eb039}
 extern const GUID MetasequoiaIMEGuidProfile = {
-    0x4d59b1b4, 0xd503, 0x44ae, {0x92, 0x59, 0xba, 0xd9, 0xbb, 0x27, 0x78, 0xab}};
+    0x9856b2e5, 0x8d1e, 0x58b3, {0x9c, 0x7b, 0x27, 0x57, 0x15, 0x8e, 0xb0, 0x39}};
 
 //---------------------------------------------------------------------
 // PreserveKey GUID
 //---------------------------------------------------------------------
-// {34764E82-AE6D-4F71-BB3A-96799AECE466}
+// {0bbf1e08-706b-5140-936f-216da3c5046c}
 extern const GUID MetasequoiaIMEGuidImeModePreserveKey = {
-    0x34764e82, 0xae6d, 0x4f71, {0xbb, 0x3a, 0x96, 0x79, 0x9a, 0xec, 0xe4, 0x66}};
+    0x0bbf1e08, 0x706b, 0x5140, {0x93, 0x6f, 0x21, 0x6d, 0xa3, 0xc5, 0x04, 0x6c}};
 
-// {748C1D81-246B-4849-921F-143BA2BED3F5}
+// {9a609f63-89d2-5f0d-a7e0-983e98ef336f}
 extern const GUID MetasequoiaIMEGuidImeModePreserveKey02 = {
-    0x748c1d81, 0x246b, 0x4849, {0x92, 0x1f, 0x14, 0x3b, 0xa2, 0xbe, 0xd3, 0xf5}};
+    0x9a609f63, 0x89d2, 0x5f0d, {0xa7, 0xe0, 0x98, 0x3e, 0x98, 0xef, 0x33, 0x6f}};
 
-// {B7E4F2A1-9C3D-4E8F-A1B2-C3D4E5F60718}
+// {c5244077-5510-5e11-9dfe-80c88b7adc57}
 extern const GUID MetasequoiaIMEGuidImeModePreserveKey03 = {
-    0xb7e4f2a1, 0x9c3d, 0x4e8f, {0xa1, 0xb2, 0xc3, 0xd4, 0xe5, 0xf6, 0x07, 0x18}};
+    0xc5244077, 0x5510, 0x5e11, {0x9d, 0xfe, 0x80, 0xc8, 0x8b, 0x7a, 0xdc, 0x57}};
 
-// {D625C0B1-5A8F-4CC4-9C65-6C536BFF2D91}
+// {d21d0d36-8002-579d-bdac-8a135e523772}
 extern const GUID MetasequoiaIMEGuidEnglishInputModePreserveKey = {
-    0xd625c0b1, 0x5a8f, 0x4cc4, {0x9c, 0x65, 0x6c, 0x53, 0x6b, 0xff, 0x2d, 0x91}};
+    0xd21d0d36, 0x8002, 0x579d, {0xbd, 0xac, 0x8a, 0x13, 0x5e, 0x52, 0x37, 0x72}};
 
-// {4393748A-89DC-485C-A7F7-5FA232CEC70B}
+// {a78ad76a-ad95-5ac6-9ceb-2cdcb8a378ae}
 extern const GUID MetasequoiaIMEGuidDoubleSingleBytePreserveKey = {
-    0x4393748a, 0x89dc, 0x485c, {0xa7, 0xf7, 0x5f, 0xa2, 0x32, 0xce, 0xc7, 0x0b}};
+    0xa78ad76a, 0xad95, 0x5ac6, {0x9c, 0xeb, 0x2c, 0xdc, 0xb8, 0xa3, 0x78, 0xae}};
 
-// {628DDA3B-38D8-4521-BDD4-85CA38F475B8}
+// {2ebf30e2-7e8e-5c3d-abe1-8d04eec3b930}
 extern const GUID MetasequoiaIMEGuidPunctuationPreserveKey = {
-    0x628dda3b, 0x38d8, 0x4521, {0xbd, 0xd4, 0x85, 0xca, 0x38, 0xf4, 0x75, 0xb8}};
+    0x2ebf30e2, 0x7e8e, 0x5c3d, {0xab, 0xe1, 0x8d, 0x04, 0xee, 0xc3, 0xb9, 0x30}};
 
 //---------------------------------------------------------------------
 // Compartments
 //---------------------------------------------------------------------
-// {851BC7CB-8395-4FA6-9C95-DB6EFC2E648E}
+// {30077d9e-6784-5d7c-bf74-78526c689409}
 extern const GUID MetasequoiaIMEGuidCompartmentDoubleSingleByte = {
-    0x851bc7cb, 0x8395, 0x4fa6, {0x9c, 0x95, 0xdb, 0x6e, 0xfc, 0x2e, 0x64, 0x8e}};
+    0x30077d9e, 0x6784, 0x5d7c, {0xbf, 0x74, 0x78, 0x52, 0x6c, 0x68, 0x94, 0x09}};
 
-// {58DA9E0F-88B2-426F-91C8-802C9B4D9115}
+// {dd4f05ad-1b7a-5ebf-917d-57d7b486fa81}
 extern const GUID MetasequoiaIMEGuidCompartmentPunctuation = {
-    0x58da9e0f, 0x88b2, 0x426f, {0x91, 0xc8, 0x80, 0x2c, 0x9b, 0x4d, 0x91, 0x15}};
+    0xdd4f05ad, 0x1b7a, 0x5ebf, {0x91, 0x7d, 0x57, 0xd7, 0xb4, 0x86, 0xfa, 0x81}};
 
 //---------------------------------------------------------------------
 // LanguageBars
 //---------------------------------------------------------------------
 
-// {94B8FD94-E918-4667-93BE-57A49D35B02D}
+// {f73e6ba4-e246-5c36-a843-5eab2e812fcb}
 extern const GUID MetasequoiaIMEGuidLangBarIMEMode = {
-    0x94b8fd94, 0xe918, 0x4667, {0x93, 0xbe, 0x57, 0xa4, 0x9d, 0x35, 0xb0, 0x2d}};
+    0xf73e6ba4, 0xe246, 0x5c36, {0xa8, 0x43, 0x5e, 0xab, 0x2e, 0x81, 0x2f, 0xcb}};
 
-// {3E044725-9617-402E-B113-9865AD9B4F8E}
+// {aeec08d5-30a9-5465-8acf-34d4a186af05}
 extern const GUID MetasequoiaIMEGuidLangBarDoubleSingleByte = {
-    0x3e044725, 0x9617, 0x402e, {0xb1, 0x13, 0x98, 0x65, 0xad, 0x9b, 0x4f, 0x8e}};
+    0xaeec08d5, 0x30a9, 0x5465, {0x8a, 0xcf, 0x34, 0xd4, 0xa1, 0x86, 0xaf, 0x05}};
 
-// {596E7EE3-B629-4895-A5B0-C60A82B47A04}
+// {47f95823-1202-538e-8676-1927df4593d3}
 extern const GUID MetasequoiaIMEGuidLangBarPunctuation = {
-    0x596e7ee3, 0xb629, 0x4895, {0xa5, 0xb0, 0xc6, 0x0a, 0x82, 0xb4, 0x7a, 0x04}};
+    0x47f95823, 0x1202, 0x538e, {0x86, 0x76, 0x19, 0x27, 0xdf, 0x45, 0x93, 0xd3}};
 
-// {688746FF-BAF2-4153-93ED-96943436422F}
+// {d1af4ddb-c52c-5feb-aeaf-e60fbd7f87c3}
 extern const GUID MetasequoiaIMEGuidDisplayAttributeInput = {
-    0x688746ff, 0xbaf2, 0x4153, {0x93, 0xed, 0x96, 0x94, 0x34, 0x36, 0x42, 0x2f}};
+    0xd1af4ddb, 0xc52c, 0x5feb, {0xae, 0xaf, 0xe6, 0x0f, 0xbd, 0x7f, 0x87, 0xc3}};
 
-// {1E2209EA-13CD-4550-8A8F-B352E9744DF2}
+// {05f44705-82ce-5c16-a036-7637f569a777}
 extern const GUID MetasequoiaIMEGuidDisplayAttributeConverted = {
-    0x1e2209ea, 0x13cd, 0x4550, {0x8a, 0x8f, 0xb3, 0x52, 0xe9, 0x74, 0x4d, 0xf2}};
+    0x05f44705, 0x82ce, 0x5c16, {0xa0, 0x36, 0x76, 0x37, 0xf5, 0x69, 0xa7, 0x77}};
 
 //---------------------------------------------------------------------
 // UI element
 //---------------------------------------------------------------------
 
-// {9FFF12AA-B5EE-4477-A1AA-A4BF5F7B2447}
+// {238528b1-42ec-56a0-8c0c-1f74cf5d5a5e}
 extern const GUID MetasequoiaIMEGuidCandUIElement = {
-    0x9fff12aa, 0xb5ee, 0x4477, {0xa1, 0xaa, 0xa4, 0xbf, 0x5f, 0x7b, 0x24, 0x47}};
+    0x238528b1, 0x42ec, 0x56a0, {0x8c, 0x0c, 0x1f, 0x74, 0xcf, 0x5d, 0x5a, 0x5e}};
 
 //---------------------------------------------------------------------
 // Unicode byte order mark
@@ -324,16 +324,16 @@ extern const std::unordered_set<WCHAR> CommitWithHighlightedCandPunc = {
 #define TF_MOD_RLSHIFT (TF_MOD_RSHIFT | TF_MOD_LSHIFT)
 
 #define CheckMod(m0, m1, mod)                                                                                          \
-    if (m1 & TF_MOD_##mod##)                                                                                           \
+    if (m1 & TF_MOD_##mod)                                                                                             \
     {                                                                                                                  \
-        if (!(m0 & TF_MOD_##mod##))                                                                                    \
+        if (!(m0 & TF_MOD_##mod))                                                                                      \
         {                                                                                                              \
             return FALSE;                                                                                              \
         }                                                                                                              \
     }                                                                                                                  \
     else                                                                                                               \
     {                                                                                                                  \
-        if ((m1 ^ m0) & TF_MOD_RL##mod##)                                                                              \
+        if ((m1 ^ m0) & TF_MOD_RL##mod)                                                                                \
         {                                                                                                              \
             return FALSE;                                                                                              \
         }                                                                                                              \

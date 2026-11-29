@@ -652,6 +652,9 @@ LRESULT CALLBACK CMetasequoiaIME_WindowProc(HWND hWnd, UINT message, WPARAM wPar
     case WM_CommitVoiceComposition:
         pIME->_DispatchUnsolicitedVoiceText(wParam, FUNCTION_COMMIT_VOICE_COMPOSITION);
         break;
+    case WM_CommitSentenceTranslation:
+        pIME->_DispatchUnsolicitedVoiceText(wParam, FUNCTION_COMMIT_SENTENCE_TRANSLATION);
+        break;
     case WM_CancelVoiceComposition:
         pIME->_DispatchUnsolicitedVoiceText(wParam, FUNCTION_CANCEL_VOICE_COMPOSITION);
         break;
@@ -922,7 +925,8 @@ LRESULT CALLBACK CMetasequoiaIME_WindowProc(HWND hWnd, UINT message, WPARAM wPar
             pIME->_CompleteDeferredKeyReplay(request.deferredReplayToken);
             break;
         }
-        if (receivedData->msg_type == Global::DataFromServerMsgType::CompositionRestored)
+        if (receivedData->msg_type == Global::DataFromServerMsgType::CompositionRestored ||
+            receivedData->msg_type == FanyImeReplyType::SentenceDraft)
         {
             // A page-boundary minus turned into a literal character in the raw
             // spelling. The Server owns the new composition; TSF rebuilds its

@@ -15,17 +15,17 @@ using FanyImeWireChar = wchar_t;
 using FanyImeWireChar = char16_t;
 #endif
 
-inline const wchar_t *FANY_IME_SHARED_MEMORY = L"Local\\FanyImeSharedMemory";
+inline const wchar_t *FANY_IME_SHARED_MEMORY = L"Local\\PlayChatImeSharedMemory";
 inline const int BUFFER_SIZE = 4096;
 
-inline const wchar_t *FANY_IME_NAMED_PIPE = L"\\\\.\\pipe\\FanyImeNamedPipe";
-inline const wchar_t *FANY_IME_TO_TSF_NAMED_PIPE = L"\\\\.\\pipe\\FanyImeToTsfNamedPipe";
-inline const wchar_t *FANY_IME_TO_TSF_WORKER_THREAD_NAMED_PIPE = L"\\\\.\\pipe\\FanyImeToTsfWorkerThreadNamedPipe";
-inline const wchar_t *FANY_IME_AUX_NAMED_PIPE = L"\\\\.\\pipe\\FanyImeAuxNamedPipe";
-inline const wchar_t *FANY_IME_TSF_DIAGNOSTIC_NAMED_PIPE = L"\\\\.\\pipe\\FanyImeTsfDiagnosticNamedPipe";
+inline const wchar_t *FANY_IME_NAMED_PIPE = L"\\\\.\\pipe\\PlayChatImeNamedPipe";
+inline const wchar_t *FANY_IME_TO_TSF_NAMED_PIPE = L"\\\\.\\pipe\\PlayChatImeToTsfNamedPipe";
+inline const wchar_t *FANY_IME_TO_TSF_WORKER_THREAD_NAMED_PIPE = L"\\\\.\\pipe\\PlayChatImeToTsfWorkerThreadNamedPipe";
+inline const wchar_t *FANY_IME_AUX_NAMED_PIPE = L"\\\\.\\pipe\\PlayChatImeAuxNamedPipe";
+inline const wchar_t *FANY_IME_TSF_DIAGNOSTIC_NAMED_PIPE = L"\\\\.\\pipe\\PlayChatImeTsfDiagnosticNamedPipe";
 // Dedicated Tauri-to-Server voice lifecycle channel. It never carries TSF
 // frames and cannot be confused with the legacy Aux endpoint.
-inline const wchar_t *FANY_IME_VOICE_CONTROL_NAMED_PIPE = L"\\\\.\\pipe\\FanyImeVoiceControlNamedPipe";
+inline const wchar_t *FANY_IME_VOICE_CONTROL_NAMED_PIPE = L"\\\\.\\pipe\\PlayChatImeVoiceControlNamedPipe";
 inline constexpr uint32_t FANY_IME_TSF_DIAGNOSTIC_MAGIC = 0x474F4C54; // "TLOG"
 inline constexpr uint32_t FANY_IME_TSF_DIAGNOSTIC_VERSION = 1;
 inline constexpr size_t FANY_IME_TSF_DIAGNOSTIC_MAX_FRAME_BYTES = 16 * 1024;
@@ -34,7 +34,7 @@ inline constexpr size_t FANY_IME_TSF_DIAGNOSTIC_MAX_FRAME_BYTES = 16 * 1024;
 // namespace, so the pipe name must carry a session suffix (fast user switching
 // and RDP sessions could otherwise collide); both sides append the decimal
 // ProcessIdToSessionId(GetCurrentProcessId()) result.
-inline const wchar_t *FANY_IME_STATS_PIPE_NAME_PREFIX = L"\\\\.\\pipe\\FanyImeStatsNamedPipe-";
+inline const wchar_t *FANY_IME_STATS_PIPE_NAME_PREFIX = L"\\\\.\\pipe\\PlayChatImeStatsNamedPipe-";
 inline constexpr uint32_t FANY_IME_STATS_MAGIC = 0x54415453; // "STAT"
 inline constexpr uint32_t FANY_IME_STATS_VERSION = 1;
 inline constexpr size_t FANY_IME_STATS_MAX_FRAME_BYTES = 16 * 1024;
@@ -42,10 +42,10 @@ inline constexpr uint64_t FANY_IME_UNSOLICITED_REQUEST_ID = 0;
 inline constexpr uint64_t FANY_IME_NO_REQUEST_ID = UINT64_MAX;
 
 inline const std::vector<std::wstring> FANY_IME_EVENT_ARRAY = {
-    L"FanyImeKeyEvent",           // Event sent to UI process to notify time to update UI by new pinyin_string
-    L"FanyHideCandidateWndEvent", // Event sent to UI process to notify time to hide candidate window
-    L"FanyShowCandidateWndEvent", // Event sent to UI process to notify time to show candidate window
-    L"FanyMoveCandidateWndEvent", // Event sent to UI process to notify time to move candidate window
+    L"PlayChatImeKeyEvent",           // Event sent to UI process to notify time to update UI by new pinyin_string
+    L"PlayChatHideCandidateWndEvent", // Event sent to UI process to notify time to hide candidate window
+    L"PlayChatShowCandidateWndEvent", // Event sent to UI process to notify time to show candidate window
+    L"PlayChatMoveCandidateWndEvent", // Event sent to UI process to notify time to move candidate window
 };
 
 //
@@ -171,6 +171,8 @@ constexpr std::uint32_t HorizontalArrowSelection = 0x01000000u;
 // turned the feature on and CompositionRestore was negotiated; the Server strips it before any key-modifier policy
 // runs.
 constexpr std::uint32_t DirectHelpcodeEndTriggerRewrite = 0x00800000u;
+// KeyEvent Esc only: TSF waits for a SentenceDraft reply after discarding the raw spelling.
+constexpr std::uint32_t SentenceDraftCancelSpelling = 0x00400000u;
 
 constexpr std::uint32_t EncodeImeSwitchCapsLockSnapshot(bool enabled)
 {
@@ -362,7 +364,9 @@ constexpr std::uint32_t CompositionRestored = 14;
 constexpr std::uint32_t TrilingualCycle = 15;
 // Highest opcode a live Server may send. Local-only sentinels are larger and
 // must never be accepted as a Server frame.
-constexpr std::uint32_t MaxKnown = TrilingualCycle;
+// Fork: identical fields to CompositionRestored, retaining the whole sentence in preedit.
+constexpr std::uint32_t SentenceDraft = 16;
+constexpr std::uint32_t MaxKnown = SentenceDraft;
 // Local-only result. It is never sent over the pipe and must never be
 // interpreted as candidate text to commit.
 constexpr std::uint32_t TransportUnavailable = static_cast<std::uint32_t>(-1);
@@ -498,7 +502,9 @@ constexpr std::uint32_t UpdateInstallerReady = 40;
 // Backspace over the end block it opened (IsEndTriggerBackspaceAt), as Server-authoritative keys and rebuilds its
 // buffer from the Server's CompositionRestored reply. Older DLLs ignore the opcode and keep the keys as punctuation.
 constexpr std::uint32_t DirectHelpcodeEndTriggerChanged = 41;
-constexpr std::uint32_t MaxKnown = DirectHelpcodeEndTriggerChanged;
+// Fork: framed snapshot: request id TAB Chinese source TAB English result.
+constexpr std::uint32_t SentenceTranslationReady = 42;
+constexpr std::uint32_t MaxKnown = SentenceTranslationReady;
 // Source compatibility for the Server's historical spellings.
 constexpr std::uint32_t SwitchToEn = SwitchToEnglish;
 constexpr std::uint32_t SwitchToCn = SwitchToChinese;

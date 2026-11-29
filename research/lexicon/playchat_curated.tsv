@@ -1,0 +1,360 @@
+# PlayChat curated Dota 2 chat lexicon (Claude, 2026-11-28, written by hand, no paid API).
+# 中文写法<TAB>English<TAB>类别
+# 类别 → 优先级（同样长度的写法冲突时高的赢）：slang 90 > ability 80 > item 70 > hero 60 > mechanic 50 > official 40。
+# 写错的同音字（A帐、天伙）不用列：运行时按拼音自动容错，但会避开“限制/小于”这类真词。
+# block 类别：这个写法不当作术语（太常见、意思太多）。
+
+# ---- 装备：外号与中英混写 ----
+A杖	Aghs	item
+a杖	Aghs	item
+神杖	Aghs	item
+蓝杖	Aghs	item
+魔晶	Shard	item
+A晶	Shard	item
+黑皇	BKB	item
+黑皇杖	BKB	item
+跳刀	blink	item
+大跳	blink	item
+羊刀	hex	item
+推推	Force Staff	item
+推推棒	Force Staff	item
+大推推	Pike	item
+吹风	Eul's	item
+风杖	Eul's	item
+大吹风	Wind Waker	item
+微光	glimmer	item
+绿杖	Ghost Scepter	item
+虚灵	E-Blade	item
+虚灵刀	E-Blade	item
+否决	Nullifier	item
+紫怨	Orchid	item
+血棘	Bloodthorn	item
+散失	Diffusal	item
+分身斧	Manta	item
+狂战	BF	item
+狂战斧	BF	item
+大炮	Daedalus	item
+金箍棒	MKB	item
+冰眼	Skadi	item
+撒旦	Satanic	item
+龙心	Heart	item
+强袭	AC	item
+冰甲	Shiva's	item
+希瓦	Shiva's	item
+笛子	Pipe	item
+赤红甲	Crimson	item
+刃甲	Blade Mail	item
+莲花	Lotus	item
+林肯	Linken's	item
+刷新球	Refresher	item
+圣剑	Rapier	item
+不朽盾	Aegis	item
+复活盾	Aegis	item
+奶酪	Cheese	item
+真眼	sentry	item
+假眼	obs	item
+飞鞋	BoTs	item
+假腿	Treads	item
+相位鞋	Phase Boots	item
+秘法鞋	Arcane Boots	item
+绿鞋	Tranquils	item
+大绿鞋	Boots of Bearing	item
+大梅肯	Greaves	item
+梅肯	Mek	item
+隐刀	Shadow Blade	item
+大隐刀	Silver Edge	item
+辉耀	Radiance	item
+蝴蝶	Butterfly	item
+双刀	SnY	item
+电锤	Maelstrom	item
+大电锤	Mjollnir	item
+阿托斯	Atos	item
+黯灭	Deso	item
+晕锤	Basher	item
+大晕锤	Abyssal	item
+骨灰	Urn	item
+大骨灰	Vessel	item
+点金	Midas	item
+点金手	Midas	item
+连击刀	Echo Sabre	item
+玲珑心	Octarine	item
+血精石	Bloodstone	item
+红杖	Dagon	item
+大根	Dagon	item
+臂章	Armlet	item
+疯脸	MoM	item
+先锋盾	Vanguard	item
+以太	Aether Lens	item
+大勋章	Solar Crest	item
+勋章	Medallion	item
+银月	Moon Shard	item
+大支配	Overlord	item
+支配头盔	Dominator	item
+陨星锤	Meteor Hammer	item
+大魔棒	wand	item
+魔棒	stick	item
+魔瓶	bottle	item
+芒果	mango	item
+大药	salve	item
+小药	clarity	item
+吃树	tango	item
+树枝	branch	item
+鸡	courier	block
+买鸡	buy courier	item
+回城卷轴	TP	item
+飞鞋了	BoTs	item
+
+# ---- 技能：外号、简称（卡尔、潮汐、猛犸等常见大招） ----
+天火	Sun Strike	ability
+阳炎冲击	Sun Strike	ability
+陨石	Meteor	ability
+混沌陨石	Chaos Meteor	ability
+冰墙	Ice Wall	ability
+磁暴	EMP	ability
+电磁脉冲	EMP	ability
+飓风	Tornado	ability
+强袭飓风	Tornado	ability
+灵动迅捷	Alacrity	ability
+火人	Forge Spirit	ability
+熔炉精灵	Forge Spirit	ability
+超震声波	Deafening Blast	ability
+急速冷却	Cold Snap	ability
+幽灵漫步	Ghost Walk	ability
+鬼步	Ghost Walk	ability
+回音击	Echo Slam	ability
+沟壑	Fissure	ability
+狂战士之吼	Berserker's Call	ability
+斧王吼	Axe call	ability
+淘汰之刃	Culling Blade	ability
+肉钩	hook	ability
+屠夫钩	Pudge hook	ability
+钩子	hook	ability
+腐烂	Rot	ability
+肢解	Dismember	ability
+死亡一指	Finger	ability
+妖术	hex	ability
+变羊	hex	ability
+地刺	Earth Spike	ability
+神灭斩	Laguna	ability
+光击阵	LSA	ability
+龙破斩	Dragon Slave	ability
+冰封禁制	Frostbite	ability
+极寒领域	Freezing Field	ability
+雷神之怒	Zeus ult	ability
+X标记	X Mark	ability
+洪流	Torrent	ability
+幽灵船	Ghostship	ability
+风暴之拳	Storm Hammer	ability
+神之力量	God's Strength	ability
+锚击	Anchor Smash	ability
+两极反转	RP	ability
+授予力量	Empower	ability
+巨角冲撞	Skewer	ability
+黑洞	Black Hole	ability
+午夜凋零	Midnight Pulse	ability
+时间结界	Chrono	ability
+罩子	Chrono	ability
+时间漫游	Time Walk	ability
+剑刃风暴	Blade Fury	ability
+无敌斩	Omnislash	ability
+治疗守卫	Healing Ward	ability
+白牛冲	Bara charge	ability
+枷锁	Shackles	ability
+蛇棒	Serpent Wards	ability
+魔爪	Fiend's Grip	ability
+噩梦	Nightmare	ability
+死神镰刀	Reaper's Scythe	ability
+全局沉默	Global Silence	ability
+暗杀	Assassinate	ability
+月神之箭	Arrow	ability
+白虎箭	Mirana arrow	ability
+月之暗面	Moonlight Shadow	ability
+山崩	Avalanche	ability
+连环霜冻	Chain Frost	ability
+死亡守卫	Death Ward	ability
+麻痹药剂	Cask	ability
+割裂	Rupture	ability
+地狱火	Golem	ability
+致命链接	Fatal Bonds	ability
+静态风暴	Static Storm	ability
+动能力场	Kinetic Field	ability
+恶念瞥视	Glimpse	ability
+虚妄之诺	False Promise	ability
+涤罪之焰	Purifying Flames	ability
+薄葬	Shallow Grave	ability
+暗影波	Shadow Wave	ability
+守护天使	Guardian Angel	ability
+洗礼	Purification	ability
+回光返照	Borrowed Time	ability
+无光之盾	Aphotic Shield	ability
+神智之蚀	Sanity's Eclipse	ability
+星体禁锢	Astral	ability
+寒冬诅咒	Winter's Curse	ability
+灵魂隔断	Sunder	ability
+冰晶爆轰	Ice Blast	ability
+超新星	Supernova	ability
+变蛋	egg	ability
+墓碑	Tombstone	ability
+发射钩爪	Hookshot	ability
+发条钩	Clock hook	ability
+能量齿轮	Cogs	ability
+齿轮	Cogs	ability
+烈焰套索	Lasso	ability
+套索	Lasso	ability
+决斗	Duel	ability
+鱼人碎击	Slithereen Crush	ability
+梦境缠绕	Dream Coil	ability
+相位转移	Phase Shift	ability
+球状闪电	Ball Lightning	ability
+无影拳	Sleight of Fist	ability
+残焰	Fire Remnant	ability
+自然之怒	Wrath of Nature	ability
+发芽	Sprout	ability
+雪球	Snowball	ability
+海象神拳	Walrus Punch	ability
+暗影之舞	Shadow Dance	ability
+海妖之歌	Song	ability
+睡歌	Song	ability
+石化凝视	Stone Gaze	ability
+静电连接	Static Link	ability
+激光	Laser	ability
+再充能	Rearm	ability
+遥控炸弹	Remote Mines	ability
+撕裂大地	Split Earth	ability
+真空	Vacuum	ability
+离子外壳	Ion Shell	ability
+掘地穿刺	Burrowstrike	ability
+马蹄践踏	Hoof Stomp	ability
+奔袭冲撞	Stampede	ability
+竞技场	Arena	ability
+灵魂枷锁	Soulbind	ability
+技能窃取	Spell Steal	ability
+偷技能	steal spell	ability
+时光倒流	Time Lapse	ability
+化学狂暴	Chemical Rage	ability
+不稳定化合物	Concoction	ability
+移形换位	Swap	ability
+魔法箭	Magic Missile	ability
+波浪形态	Waveform	ability
+神秘之耀	Mystic Flare	ability
+上古封印	Ancient Seal	ability
+法力虚空	Mana Void	ability
+烈焰焚身	Macropyre	ability
+冰封路径	Ice Path	ability
+关小黑屋	Astral	ability
+羁绊	Tether	ability
+黑暗之门	Fiend's Gate	ability
+狂风	Gust	ability
+小黑沉默	Drow gust	ability
+疯狂生长	Overgrowth	ability
+感染	Infest	ability
+
+# ---- 英雄：常见外号补充 ----
+大斧	Axe	hero
+剑圣	Jugg	hero
+树精	Treant	hero
+修补	Tinker	hero
+狙击	Sniper	hero
+死灵法师	Necro	hero
+伐木	Timber	hero
+娜迦	Naga	hero
+孙悟空	MK	hero
+猴王	MK	hero
+蛇发女妖	Medusa	hero
+土猫	Earth Spirit	hero
+紫猫	Void Spirit	hero
+火猫	Ember	hero
+蓝猫	Storm	hero
+电猫	Storm	hero
+小松鼠	Hoodwink	hero
+冰女	CM	hero
+火女	Lina	hero
+大鱼	Slardar	hero
+小鱼	Slark	hero
+船长	Kunkka	hero
+屠夫	Pudge	hero
+胖子	Pudge	hero
+卡尔	Invoker	hero
+小牛	ES	hero
+牛头	ES	hero
+大牛	ET	hero
+人马	Centaur	hero
+双头龙	Jakiro	hero
+冰龙	WW	hero
+毒龙	Viper	hero
+火枪	Sniper	hero
+小黑	Drow	hero
+白虎	Mirana	hero
+蚂蚁	Weaver	hero
+蜘蛛	Brood	hero
+小狗	LS	hero
+小强	Nyx	hero
+光法	KotL	hero
+老鹿	Lesh	hero
+小鹿	Ench	hero
+小精灵	Io	hero
+萨尔	Disruptor	hero
+
+# ---- 机制与常用说法 ----
+魔免	magic immune	mechanic
+技能免疫	spell immune	mechanic
+眩晕	stun	mechanic
+被晕	stunned	mechanic
+减速	slow	mechanic
+缴械	disarm	mechanic
+驱散	dispel	mechanic
+真视	true sight	mechanic
+冷却	cooldown	mechanic
+技能冷却	cooldown	mechanic
+被动	passive	mechanic
+打钱	farm	slang
+刷钱	farm	slang
+发育	farm	slang
+抓人	gank	slang
+反蹲	counter gank	slang
+蹲人	ambush	slang
+拆塔	take tower	slang
+推塔	push tower	slang
+一塔	T1	slang
+二塔	T2	slang
+三塔	T3	slang
+高地塔	T3	slang
+野区	jungle	slang
+打野	jungle	slang
+河道	river	slang
+上路	top	slang
+中路	mid	slang
+下路	bot	slang
+优势路	safe lane	slang
+劣势路	offlane	slang
+中单	mid	slang
+大哥	carry	block
+核心	core	slang
+酱油	support	slang
+团灭	wiped	slang
+速推	fast push	slang
+拖后期	go late	slang
+偷盾	sneak rosh	slang
+抢盾	contest rosh	slang
+拿盾	take rosh	slang
+越塔	tower dive	slang
+断兵	cut wave	slang
+卡位	block	slang
+对线	laning	slang
+换线	swap lanes	slang
+买眼	buy wards	slang
+做视野	ward up	slang
+没视野	no vision	slang
+有视野	vision	slang
+拉扯	kite	slang
+先手	initiate	slang
+开团	engage	slang
+反打	counter	slang
+秒了	burst down	slang
+控符	control runes	slang
+抢符	take rune	slang
+双倍符	DD rune	slang
+隐身符	invis rune	slang
+赏金符	bounty rune	slang
+智慧符	wisdom rune	slang
+魔方	Tormentor	slang

@@ -1,0 +1,6 @@
+include("${CMAKE_CURRENT_LIST_DIR}/toolchain-clangcl.cmake")
+set(CMAKE_SYSTEM_PROCESSOR X86)
+string(REPLACE "--target=x86_64-pc-windows-msvc" "--target=i686-pc-windows-msvc" _x86_c "${CMAKE_C_FLAGS}")
+string(REPLACE "--target=x86_64-pc-windows-msvc" "--target=i686-pc-windows-msvc" _x86_cxx "${CMAKE_CXX_FLAGS}")
+set(CMAKE_C_FLAGS "${_x86_c}" CACHE STRING "" FORCE)
+set(CMAKE_CXX_FLAGS "${_x86_cxx}" CACHE STRING "" FORCE)

@@ -2,6 +2,7 @@
 
 #include "config/ime_config.h"
 #include "engine_input_session.h"
+#include "playchat_domain_dictionary.h"
 #include "engine/shuangpin/shuangpin_profile.h"
 #include "engine/user_dictionary/user_dictionary_journal.h"
 #include "utils/common_utils.h"
@@ -50,6 +51,9 @@ std::shared_ptr<IInputSession> CreateInputSessionFromConfig()
     // wait for the commit. An installer upgrade ships a fresh rollback-mode file,
     // so this runs at every session creation, not once.
     (void)user_dictionary::enable_write_ahead_log(CommonUtils::get_ime_data_path() + "\\msime.db");
+    // PlayChat: merge the bundled Dota 2 words once per patch version (also after an upgrade that kept old data).
+    (void)playchat::ApplyDomainDictionary(CommonUtils::get_ime_data_path() + "\\msime.db",
+                                          playchat::BundledDomainDictionaryPath());
     const std::string backend = DescribeEffectiveInputSessionBackendFromConfig();
     const ShuangpinProfile &shuangpin_profile = GetShuangpinProfile(GetConfiguredShuangpinSchema());
     if (backend == "engine-shuangpin")

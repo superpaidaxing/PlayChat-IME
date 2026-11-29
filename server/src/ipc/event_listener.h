@@ -12,6 +12,7 @@
 #include "english/english_ime.h"
 #include "mixed/mixed_candidates.h"
 #include "engine/contracts/temporary_japanese_input.h"
+#include "engine/contracts/sentence_translation.h"
 
 inline std::condition_variable pipe_queueCv;
 inline std::atomic_bool pipe_running = true;
@@ -24,6 +25,11 @@ inline std::atomic<bool> g_candidate_move_msg_pending{false};
 
 namespace FanyNamedPipe
 {
+inline PlayChat::SentenceDraft g_sentence_draft;
+std::wstring SentenceDraftPayload();
+void PrewarmSentenceTranslator();
+void EnqueueSentenceTranslation(uint64_t request_id);
+void EnqueueSentenceAcknowledgement(std::uint64_t id);
 FanyImeTemporaryJapanese::Policy TemporaryJapanesePolicy();
 std::wstring TemporaryJapanesePolicyPayload();
 enum class CandidateUiAction
@@ -48,8 +54,8 @@ void ToTsfWorkerThreadPipeEventListenerLoopThread();
 // once the window is available; a no-op when nothing was deferred.
 void ReplayDeferredClientActivation();
 
-void PrepareCandidateList(uint64_t client_id, uint64_t activation_epoch);
-void ClearState();
+void PrepareCandidateList(uint64_t client_id, uint64_t activation_epoch, uint64_t request_id = 0);
+void ClearState(bool preserve_sentence = false);
 void RegisterStatusSnapshotWindow(HWND toolbar_window);
 void EnqueueCloudCandidate(const std::string &candidate, const std::string &pinyin, uint64_t generation);
 void EnqueueAiCandidate(const std::string &candidate, const std::string &identity, uint64_t generation);

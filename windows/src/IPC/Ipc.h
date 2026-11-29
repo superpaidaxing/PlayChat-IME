@@ -58,6 +58,7 @@ bool MarkNamedpipeSessionDirtyForOwner(_In_ const void *owner);
 bool EnsureNamedpipeFocusSessionActivated();
 bool SupportsCharacterSetShortcut();
 bool SupportsCompositionRestore();
+bool SupportsSentenceDraftCancelSpelling();
 // 候选态下的普通左右键交给 Server 决定移高亮还是移光标：Server 打开了横排左右键选词、协商过 CompositionRestore
 // （光标移动要靠它的回复落地），且不是 UILess 宿主。
 bool UsesHorizontalArrowSelection();
@@ -84,6 +85,8 @@ int WriteDataToSharedMemory(           //
 );
 KeyEventSendResult SendKeyEventToUIProcess(_Out_opt_ uint64_t *requestId = nullptr, unsigned inputStateAction = 0);
 void DebugTsfKeyLatency(_In_z_ const wchar_t *stage, uint64_t requestId, double elapsedMs, HRESULT result);
+long long TsfPlayChatTimingCounter();
+void DebugTsfPlayChatTiming(const wchar_t *stage, uint64_t key, uint64_t sentence, long long counter, HRESULT result);
 void DebugTsfIssue47(_In_z_ const wchar_t *stage, uint64_t requestId, UINT code, WCHAR wch, UINT category,
                      UINT function, int eaten, BOOL composing, size_t virtualKeyLength, HRESULT result,
                      uint64_t correlationToken = 0);

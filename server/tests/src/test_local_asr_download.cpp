@@ -146,7 +146,7 @@ int main()
         const fs::path root = keep && *keep ? fs::path(keep) : fs::path(temp) / L"msime 本地语音测试";
         fs::remove_all(root);
         fs::create_directories(root);
-        _wputenv_s(L"METASEQUOIA_IME_DATA_DIR", root.c_str());
+        _wputenv_s(L"PLAYCHAT_IME_DATA_DIR", root.c_str());
         TestWithoutNetwork(root);
         if (const int models = TestRealArchives())
             std::cout << "real archive install passed (" << models << " models)\n";

@@ -1,0 +1,5 @@
+{
+  "name": "playchat-ime-dependencies",
+  "version-string": "0.2.0",
+  "dependencies": ["fmt", "spdlog", "sqlite3", "tomlplusplus", "nlohmann-json", "zlib", "boost-locale", "boost-json", "boost-range", "boost-algorithm", "boost-filesystem", "boost-uuid", "utfcpp", {"name":"curl", "default-features":false, "features":["ssl"]}]
+}

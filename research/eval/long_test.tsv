@@ -1,0 +1,102 @@
+# Hand-written long Dota chat test set (Claude, 2026-11-24, no paid API). Written BEFORE tuning the splitter; frozen.
+# source<TAB>reference<TAB>must: one group per clause in order, separated by " ; ", each group a case-insensitive regex.
+我们先去推上路二塔，然后回来守中路，等宙斯大好了再去打肉山	push top t2 first, then come back and defend mid, take rosh when Zeus ult is ready	top ; mid|middle ; rosh|roshan
+对面五个人都在下路，我们去推上路，火枪你带一下中路兵线，别死了	all 5 of them are bot, let's push top, Sniper push the mid wave, don't die	5|five|bot|bottom ; top ; sniper|mid ; die|dying|careful
+我买了跳刀以后我们就可以主动开团了，你们跟紧我，我跳进去你们马上放技能	once I have blink we can start fights, stay close to me, use your spells right after I jump in	blink ; follow|close|stick|with me ; spell|skill|abilit
+刚才那波我们打得不好，主要是没有视野，下次先插眼再进野区	we played that fight badly, mostly no vision, next time ward first before going into the jungle	fight|bad|badly|poor ; vision ; ward ; jungle
+小鹿你去对面野区插个眼，看看他们在不在打肉山，有消息马上告诉我们	Ench go ward their jungle, see if they're doing rosh, tell us right away	ench|ward ; rosh|roshan ; tell|let us know|inform|report
+我在中路被抓了三次了，对面中单太强了，你们能不能来帮我一下	I got ganked mid 3 times, their mid is too strong, can you guys come help me	3|three|ganked ; strong|good|fed ; help
+我没大，你们先别开，等我十秒	no ult, don't engage yet, wait 10s for me	ult ; engage|go|start|fight|open|initiate ; wait|10
+他们来了五个，我们撤到高台，等他们BKB结束再打	5 of them coming, back to high ground, fight after their bkb ends	5|five ; high ground|hg|cliff|back|retreat ; bkb
+我去拉野，你们先推中路，打完我们一起去打肉山	I'll pull, you push mid first, after that we all go rosh	pull|jungle|camp|farm ; mid ; rosh|roshan
+对面火枪有跳刀了，你们小心，别站一起	their Sniper has blink now, careful, don't stand together	blink ; care|careful ; together|clump|group|stack|close
+我刚才网卡了，不是故意的，下一波我先开团	I lagged just now, not on purpose, I'll start the next fight	lag|internet|net|connection ; purpose|intention|meant ; engage|initiate|start|open|fight
+我回城补给一下，马上回来，你们别打团	going back to heal, back soon, don't team fight	base|back|home|heal|tp|regen|refill ; back|return|soon|right ; fight
+宙斯还有二十秒复活，我们先撤，等他活了再打	Zeus respawns in 20s, let's back first, fight when he's alive	zeus|20 ; back|retreat|fall back|pull out ; fight|alive|respawn
+你们看小地图，对面四个人往上路走了，我们去打肉山	look at the minimap, 4 of them are going top, let's go rosh	map ; 4|four|top ; rosh|roshan
+中路的兵线进塔了，谁有空去清一下，我在下路走不开	mid wave is at our tower, whoever is free go clear it, I can't leave bot	wave|creep|tower ; clear|free ; bot|bottom|leave|busy
+我有黑皇杖了，可以打了，你们跟上	I have bkb now, we can fight, follow me	bkb ; fight ; follow|come
+别追了，他有闪烁，回来推塔	stop chasing, he has blink, come back and push the tower	chas ; blink ; tower|push
+火女你站后面一点，对面白牛会冲你，留个技能保自己	Lina stand further back, their Bara will charge you, save a spell to protect yourself	lina|back ; bara|spirit breaker|charge ; save|keep|spell|skill
+我们兵线都推出去了，可以去打肉山了，带上真眼	our waves are pushed out, we can do rosh now, bring sentries	wave|push ; rosh|roshan ; sentry|sentries|true sight|dust|ward
+天黑了，对面夜魔很强，我们不要分开，一起走	it's night, their NS is strong, don't split, move together	night|dark ; ns|night stalker|strong ; split|separate|apart ; together
+对面有隐身英雄，买个粉，不然会被一直抓	they have an invis hero, buy dust, or we'll keep getting ganked	invis|invisible|stealth ; dust|sentry|gem ; gank|caught|pick
+你们先打，我TP过去，大概十五秒	start the fight, I'll tp in, about 15s	fight|go|start ; tp|teleport ; 15|fifteen
+我这把出辅助装，你们大哥多吃点钱	I'm going support items this game, carries take more farm	support ; farm|gold|money|carry|core
+敌法已经有分身斧了，他马上要来推我们高地了，我们得准备买活	AM has manta now, he's going to push our high ground soon, we need buyback	manta|am|anti ; high ground|hg|base ; buyback|buy back
+他们五个抱团推中，我们守高，别下去送	all 5 grouped pushing mid, we defend high ground, don't go down and feed	5|five|mid ; defend|hold|hg|high ground ; feed|die
+我的大还有三十秒，你们拖一下，别急着打	my ult is up in 30s, stall a bit, don't rush the fight	ult|30 ; stall|delay|hold|drag|wait ; rush|hurry|fight
+潮汐大好了，等他先开，我们再跟上去放技能	Tide ult is ready, wait for him to engage, then we follow with spells	tide|ult ; wait|engage ; follow|spell|skill
+我在对面野区，他们看不到我，等你们打起来我就切后排	I'm in their jungle, they can't see me, when you start fighting I'll dive the backline	jungle ; see|vision|invis ; backline|back line|dive|support
+这波没打好是我的问题，我跳早了，下次我等你们	my bad that fight, I jumped too early, next time I'll wait for you	my bad|my fault|sorry|problem ; early|blink|jump ; wait
+我们经济落后了，别硬打，带线发育，等大哥出装	we're behind in gold, don't force fights, split push and farm, wait for carry items	behind|gold|net|economy ; force|fight ; farm|push|split|lane ; carry|item
+对面幽鬼要出辉耀了，我们得在二十五分钟前结束比赛	their Spectre is getting radiance, we need to end before 25 minutes	spectre|radiance ; end|finish|win|25
+先把对面辅助杀了，他们没眼我们就好打了	kill their supports first, without wards it's easy for us	support ; ward|vision|easy
+我买了宝石，别让我死了，不然宝石会掉	I bought gem, don't let me die, or the gem drops	gem ; die|dead|death ; drop|lose
+小小有大了，你们离他远一点，别被扔到塔下	Tiny has ult, stay away from him, don't get tossed under the tower	tiny|ult ; away|distance|far ; toss|throw|tower
+我们分两路推，我和火女推上，你们三个推下	let's split push 2 lanes, me and Lina top, you 3 bot	split|two|2|lane ; lina|top ; 3|three|bot|bottom
+你别一个人在外面刷，对面会来抓你的，跟我们一起	don't farm alone out there, they will gank you, stay with us	alone|farm ; gank|catch|kill ; together|with us|group
+他们在打肉山，我们现在去抢，带好控制	they're doing rosh, let's go contest now, keep your disables ready	rosh|roshan ; contest|steal|go ; disable|stun|control
+我开雾了，大家过来跟着我，别走太快	I used smoke, everyone come follow me, don't walk too fast	smoke ; follow|come ; fast|quick
+敌法在下路发育，我们四个人去抓他，你守中	AM is farming bot, the four of us go gank him, you hold mid	am|anti|farm|bot ; gank|catch|4|four ; mid
+你们不要乱买装备，先出个推推棒保命	don't buy random items, get force staff first to survive	item|buy ; force|staff
+冰女大招放了，快打断她，不然我们全死	CM is ulting, interrupt her quick, or we all die	cm|crystal|ult ; interrupt|stop|stun|cancel ; die|dead
+你那边有人吗，没有的话我过来帮你推	anyone near you, if not I'll come help you push	anyone|someone|enemy|anybody ; help|push
+我们把对面兵营拆了，然后回家补状态，别贪	let's take their rax, then go home to heal, don't be greedy	rax|barracks ; home|base|heal|back ; greedy|greed
+第一个肉山盾给大哥，第二个给中单	first aegis for the carry, second one for mid	aegis|rosh|first|carry ; second|mid
+谁有魔棒，借我一下，我没蓝了	who has a stick, I have no mana	stick|wand|who ; mana|oom
+别在河道站着，对面有眼，我们换个地方等	don't stand in the river, they have a ward, let's wait somewhere else	river ; ward|vision ; wait|elsewhere|somewhere|another|move
+今天晚上就打这一把，打完我要睡觉了	this is my last game tonight, going to sleep after	last|one|game|tonight ; sleep|bed
+对面有个人一直在骂我，你们别理他，好好打	someone keeps flaming me, ignore him, just play	flame|cursing|scold|insult|toxic|abus ; ignore|don't mind|dont mind ; play
+我感觉这把能赢，对面阵容后期不行，我们拖到后期	I think we can win, their lineup is bad late, let's go late game	win ; lineup|draft|late ; late
+你们谁去买一下信使，我们还没有鸡	who is buying courier, we don't have one yet	courier|who ; courier|yet|still|don't have|no
+我的位置是四号位，我去游走，下路靠你们了	I'm pos 4, I'll roam, bot is up to you	4|four|pos ; roam|gank ; bot|bottom
+跳刀在CD，等五秒我再进，你们先别交技能	blink is on cooldown, wait 5s then I go in, don't use spells yet	blink|cd|cooldown ; 5|five ; spell|skill|abilit
+别打那个幻象，真身在后面，看他的血条	don't hit the illusion, the real one is behind, check his hp bar	illusion ; real|behind ; hp|health|bar
+这个龙心太关键了，你先出，然后再出BKB	heart is key, get it first, then bkb	heart ; first|get ; bkb
+他们有三个人没买活了，我们现在就上高	3 of them have no buyback, let's go high ground now	3|three|buyback|buy back ; high ground|hg|now|push
+你先买个鞋子，然后去中路帮忙，中路一直被压	buy boots first, then go help mid, mid is getting pressured	boots|shoes ; help|mid ; pressure|push|lose|behind|struggl
+我没TP了，你们先打，我走过去要一会儿	I have no tp, start without me, walking over takes a while	tp|teleport ; fight|go|start ; walk|while|time
+上路已经被推到二塔了，谁回去守一下，不然高地要掉	top is pushed to t2, someone go defend, or we lose high ground	top|t2|tower ; defend|someone|who ; high ground|hg|lose
+你帮我拉一下野，我去中路发育，十分钟以后我们去打肉山	pull for me, I'll farm mid, after 10 minutes we go rosh	pull|stack|camp ; mid|farm ; 10|ten|rosh|roshan
+他们骗我们去打肉山，其实五个人都在附近，别进去	they're baiting us into rosh, actually all 5 are nearby, don't go in	bait|trick|trap|fake ; 5|five|near|around ; don't go|dont go|stay out|stay away|in
+小鱼已经很肥了，我们必须先杀他，别让他进野区刷	Slark is fed, we must kill him first, don't let him farm the jungle	slark|fed|farm ; kill|focus|first ; jungle|farm
+我先控蓝猫，你们集火他，他死了这波就赢了	I'll stun Storm, you all focus him, if he dies we win the fight	stun|disable|control|storm ; focus|kill|burst|hit ; win|die|dead
+我买了微光，团战的时候我可以救你们一个人	I bought glimmer, in team fights I can save one of you	glimmer ; fight|save|one
+大家集合，带好道具，五秒后从左边进	everyone group up, bring items, go in from the left in 5s	group|gather ; item|bring ; left|5|five
+我刚才看到对面中单买了紫怨，你们小心别被沉默	I saw their mid bought orchid, careful not to get silenced	orchid|mid ; silence|careful
+我被晕了，救我，我马上就死了	I'm stunned, help me, I'm about to die	stun ; help|save ; die|dead|dying
+对面这么多控，我们出几个林肯，不然打不了	they have lots of disables, let's buy some linkens, or we can't fight	disable|stun|control ; linken|sphere ; fight
+不要再送了，对面都快超神了，我们稳一点	stop feeding, they're almost godlike, let's play safe	feed|die ; godlike|fed|strong|rampage ; safe|careful|slow|calm
+我们赢了这波团，赶快推上去，别给他们复活的时间	we won the fight, push up now, don't give them time to respawn	won|win ; push ; respawn|revive|time
+你买个大魔棒吧，对面法师多，我们需要血量	get a wand, they have many casters, we need hp	wand|stick ; caster|magic|mage|spell ; hp|health|hit points
+我去对面野区偷钱，你们帮我看着小地图，有人来就提醒我	I'll farm their jungle, watch the minimap for me, warn me if someone comes	jungle|farm|steal ; map ; warn|tell|remind|call
+我们打了一波，对面掉了两个人，但是我们也没大了	we fought, they lost 2, but we have no ults now	fight|fought ; 2|two ; ult
+这把我们队里没有控，所以只能等对面先开	our team has no disables this game, so we can only wait for them to engage	disable|control|stun ; wait|engage
+别抢我的兵，我是一号位，你去拉野	don't steal my creeps, I'm pos 1, go pull	creep|farm|last|steal ; 1|one|carry|pos ; pull|stack|jungle
+暂停一下，我队友掉线了，他马上回来	pause please, my teammate disconnected, he'll be back soon	pause ; disconnect|dc|drop|lost connection|offline ; back|soon|return
+他们都在打我们中塔，我TP过去守，你们从后面绕	they're all hitting our mid tower, I'll tp to defend, you flank from behind	mid|tower ; tp|defend ; behind|flank|back|around
+对面先知在偷我们的塔，谁去处理一下，不然我们会输	their Prophet is backdooring our tower, someone deal with it, or we lose	prophet|furion|np|tower ; someone|who|deal ; lose
+我没钱买活了，这波千万别打，等我们拉开装备差	no gold for buyback, really don't fight this one, wait until we're ahead in items	buyback|buy back|gold ; fight ; wait|item|ahead
+你带了真眼吗，对面有个隐身的在我们野区	do you have sentry, an invis hero is in our jungle	sentry|ward ; invis|invisible ; jungle
+谢谢你刚才救了我，下次我也帮你	thanks for saving me just now, I'll help you next time	thank|thx|ty ; help|save|next
+我们推掉了上路高地，现在去中路，他们没买活了	we took top high ground, now go mid, they have no buyback	top|high ground|rax ; mid ; buyback|buy back
+别急着进高，对面大还没交，等他们先放	don't rush high ground, they still have ults, wait for them to use them first	rush|high ground|hg ; ult ; wait|use
+我肚子疼，去一下厕所，两分钟就回来	stomach ache, going to the toilet, back in 2 minutes	stomach|belly|sick ; toilet|bathroom|restroom|wc ; 2|two|back
+我们这把打得很好，大家继续保持，别浮躁	we're playing well, keep it up, don't get cocky	well|good|nice ; keep ; cocky|tilt|rush|calm|careless|arrogant|impatient
+他们准备打肉山了，我在附近插了眼，看得到	they're about to do rosh, I warded nearby, I can see it	rosh|roshan ; ward|eye ; see|vision
+你是不是买错了，这个装备对你没用，换个别的	did you buy the wrong item, it's useless for you, get something else	wrong|mistake ; useless|no use|not useful|doesn't help ; else|another|other|change|switch
+我先去拿神符，然后去下路抓一波，你们准备好	I'll get the rune first, then gank bot, get ready	rune ; gank|bot|bottom ; ready
+对面拍拍熊在打肉山，我们去打断，带上推推	their Ursa is doing rosh, let's interrupt, bring force	ursa ; interrupt|stop|contest|go ; force
+我们的眼被拆了，我再去插，你们先别过去	our wards got dewarded, I'll ward again, don't go there yet	ward|deward ; ward|again|place ; go|there|yet
+他有五千块了，马上要出圣剑了，我们一定要先杀他	he has 5k gold, about to buy rapier, we must kill him first	5|5000|five|gold ; rapier ; kill|first
+别放大了，他有林肯，先用小技能破掉	don't ult, he has linkens, pop it with a small spell first	ult ; linken|sphere ; pop|break|spell|skill
+我们三个去抓中，他没眼，快点过去	the three of us gank mid, he has no wards, quick	3|three|gank|mid ; ward|vision ; quick|fast|hurry|now
+这波我没看到，以为你在后面，下次我会注意	I didn't see that one, thought you were behind, I'll be careful next time	see|saw|notice ; behind|back ; careful|attention|notice|watch
+对面有人在我们家里，回城守一下，不然要掉兵营了	someone is in our base, tp back and defend, or we lose rax	base|home ; tp|back|defend ; rax|barrack|lose
+我是第一次玩这个英雄，大家多担待一点	first time playing this hero, please bear with me	first|hero|new ; bear|patient|understand|forgive|sorry|pls|please
+等我出了跳刀，我们就去上路抓他们的大哥	once I get blink, we go gank their carry top	blink ; gank|catch|carry|top
+你们打肉山，我在外面看着，有人来我就叫	you do rosh, I'll watch outside, I'll call if someone comes	rosh|roshan ; watch|outside|look ; call|tell|warn|ping|shout|let you know
+我们中路的塔还有一半血，可以去打一下他们的塔	our mid tower has half hp, we can go hit their tower	mid|tower|half ; hit|push|their tower|attack
+他们下路没有眼，我们开雾从下面绕过去	no wards bot for them, let's smoke and go around from below	ward|vision ; smoke ; around|bot|bottom|flank|below
+我先撤了，没血了，你们自己小心	I'm backing, low hp, you guys careful	back|retreat|leaving|go back ; hp|health|low ; care|careful

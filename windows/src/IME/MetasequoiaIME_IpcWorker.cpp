@@ -20,6 +20,7 @@
 #include <vector>
 #include "FanyLog.h"
 #include "Ipc.h"
+#include "../../../engine/contracts/sentence_translation.h"
 #include "CommonUtils.h"
 #include "Global/FanyDefines.h"
 #include "Utils/FanyUtils.h"
@@ -86,7 +87,10 @@ void CMetasequoiaIME::_AssembleVoiceCompositionFrame(const FanyImeNamedpipeDataT
         return;
     }
 
-    const UINT windowMessage = buf.msg_type == Global::DataToTsfWorkerThreadMsgType::CommitVoiceComposition
+    const UINT windowMessage = buf.msg_type == FanyImeWorkerReplyType::SentenceTranslationReady
+                                   ? WM_CommitSentenceTranslation
+                               : (buf.msg_type == Global::DataToTsfWorkerThreadMsgType::CommitVoiceComposition ||
+                                  buf.msg_type == FanyImeWorkerReplyType::SentenceTranslationReady)
                                    ? WM_CommitVoiceComposition
                                    : WM_UpdateVoiceComposition;
     const std::wstring snapshot = std::move(_voiceCompositionAssemble);
@@ -104,10 +108,22 @@ void CMetasequoiaIME::_DispatchUnsolicitedVoiceText(WPARAM wParam, KEYSTROKE_FUN
     {
         return;
     }
-    if (!_IsFocusSessionCurrent(request.focusToken) || !_IsCompositionEpochCurrent(request.compositionEpoch))
+    const bool current =
+        _IsFocusSessionCurrent(request.focusToken) && _IsCompositionEpochCurrent(request.compositionEpoch);
+    if (function == FUNCTION_COMMIT_SENTENCE_TRANSLATION)
     {
-        return;
+        if (const auto counter = TsfPlayChatTimingCounter())
+        {
+            const std::wstring_view payload{request.text};
+            const auto separator = payload.find(L'\t');
+            if (separator != std::wstring_view::npos)
+                DebugTsfPlayChatTiming(current ? L"owner-dispatch" : L"owner-stale", 0,
+                                       PlayChat::ParseSentenceDeliveryId(payload.substr(0, separator)), counter,
+                                       current ? S_OK : S_FALSE);
+        }
     }
+    if (!current)
+        return;
     ITfDocumentMgr *pDocMgrFocus = nullptr;
     ITfContext *pContext = nullptr;
     if (SUCCEEDED(_GetThreadMgr()->GetFocus(&pDocMgrFocus)) && pDocMgrFocus)
@@ -462,7 +478,8 @@ void CMetasequoiaIME::IpcWorkerThread(CMetasequoiaIME *pIME)
             validFrame = FanyImeEnumerationComma::IsValidPayload(buf.data[0]) && buf.data[1] == L'\0';
         }
         if (validFrame && (buf.msg_type == Global::DataToTsfWorkerThreadMsgType::UpdateVoiceComposition ||
-                           buf.msg_type == Global::DataToTsfWorkerThreadMsgType::CommitVoiceComposition))
+                           (buf.msg_type == Global::DataToTsfWorkerThreadMsgType::CommitVoiceComposition ||
+                            buf.msg_type == FanyImeWorkerReplyType::SentenceTranslationReady)))
         {
             validFrame = FanyImeVoiceCompositionPipe::ParseFrame(buf.data).valid;
         }
@@ -506,7 +523,8 @@ void CMetasequoiaIME::IpcWorkerThread(CMetasequoiaIME *pIME)
         if (!validFrame)
         {
             if (buf.msg_type == Global::DataToTsfWorkerThreadMsgType::UpdateVoiceComposition ||
-                buf.msg_type == Global::DataToTsfWorkerThreadMsgType::CommitVoiceComposition ||
+                (buf.msg_type == Global::DataToTsfWorkerThreadMsgType::CommitVoiceComposition ||
+                 buf.msg_type == FanyImeWorkerReplyType::SentenceTranslationReady) ||
                 buf.msg_type == Global::DataToTsfWorkerThreadMsgType::CancelVoiceComposition)
             {
                 pIME->_ResetVoiceCompositionAssemble();
@@ -540,7 +558,8 @@ void CMetasequoiaIME::IpcWorkerThread(CMetasequoiaIME *pIME)
                 buf.msg_type == Global::DataToTsfWorkerThreadMsgType::PipeReady ||
                 buf.msg_type == Global::DataToTsfWorkerThreadMsgType::FocusSessionReady ||
                 buf.msg_type == Global::DataToTsfWorkerThreadMsgType::UpdateVoiceComposition ||
-                buf.msg_type == Global::DataToTsfWorkerThreadMsgType::CommitVoiceComposition ||
+                (buf.msg_type == Global::DataToTsfWorkerThreadMsgType::CommitVoiceComposition ||
+                 buf.msg_type == FanyImeWorkerReplyType::SentenceTranslationReady) ||
                 buf.msg_type == Global::DataToTsfWorkerThreadMsgType::CancelVoiceComposition ||
                 buf.msg_type == Global::DataToTsfWorkerThreadMsgType::UiLessCandidatesChanged ||
                 buf.msg_type == Global::DataToTsfWorkerThreadMsgType::UpdateInstallerReady)
@@ -556,7 +575,8 @@ void CMetasequoiaIME::IpcWorkerThread(CMetasequoiaIME *pIME)
         }
 
         const bool isVoiceSnapshot = buf.msg_type == Global::DataToTsfWorkerThreadMsgType::UpdateVoiceComposition ||
-                                     buf.msg_type == Global::DataToTsfWorkerThreadMsgType::CommitVoiceComposition;
+                                     (buf.msg_type == Global::DataToTsfWorkerThreadMsgType::CommitVoiceComposition ||
+                                      buf.msg_type == FanyImeWorkerReplyType::SentenceTranslationReady);
         if (!isVoiceSnapshot)
         {
             pIME->_ResetVoiceCompositionAssemble();
@@ -598,7 +618,8 @@ void CMetasequoiaIME::IpcWorkerThread(CMetasequoiaIME *pIME)
             }
         }
         else if (buf.msg_type == Global::DataToTsfWorkerThreadMsgType::UpdateVoiceComposition ||
-                 buf.msg_type == Global::DataToTsfWorkerThreadMsgType::CommitVoiceComposition)
+                 (buf.msg_type == Global::DataToTsfWorkerThreadMsgType::CommitVoiceComposition ||
+                  buf.msg_type == FanyImeWorkerReplyType::SentenceTranslationReady))
         {
             pIME->_AssembleVoiceCompositionFrame(buf);
         }

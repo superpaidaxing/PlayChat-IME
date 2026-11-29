@@ -1,0 +1,52 @@
+# Fresh long Dota chat test set #2 (Claude, 2026-11-24). Written AFTER slang/split rules were frozen; used once for the final number.
+# source<TAB>reference<TAB>must groups (one per clause, case-insensitive regex)
+蓝猫在中路很肥，你们别单独去抓他，等我们四个一起	Storm is fed mid, don't gank him alone, wait for the four of us	storm|fed|mid ; alone|single|solo ; 4|four|together|wait
+我已经三级了，可以去抓上路，你们准备好跟上	I'm level 3, can go gank top, get ready to follow	3|three|level ; top|gank ; follow|ready
+对面巫妖在下路一直压我们，我需要一个人来帮忙	their Lich keeps harassing us bot, I need someone to help	lich|bot|bottom|harass|press ; help|someone
+你看他们的英雄都不在地图上，可能在打肉山，我们去看看	none of their heroes are on the map, maybe they're doing rosh, let's go check	map|missing|mia|none ; rosh|roshan ; check|look|see
+我的鞋子还没出，先别叫我去团，我还在打钱	I don't have boots yet, don't call me to fights, I'm still farming	boots|shoes ; fight|call|team ; farm|gold|money
+上路兵线快到我们的塔了，我现在TP过去守	top wave is almost at our tower, I'll tp there now to defend	top|wave|tower ; tp|defend|teleport
+他们的辅助没有买真眼，我们可以带隐身英雄打	their supports didn't buy sentries, we can play around our invis hero	support|sentry|sentries ; invis|invisible|stealth
+我被他们抓了，你们别过来送，我买活了再说	I got caught, don't come and feed, I'll buyback later	caught|gank|died|kill ; feed|don't come|dont come|stay ; buyback|buy back
+对面的老鹿在偷我们的野，谁去赶他一下，我在推线走不开	their Enchantress is stealing our jungle, someone chase her off, I'm pushing and can't leave	ench|enchant|jungle|steal ; chase|someone|who|deal ; push|wave|leave|busy
+别站在树林里面，对面有个先知可以把你困住	don't stand in the trees, their Prophet can trap you	tree|forest|wood ; prophet|furion|np|trap|sprout
+我们的大哥还没有出装备，这波先别打，拖时间	our carry has no items yet, don't fight this one, stall	carry|item ; fight ; stall|delay|time|wait
+我刚才买了一个推推，你们被抓的时候我可以推你	I just bought force staff, when you get caught I can force you out	force ; caught|gank|save|push you|force you
+屠夫在河道钩人，你们走路的时候小心一点	Pudge is hooking in the river, be careful when walking around	pudge|hook|river ; care|careful
+我们已经五十分钟了，对面后期比我们强，必须早点结束	it's 50 minutes already, they're stronger late, we must end soon	50|fifty ; late|strong ; end|finish|win
+他们的高地塔还有很多血，我们先去打野和兵线	their t3 still has a lot of hp, let's farm the jungle and waves first	t3|tower|high ground|hp|health ; farm|jungle|wave
+你先撤到塔下，我TP过来救你，坚持五秒	back to the tower first, I'll tp to save you, hold on for 5s	tower|back|retreat ; tp|save|help ; 5|five|hold
+大家都看一下地图，对面有个人不见了，可能在绕后	everyone watch the map, one of them is missing, maybe flanking	map ; missing|mia|gone|disappear ; flank|behind|back|around
+你出个吹风吧，对面有很多魔法伤害，我们需要驱散	get eul's, they have lots of magic damage, we need dispel	eul|cyclone ; magic ; dispel|purge
+我的跳刀被打断了，跳不进去，再等两秒	my blink is disabled from damage, can't jump in, wait 2 more seconds	blink ; jump|go in|can't|cant ; 2|two|wait
+这把是我们的，大家别急，慢慢推，不要送	this game is ours, no rush, push slowly, don't feed	ours|win|game ; rush|hurry|calm ; slow|push ; feed|die
+我们的中单死了，现在只有四个人，别去打团	our mid died, we only have four, don't take fights	mid|died|dead ; 4|four ; fight
+我先回家买装备，你们在外面别乱走	I'll go home to buy items first, don't wander around out there	home|base|buy|item ; wander|walk|careful|stay|around
+小心对面的冰魂，他的大招可以秒掉我们的辅助	careful of their AA, his ult can burst our supports	aa|ancient|apparition|care|careful ; ult|burst|kill|support
+我在野区刷钱，有事叫我，我马上过来	I'm farming jungle, call me if needed, I'll come right away	jungle|farm ; call|ping|tell ; come|coming|right|asap
+他们的猛犸有跳刀了，我们站开一点，不要被他一大全吃	their Magnus has blink, spread out, don't get caught by one ult	magnus|blink ; spread|apart|split|separate|space ; ult|rp|reverse|caught
+你别买那么多眼，钱留着出个自己的鞋子	don't buy so many wards, save gold for your own boots	ward ; boots|shoes|gold|save
+我们现在推中路，你从上路绕过来夹他们	we push mid now, you come around from top and pinch them	mid|push ; top|around|flank|pinch|sandwich|surround
+对面的潮汐还没大，赶紧开，别等他大好了	their Tide has no ult, engage now, don't wait for his ult	tide|ult ; engage|go|initiate|start|fight ; wait|ult
+我们家里有个兵营掉了，对面会有超级兵，得赶紧结束	we lost a rax, they'll get super creeps, we need to end fast	rax|barrack ; super|mega|creep ; end|finish|win|fast|quick
+你的技能放得太早了，下次等他交了技能再放	you used your spells too early, next time wait for him to use his first	spell|skill|early ; wait|next|use
+我觉得我们应该换一个打法，一直这样打肯定会输	I think we should change strategy, if we keep playing like this we'll lose	change|strategy|play|plan|way|style ; lose|lost
+他们的影魔没有买活，我们现在杀他可以直接推上去	their SF has no buyback, if we kill him now we can push up	sf|shadow fiend|buyback|buy back ; kill|push
+你们不要在野区乱逛，对面有很多眼，我们会被看到	don't wander in the jungle, they have many wards, we'll be seen	jungle|wander ; ward ; seen|see|spot|vision
+我开大了，大家跟上，打那个残血的	I'm ulting, follow up, hit the low hp one	ult ; follow|come ; low|hp|hit|kill|focus
+现在不要分推了，大家一起推中，不然会被一个个抓	stop split pushing now, push mid together, or we get picked off one by one	split ; mid|together ; picked|caught|gank|one by one|kill
+我们赢了两波团战，可以去打第二个肉山了	we won 2 team fights, we can take the second rosh	won|win|2|two ; rosh|roshan|second
+对面有两个人在下路推我们的塔，我们去守一下	two of them are pushing our bot tower, let's defend	2|two|bot|bottom|tower|push ; defend|def|hold|guard
+你不要去送了，你已经死了五次了，跟着我走	stop feeding, you died 5 times already, follow me	feed|die ; 5|five ; follow|with me
+他们的敌法马上要出蝴蝶了，我们得在他出之前打一波	their AM is getting butterfly soon, we need to fight before he gets it	am|anti|butterfly ; fight|before|now
+我卡了一下，刚才没看到你们在打，我的错	I lagged a bit, didn't see you were fighting, my bad	lag|stuck|freeze ; see|saw|notice|fight ; bad|fault|sorry|mistake
+你们谁带了TP，现在下路需要人，快一点	who has tp, bot needs someone now, hurry	tp|teleport|who ; bot|bottom|need ; hurry|quick|fast|asap
+别打了，我们打不过，先撤回去等大招冷却	stop fighting, we can't win this, back off and wait for ult cooldown	stop|fight ; win|can't|cant ; back|retreat|wait|ult|cooldown|cd
+我们的人都死了，你一个人别守了，直接回泉水	everyone is dead, don't defend alone, just go to fountain	dead|died ; alone|defend ; fountain|base|home
+我现在有大，可以开，但是你们的位置太远了	I have ult now, I can engage, but you are too far	ult ; engage|initiate|start|go ; far|distance|position
+对面在打我们的肉山，我们有眼，可以去偷盾	they're doing our rosh, we have vision, we can steal aegis	rosh|roshan ; ward|vision|eye|see ; steal|aegis|contest
+小黑你站后面输出，别冲到前面去	Drow stay back and deal damage, don't rush to the front	drow|back|damage|dps ; front|rush|charge
+等对面先交技能，我们再进去收人头	wait for them to use spells first, then we go in for the kills	wait|spell|skill|first ; kill|clean|in
+我出了一个刃甲，对面的大哥打我就会死	I got blade mail, their carry will die hitting me	blade|mail|bm ; carry|die|kill|dead
+大家别在泉水待着了，出来打钱，对面在推我们的线	stop staying in base, come out and farm, they're pushing our lanes	fountain|base|stay ; farm|come out|out ; push|lane|wave
+你那个英雄打不过对面中单，我们换一下线吧	your hero can't beat their mid, let's swap lanes	can't|cant|lose|beat|weak|counter ; swap|change|switch|lane

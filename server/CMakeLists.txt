@@ -7,6 +7,7 @@ set(PROJECT_NAME "MetasequoiaImeServer")
 
 cmake_policy(SET CMP0167 NEW)
 project(${PROJECT_NAME} VERSION 1.0)
+set_source_files_properties(src/utils/network_proxy.cpp PROPERTIES COMPILE_DEFINITIONS PLAYCHAT_OFFLINE=1)
 
 # Release binaries need usable symbols for crash diagnosis. Keep the PDB beside each executable so
 # the release job can validate and publish it without changing the binary's install layout.
@@ -130,6 +131,11 @@ include_directories(${Boost_INCLUDE_DIRS})
 # fmt, spdlog and sqlite3
 find_package(fmt CONFIG REQUIRED)
 find_package(spdlog CONFIG REQUIRED)
+# The engine publicly uses fmt's header-only mode. Keep the logger in the same mode so the
+# executable never mixes those definitions with a second copy from compiled fmt/spdlog libraries.
+get_target_property(_spdlog_header_links spdlog::spdlog_header_only INTERFACE_LINK_LIBRARIES)
+list(TRANSFORM _spdlog_header_links REPLACE "^fmt::fmt$" "fmt::fmt-header-only")
+set_property(TARGET spdlog::spdlog_header_only PROPERTY INTERFACE_LINK_LIBRARIES "${_spdlog_header_links}")
 find_package(unofficial-sqlite3 CONFIG REQUIRED)
 find_package(nlohmann_json CONFIG REQUIRED)
 find_package(CURL CONFIG REQUIRED)
@@ -163,7 +169,9 @@ add_custom_target(opencc_tools_output_dir
     COMMAND ${CMAKE_COMMAND} -E make_directory
         "${CMAKE_BINARY_DIR}/opencc/src/tools/$<CONFIG>"
 )
-add_dependencies(copy_libopencc_to_dir_of_opencc_dict opencc_tools_output_dir)
+if(TARGET copy_libopencc_to_dir_of_opencc_dict)
+    add_dependencies(copy_libopencc_to_dir_of_opencc_dict opencc_tools_output_dir)
+endif()
 
 # cpp-pinyin: settings uses it to annotate pure-Chinese phrase imports.
 set(_cpp_pinyin_saved_shared_libs "${BUILD_SHARED_LIBS}")
@@ -297,6 +305,8 @@ set(SRC_FILES
     "./src/ipc/event_listener_candidates.cpp"
     "./src/ipc/event_listener_internal.h"
     "./src/ipc/event_listener_keys.cpp"
+    "./src/ipc/local_sentence_translator.cpp"
+    "./src/ipc/tactical_translation.cpp"
     "./src/ipc/event_listener_pipes.cpp"
     "./src/ipc/event_listener_selection.cpp"
     "./src/ipc/event_listener_task_class.cpp"
@@ -340,6 +350,8 @@ set(SRC_FILES
     "./src/session/input_cadence.h"
     "./src/session/input_session.h"
     "./src/session/session_factory.cpp"
+    "./src/session/playchat_domain_dictionary.cpp"
+    "./src/session/playchat_domain_dictionary.h"
     "./src/session/session_factory.h"
     "./src/statistics/stats_aggregate.cpp"
     "./src/statistics/stats_aggregate.h"
@@ -445,17 +457,19 @@ add_executable(${MY_EXECUTABLE_NAME} WIN32
 # Tomlplusplus and other header-only libraries
 target_include_directories(${PROJECT_NAME}
     PRIVATE
-    "${CMAKE_BINARY_DIR}/vcpkg_installed/x64-windows/include"
+    "${CMAKE_BINARY_DIR}/vcpkg_installed/${VCPKG_TARGET_TRIPLET}/include"
     "${CMAKE_SOURCE_DIR}/src/voice-input"
     "${MSIME_ENGINE_DIR}/voice/third_party/miniaudio"
 )
 
 target_link_libraries(${PROJECT_NAME} PRIVATE MetasequoiaIme::Engine MetasequoiaIme::Voice MetasequoiaIme::VoiceCapture)
-target_link_libraries(${PROJECT_NAME} PRIVATE unofficial::sqlite3::sqlite3 fmt::fmt spdlog::spdlog Boost::locale Boost::json nlohmann_json::nlohmann_json)
+target_link_libraries(${PROJECT_NAME} PRIVATE unofficial::sqlite3::sqlite3 fmt::fmt-header-only spdlog::spdlog_header_only Boost::locale Boost::json nlohmann_json::nlohmann_json)
 # U 模式候选的注音（utils/hanzi_pinyin）与设置页的导入注音共用 cpp-pinyin。
 target_link_libraries(${PROJECT_NAME} PRIVATE cpp-pinyin::cpp-pinyin)
 target_link_libraries(${PROJECT_NAME} PRIVATE OpenCC::OpenCC)
-add_dependencies(${PROJECT_NAME} Dictionaries)
+if(TARGET Dictionaries)
+    add_dependencies(${PROJECT_NAME} Dictionaries)
+endif()
 target_link_libraries(${PROJECT_NAME} PRIVATE winhttp)
 target_link_libraries(${PROJECT_NAME} PRIVATE CURL::libcurl)
 target_link_libraries(${PROJECT_NAME} PRIVATE ZLIB::ZLIB)
@@ -533,11 +547,14 @@ if(MSVC)
     target_compile_options(${EMOJI_EXECUTABLE_NAME} PRIVATE /W4 /permissive-)
 endif()
 add_dependencies(${PROJECT_NAME} ${EMOJI_EXECUTABLE_NAME})
-add_custom_command(TARGET ${EMOJI_EXECUTABLE_NAME} POST_BUILD
-    COMMAND ${CMAKE_COMMAND} -E copy_if_different
-        "${CMAKE_BINARY_DIR}/vcpkg_installed/x64-windows/$<$<CONFIG:Debug>:debug/>bin/sqlite3.dll"
-        $<TARGET_FILE_DIR:${EMOJI_EXECUTABLE_NAME}>
-)
+get_target_property(_sqlite_library_type unofficial::sqlite3::sqlite3 TYPE)
+if(_sqlite_library_type STREQUAL "SHARED_LIBRARY")
+    add_custom_command(TARGET ${EMOJI_EXECUTABLE_NAME} POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different
+            "${CMAKE_BINARY_DIR}/vcpkg_installed/${VCPKG_TARGET_TRIPLET}/$<$<CONFIG:Debug>:debug/>bin/sqlite3.dll"
+            $<TARGET_FILE_DIR:${EMOJI_EXECUTABLE_NAME}>
+    )
+endif()
 
 set(KEYBOARD_EXECUTABLE_NAME "MetasequoiaImeKeyboardPanel")
 add_executable(${KEYBOARD_EXECUTABLE_NAME} WIN32
@@ -579,7 +596,10 @@ target_compile_definitions(${HANDWRITING_EXECUTABLE_NAME} PRIVATE
 if(MSVC)
     target_compile_options(${HANDWRITING_EXECUTABLE_NAME} PRIVATE /W4 /permissive-)
 endif()
-add_dependencies(${PROJECT_NAME} ${HANDWRITING_EXECUTABLE_NAME})
+option(PLAYCHAT_BUILD_HANDWRITING "Bundle the optional Windows handwriting panel" ON)
+if(PLAYCHAT_BUILD_HANDWRITING)
+    add_dependencies(${PROJECT_NAME} ${HANDWRITING_EXECUTABLE_NAME})
+endif()
 
 set(SETTINGS_EXECUTABLE_NAME "MetasequoiaImeSettings")
 add_executable(${SETTINGS_EXECUTABLE_NAME} WIN32
@@ -739,17 +759,17 @@ add_executable(${SETTINGS_EXECUTABLE_NAME} WIN32
 )
 target_include_directories(${SETTINGS_EXECUTABLE_NAME}
     PRIVATE
-    "${CMAKE_BINARY_DIR}/vcpkg_installed/x64-windows/include"
+    "${CMAKE_BINARY_DIR}/vcpkg_installed/${VCPKG_TARGET_TRIPLET}/include"
 )
 target_link_libraries(${SETTINGS_EXECUTABLE_NAME} PRIVATE
     msimeui
     MetasequoiaIme::Engine
-    fmt::fmt
+    fmt::fmt-header-only
     Boost::locale
     Boost::json
     nlohmann_json::nlohmann_json
     unofficial::sqlite3::sqlite3
-    spdlog::spdlog
+    spdlog::spdlog_header_only
     cpp-pinyin::cpp-pinyin
     CURL::libcurl
     ZLIB::ZLIB

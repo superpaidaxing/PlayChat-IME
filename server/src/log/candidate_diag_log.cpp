@@ -134,8 +134,10 @@ std::wstring SessionHeaderLine()
 {
     const std::wstring server_state = GetConfiguredDiagnosticLogEnabled() ? L"on" : L"off";
     const std::wstring tsf_state = GetConfiguredTsfDiagnosticLogEnabled() ? L"on" : L"off";
+    LARGE_INTEGER frequency{};
+    QueryPerformanceFrequency(&frequency);
     return L"[session] version=" + string_to_wstring(MSIME_PRODUCT_VERSION) + L" server_log=" + server_state +
-           L" tsf_log=" + tsf_state;
+           L" tsf_log=" + tsf_state + L" qpc_hz=" + std::to_wstring(frequency.QuadPart);
 }
 
 // Deletes the oldest files once the folder holds more than the budget. Only
@@ -224,6 +226,13 @@ namespace DiagnosticLog
 bool IsEnabled()
 {
     return GetConfiguredDiagnosticLogEnabled();
+}
+
+long long PerformanceCounter()
+{
+    LARGE_INTEGER counter{};
+    QueryPerformanceCounter(&counter);
+    return counter.QuadPart;
 }
 
 void Write(const std::wstring &line)

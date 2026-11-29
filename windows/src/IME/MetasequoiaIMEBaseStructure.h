@@ -102,6 +102,7 @@ enum KEYSTROKE_FUNCTION
     // appended a literal '-' to the raw spelling. The payload is the ordinary
     // creating-word frame. Append-only, like every function above.
     FUNCTION_APPLY_COMPOSITION_RESTORE,
+    FUNCTION_COMMIT_SENTENCE_TRANSLATION,
 
     // Direct helpcode end trigger (UsesDirectHelpcodeEndTrigger): '`' / ';' that enters the end helpcode, and Backspace
     // over the end block it opened. The Server rewrites the raw spelling (or answers the key as punctuation when it

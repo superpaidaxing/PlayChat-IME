@@ -49,7 +49,7 @@ Copy-Item (Join-Path $server 'assets/config/config.toml') -Destination $data -Fo
 
 # Both names matter: the server reads Win32 environment variables, the engine reads the CRT copy.
 $env:LOCALAPPDATA = Join-Path $stage 'user-local'
-$env:METASEQUOIA_IME_DATA_DIR = $data
+$env:PLAYCHAT_IME_DATA_DIR = $data
 
 $arguments = @('--test-dir', (Join-Path $server $BuildDir), '-C', 'Release', '--output-on-failure',
                '--timeout', '120')

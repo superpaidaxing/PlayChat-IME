@@ -3,6 +3,7 @@
 #include <iostream>
 #include <fstream>
 #include <sstream>
+#include <filesystem>
 #define CHECK(expression)                                                                                              \
     do                                                                                                                 \
     {                                                                                                                  \
@@ -83,7 +84,8 @@ int main()
 {
     using namespace FanyImeInputStateShortcuts;
     using namespace FanyImeKeyChord;
-    std::ifstream fixture(MSIME_SHORTCUT_FIXTURE_PATH);
+    std::ifstream fixture(std::filesystem::u8path(MSIME_SHORTCUT_FIXTURE_PATH));
+    CHECK(fixture.is_open());
     CHECK(std::string((std::istreambuf_iterator<char>(fixture)), {}) == Fixture());
     auto values = Defaults();
     auto resolved = Resolve(values);

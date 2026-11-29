@@ -1001,7 +1001,13 @@ void AuxPipeEventListenerLoopThread()
                 int top = 0;
                 int right = 0;
                 int bottom = 0;
-                if (swscanf_s(message.c_str(), L"LangbarRightClick|%d|%d|%d|%d", &left, &top, &right, &bottom) == 4)
+                unsigned long long sentence_id = 0;
+                if (swscanf_s(message.c_str(), L"PlayChatSentenceAck|%llu", &sentence_id) == 1 && sentence_id)
+                {
+                    EnqueueSentenceAcknowledgement(sentence_id);
+                }
+                else if (swscanf_s(message.c_str(), L"LangbarRightClick|%d|%d|%d|%d", &left, &top, &right, &bottom) ==
+                         4)
                 {
                     FanyImeNamedpipeData pipeData = {};
                     pipeData.event_type = FanyImePipeEventType::LangbarRightClick;

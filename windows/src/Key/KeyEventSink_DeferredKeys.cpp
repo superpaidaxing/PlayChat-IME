@@ -50,6 +50,7 @@ struct DeferredShadowState
     std::wstring rawInput;
     size_t caret = 0;
     bool candidateActive = false;
+    bool sentenceActive = false;
     // False once a queued key's effect on the future composition is unknown.
     // The projection is then discarded and the next key re-reads reality.
     bool projectionValid = true;
@@ -83,6 +84,7 @@ void ApplyDeferredKeyState(DeferredShadowState &shadow, const _KEYSTROKE_STATE &
         shadow.rawInput.clear();
         shadow.caret = 0;
         shadow.candidateActive = false;
+        shadow.sentenceActive = false;
     };
 
     switch (keyState.Function)
@@ -110,6 +112,7 @@ void ApplyDeferredKeyState(DeferredShadowState &shadow, const _KEYSTROKE_STATE &
         break;
     case FUNCTION_FINALIZE_TEXTSTORE_AND_INPUT:
     case FUNCTION_FINALIZE_CANDIDATELIST_AND_INPUT:
+        shadow.sentenceActive = true;
         shadow.rawInput.assign(wch == L'\0' ? 0 : 1, wch);
         shadow.caret = shadow.rawInput.size();
         shadow.inputLength = shadow.rawInput.size();
@@ -151,6 +154,7 @@ void ApplyDeferredKeyState(DeferredShadowState &shadow, const _KEYSTROKE_STATE &
         // This TIP routes Space+Convert to WM_AsyncFinalizeCandidate, which
         // commits and ends the composition rather than merely opening a list.
         clearComposition();
+        shadow.sentenceActive = true;
         break;
     case FUNCTION_CYCLE_INPUT_MODE: {
         shadow.temporaryJapanesePolicy = FanyImeTemporaryJapanese::LeaveEnglish(shadow.temporaryJapanesePolicy);
@@ -210,12 +214,28 @@ void ApplyDeferredKeyState(DeferredShadowState &shadow, const _KEYSTROKE_STATE &
     case FUNCTION_MOVE_END:
         shadow.caret = shadow.rawInput.size();
         break;
-    case FUNCTION_FINALIZE_TEXTSTORE:
     case FUNCTION_FINALIZE_CANDIDATELIST:
     case FUNCTION_FINALIZE_CANDIDATELISTForVKReturn:
     case FUNCTION_SELECT_BY_NUMBER:
-    case FUNCTION_TOGGLE_IME_MODE:
     case FUNCTION_PUNCTUATION:
+        clearComposition();
+        shadow.sentenceActive = true;
+        break;
+    case FUNCTION_SERVER_CANDIDATE_KEY:
+        if (wch == L'\r' && shadow.inputLength)
+        {
+            clearComposition();
+            shadow.sentenceActive = true;
+        }
+        else if (wch == 0x1b)
+        {
+            const bool keepDraft = shadow.inputLength != 0 && shadow.sentenceActive;
+            clearComposition();
+            shadow.sentenceActive = keepDraft;
+        }
+        break;
+    case FUNCTION_FINALIZE_TEXTSTORE:
+    case FUNCTION_TOGGLE_IME_MODE:
     case FUNCTION_DOUBLE_SINGLE_BYTE:
         clearComposition();
         break;
@@ -333,6 +353,7 @@ void CMetasequoiaIME::_EnsureDeferredKeyProjection()
     // letter extends the same raw input.  Only an explicit/original candidate
     // list makes the next input a finalize-and-start-new boundary.
     _deferredProjectedCandidateActive = _candidateMode == CANDIDATE_ORIGINAL;
+    _deferredProjectedSentenceActive = !GlobalIme::word_for_creating_word.empty();
 }
 
 void CMetasequoiaIME::_ApplyDeferredKeyProjection(const _KEYSTROKE_STATE &keyState, WCHAR wch)
@@ -348,6 +369,7 @@ void CMetasequoiaIME::_ApplyDeferredKeyProjection(const _KEYSTROKE_STATE &keySta
     shadow.rawInput = _deferredProjectedRawInput;
     shadow.caret = _deferredProjectedCaret;
     shadow.candidateActive = _deferredProjectedCandidateActive;
+    shadow.sentenceActive = _deferredProjectedSentenceActive;
     ApplyDeferredKeyState(shadow, keyState, wch);
     if (keyState.Function == FUNCTION_CANCEL && !GlobalIme::word_for_creating_word.empty())
     {
@@ -378,6 +400,7 @@ void CMetasequoiaIME::_ApplyDeferredKeyProjection(const _KEYSTROKE_STATE &keySta
     _deferredProjectedRawInput = std::move(shadow.rawInput);
     _deferredProjectedCaret = shadow.caret;
     _deferredProjectedCandidateActive = shadow.candidateActive;
+    _deferredProjectedSentenceActive = shadow.sentenceActive;
 
     if (keyState.Function == FUNCTION_BACKSPACE && shadow.inputLength == 0)
     {
@@ -511,6 +534,7 @@ bool CMetasequoiaIME::_ClassifyDeferredKeyDown(_In_ ITfContext *pContext, WPARAM
         shadow.rawInput = _deferredProjectedRawInput;
         shadow.caret = _deferredProjectedCaret;
         shadow.candidateActive = _deferredProjectedCandidateActive;
+        shadow.sentenceActive = _deferredProjectedSentenceActive;
     }
     else
     {
@@ -530,6 +554,7 @@ bool CMetasequoiaIME::_ClassifyDeferredKeyDown(_In_ ITfContext *pContext, WPARAM
         shadow.caret =
             min(static_cast<size_t>(_pCompositionProcessorEngine->GetCaretPosition()), shadow.rawInput.size());
         shadow.candidateActive = _candidateMode == CANDIDATE_ORIGINAL;
+        shadow.sentenceActive = !GlobalIme::word_for_creating_word.empty();
     }
 
     // Settings can change while keys wait. Keep the projected English toggle, but
@@ -543,6 +568,14 @@ bool CMetasequoiaIME::_ClassifyDeferredKeyDown(_In_ ITfContext *pContext, WPARAM
         keyState->Function = function;
         return true;
     };
+
+    if (shadow.imeOpen && shadow.sentenceActive &&
+        ((*classifiedCode == VK_ESCAPE && (shadow.inputLength == 0 || SupportsSentenceDraftCancelSpelling())) ||
+         (shadow.inputLength == 0 &&
+          (*classifiedCode == VK_RETURN || *classifiedCode == VK_BACK ||
+           (*classifiedWch >= L' ' && !(*classifiedWch >= L'a' && *classifiedWch <= L'z') &&
+            !(*classifiedWch >= L'A' && *classifiedWch <= L'Z'))))))
+        return setKeyState(CATEGORY_CANDIDATE, FUNCTION_SERVER_CANDIDATE_KEY);
 
     // Backspace hold guard (#347): inside a hold that began in composition, a
     // repeat that arrives after the projected composition is gone must still be
@@ -634,7 +667,8 @@ bool CMetasequoiaIME::_ClassifyDeferredKeyDown(_In_ ITfContext *pContext, WPARAM
         // #35 retraction window keeps the key IME-owned even with an empty
         // projected buffer, and without a projection the real state decides.
         const bool inputInProgress =
-            shadow.inputLength != 0 || shadow.candidateActive || !GlobalIme::word_for_creating_word.empty() ||
+            shadow.inputLength != 0 || shadow.candidateActive || shadow.sentenceActive ||
+            !GlobalIme::word_for_creating_word.empty() ||
             (!_deferredKeyProjectionValid && (_IsComposing() != FALSE || _candidateMode != CANDIDATE_NONE));
         if (ShouldPassCapsLockAlphabet((GetKeyState(VK_CAPITAL) & 0x0001) != 0, inputInProgress, *classifiedCode,
                                        *classifiedWch))
@@ -675,8 +709,7 @@ bool CMetasequoiaIME::_ClassifyDeferredKeyDown(_In_ ITfContext *pContext, WPARAM
         case VK_SPACE:
             return setKeyState(CATEGORY_CANDIDATE, FUNCTION_CONVERT);
         case VK_RETURN:
-            return candidateKey ? setKeyState(CATEGORY_CANDIDATE, FUNCTION_FINALIZE_CANDIDATELIST)
-                                : setKeyState(CATEGORY_CANDIDATE, FUNCTION_FINALIZE_CANDIDATELISTForVKReturn);
+            return setKeyState(CATEGORY_CANDIDATE, FUNCTION_SERVER_CANDIDATE_KEY);
         case VK_ESCAPE:
             return setKeyState(CATEGORY_CANDIDATE, FUNCTION_CANCEL);
         case VK_LEFT:
@@ -776,7 +809,7 @@ bool CMetasequoiaIME::_QueueDeferredKeyDown(_In_ ITfContext *pContext, WPARAM wP
     _deferredKeyDowns.push_back(key);
     if (key.kind == DeferredKeyDown::Kind::KeyDown)
     {
-        _ApplyDeferredKeyProjection(keyState, translatedWch);
+        _ApplyDeferredKeyProjection(keyState, wParam == VK_ESCAPE ? L'\x1b' : translatedWch);
     }
     else
     {
@@ -878,6 +911,7 @@ void CMetasequoiaIME::_ArmEmptyDeferredProjection()
     _deferredProjectedRawInput.clear();
     _deferredProjectedCaret = 0;
     _deferredProjectedCandidateActive = false;
+    _deferredProjectedSentenceActive = false;
 }
 
 void CMetasequoiaIME::_ReleaseIdleDeferredProjection()
@@ -1153,7 +1187,7 @@ void CMetasequoiaIME::_DrainOneDeferredKeyDown()
         case FUNCTION_SERVER_CANDIDATE_KEY:
             // There is no candidate authority offline. Commit exactly the
             // raw text already held by the TSF composition.
-            offlineState.Function = FUNCTION_FINALIZE_TEXTSTORE;
+            offlineState.Function = key.wParam == VK_ESCAPE ? FUNCTION_CANCEL : FUNCTION_FINALIZE_TEXTSTORE;
             break;
         case FUNCTION_SERVER_COMPOSITION_REWRITE:
             // Nothing can rewrite the spelling offline: Backspace deletes one

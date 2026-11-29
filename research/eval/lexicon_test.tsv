@@ -1,0 +1,43 @@
+# Lexicon test set (Claude, 2026-11-28, hand-written, no paid API). Nicknames, abilities, homophone typos, mixed Latin/Chinese.
+# Written after the matcher was designed, so it checks coverage, not generalization. Real player logs come next.
+# source<TAB>reference<TAB>must: one group per required term/clause, separated by " ; ", each a case-insensitive regex.
+我A帐好了，可以打了	my aghs is done, we can fight	aghs ; fight|go
+等我A帐出来再上	wait for my aghs before we go	aghs ; wait
+他有a杖了小心点	he has aghs, be careful	aghs ; careful
+卡尔天火没中	invoker's sun strike missed	invoker|voker ; sun ?strike ; miss
+卡尔天伙打残了一个	invoker's sun strike left one low	sun ?strike ; low|almost
+小心卡尔的陨石和冰墙	watch out for invoker's meteor and ice wall	meteor ; ice ?wall
+猛犸大没了别开	no magnus ult, don't engage	magnus|mag|rp ; ult|rp ; don'?t|no
+潮汐大好了我先手	tide ult is ready, i'll initiate	tide ; ult|ravage ; initiat|engage|go first
+谜团大还有二十秒	enigma ult in 20 seconds	enigma ; ult|black ?hole ; 20
+虚空大罩住三个	void chrono caught three	void|chrono ; 3|three
+冰女大的时候打断她	interrupt cm when she ults	cm|crystal ; ult|freezing ; interrupt|stop|cancel|stun
+屠夫钩到我了快救我	pudge hooked me, help	pudge ; hook ; help|save
+白牛冲中路了	bara is charging mid	bara|sb|spirit ; charg ; mid
+火枪大哥你别送了	sniper bro stop feeding	sniper ; feed|dying|die
+先出跳刀再出黑皇	blink first then bkb	blink ; bkb
+没魔晶别上	no shard, don't go	shard ; don'?t|no
+对面先知带线	their np is split pushing	np|prophet ; split|push
+这个限制太多了	too many restrictions	restrict|limit
+小于三个人别打	don't fight with fewer than three	3|three ; don'?t|no
+今天火枪很肥	sniper is fat today	sniper ; fat|farm|rich|fed
+小鱼大了找不到	slark ulted, can't find him	slark ; ult|shadow ; can'?t|cannot
+敌法大秒了蓝胖	am's mana void killed ogre	am|anti ; ogre|om
+给我留个推推	leave me a force staff	force ; me
+羊刀先给火枪	hex the sniper first	hex ; sniper
+林肯破了再切	break linken's then go	linken ; break|pop
+买个真眼排眼	buy a sentry to deward	sentry ; deward
+对面有隐刀小心	they have shadow blade, careful	shadow ?blade|sb|invis ; careful|watch
+冰龙大套住了快打	ww ult is on them, hit now	ww|winter ; ult|curse ; hit|go|attack
+船长大好了去打团	kunkka ult ready, go fight	kunkka ; ult|ship ; fight
+巫医大被打断了	wd ult got interrupted	wd|witch ; ult|ward ; interrupt|cancel|stop
+术士大砸中两个	warlock golem landed on two	warlock|golem ; 2|two
+人马大跑过来	centaur ult, running in	centaur ; ult|stampede
+沙王大开了	sk ult started	sk|sand ; ult|epicenter
+暗杀残血的那个	assassinate the low hp one	assassinat|snipe ; low
+关小黑屋救我	astral me to save me	astral|od ; save|help
+光法吹风接神灭斩	kotl eul then laguna	kotl|keeper ; eul ; laguna
+魔免状态打不了	can't hit while magic immune	magic ?immun|bkb|spell ?immun ; can'?t|cannot
+等他技能冷却	wait for his cooldown	cooldown|cd ; wait
+阿杖好了	aghs is ready	aghs
+帮我插眼肉山	help me ward rosh	ward ; rosh

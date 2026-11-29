@@ -8,11 +8,12 @@ namespace
 {
 
 // Same CLSID and profile GUID as windows/src/Global/Globals.cpp and default_input_method.cpp.
-constexpr wchar_t kProfileId[] = L"0804:{e3062e9a-d834-4637-8958-ed8cfa427d01}{4d59b1b4-d503-44ae-9259-bad9bb2778ab}";
+constexpr wchar_t kProfileId[] = L"0804:{adf79c1c-4bfb-52eb-9636-606978b96b31}{9856b2e5-8d1e-58b3-9c7b-2757158eb039}";
 constexpr wchar_t kUserProfileKey[] = L"Control Panel\\International\\User Profile";
 constexpr wchar_t kLanguage[] = L"zh-Hans-CN";
 // Used by the installer, which starts the settings program as the original user with this switch.
 constexpr wchar_t kRegisterProfileSwitch[] = L"--register-profile";
+constexpr wchar_t kUnregisterProfileSwitch[] = L"--unregister-profile";
 
 // The keyboard list keeps one value per input method under the language key, named after the profile and holding the
 // position. Reading the value back also proves the entry is the one Windows settings wrote: a stray string under the
@@ -60,7 +61,21 @@ int RunRegisterProfileIfRequested(const wchar_t *commandLine)
     if (argv == nullptr)
         return -1;
     const bool requested = argc == 1 && wcscmp(argv[0], kRegisterProfileSwitch) == 0;
+    const bool unregister_requested = argc == 1 && wcscmp(argv[0], kUnregisterProfileSwitch) == 0;
     LocalFree(argv);
+    if (unregister_requested)
+    {
+        const auto path = std::wstring(kUserProfileKey) + L"\\" + kLanguage;
+        HKEY key = nullptr;
+        const auto opened = RegOpenKeyExW(HKEY_CURRENT_USER, path.c_str(), 0, KEY_SET_VALUE | KEY_WOW64_64KEY, &key);
+        if (opened == ERROR_FILE_NOT_FOUND)
+            return 0;
+        if (opened != ERROR_SUCCESS)
+            return 1;
+        const auto removed = RegDeleteValueW(key, kProfileId);
+        RegCloseKey(key);
+        return removed == ERROR_SUCCESS || removed == ERROR_FILE_NOT_FOUND ? 0 : 1;
+    }
     if (!requested)
         return -1;
     return EnsureInKeyboardList() ? 0 : 1;

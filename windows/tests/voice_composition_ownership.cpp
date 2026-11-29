@@ -4,11 +4,13 @@
 #include <functional>
 #include <iostream>
 #include <string>
+#include "../../engine/contracts/sentence_translation.h"
 
 struct TestRange
 {
     std::wstring text;
     std::function<void()> duringWrite;
+    HRESULT writeResult = S_OK;
     HRESULT Collapse(TfEditCookie, TfAnchor)
     {
         return S_OK;
@@ -78,6 +80,11 @@ struct CStringRange
 struct TestEngine
 {
     int purges = 0;
+    ULONG rawLength = 0;
+    ULONG GetVirtualKeyLength() const
+    {
+        return rawLength;
+    }
     void PurgeVirtualKey()
     {
         ++purges;
@@ -86,6 +93,11 @@ struct TestEngine
 namespace GlobalIme
 {
 std::wstring word_for_creating_word, pending_create_word_preedit;
+}
+std::wstring lastAcknowledgement;
+void SendToAuxNamedpipe(const std::wstring &message)
+{
+    lastAcknowledgement = message;
 }
 namespace MsimeStats
 {
@@ -99,6 +111,8 @@ void QueueStatisticsEvent(int)
 } // namespace MsimeStats
 HRESULT SafeRangeSetText(TestRange *range, TfEditCookie, DWORD, const wchar_t *text, LONG length)
 {
+    if (FAILED(range->writeResult))
+        return range->writeResult;
     range->text.assign(text, length);
     if (range->duringWrite)
         range->duringWrite();
@@ -123,6 +137,7 @@ class CMetasequoiaIME
     HRESULT _HandleUpdateVoiceComposition(TfEditCookie, TestContext *, const std::wstring &);
     HRESULT _HandleCommitVoiceComposition(TfEditCookie, TestContext *, const std::wstring &);
     HRESULT _HandleCancelVoiceComposition(TfEditCookie, TestContext *);
+    HRESULT _HandleCommitSentenceTranslation(TfEditCookie, TestContext *, const std::wstring &);
     void _StartComposition(TestContext *context)
     {
         composition.range = &context->range;
@@ -219,5 +234,35 @@ int main()
     service._HandleCommitVoiceComposition(0, &context, L"final voice");
     check(service.commits == 1 && !service._voiceCompositionActive && context.range.text == L"final voice",
           "a live voice composition still commits normally");
+
+    // These calls execute the production translation handler and production composition writes.
+    CMetasequoiaIME translator;
+    TestContext sentence;
+    translator._StartComposition(&sentence);
+    sentence.range.text = L"你好";
+    GlobalIme::word_for_creating_word = L"你好";
+    for (const auto &payload : {L"7\t旧原文\tHello", L"7\t你好\t仍然是中文", L"bad payload"})
+    {
+        translator._HandleCommitSentenceTranslation(0, &sentence, payload);
+        check(sentence.range.text == L"你好" && translator.commits == 0 && lastAcknowledgement.empty(),
+              "mismatched or invalid delivery cannot replace the host's draft");
+    }
+    translator.engine.rawLength = 1;
+    translator._HandleCommitSentenceTranslation(0, &sentence, L"7\t你好\tHello");
+    check(sentence.range.text == L"你好" && lastAcknowledgement.empty(),
+          "new unconfirmed pinyin rejects the previous translation");
+    translator.engine.rawLength = 0;
+    sentence.range.writeResult = E_FAIL;
+    check(FAILED(translator._HandleCommitSentenceTranslation(0, &sentence, L"7\t你好\tHello")) &&
+              sentence.range.text == L"你好" && translator.commits == 0 && lastAcknowledgement.empty(),
+          "a host refusing the English write preserves the draft and receives no commit acknowledgement");
+    sentence.range.writeResult = S_OK;
+    check(SUCCEEDED(translator._HandleCommitSentenceTranslation(0, &sentence, L"7\t你好\tHello")) &&
+              sentence.range.text == L"Hello" && translator.commits == 1 &&
+              lastAcknowledgement == L"PlayChatSentenceAck|7",
+          "successful TSF write finalizes English and acknowledges the matching request");
+    translator._HandleCommitSentenceTranslation(0, &sentence, L"7\t你好\tAgain");
+    check(sentence.range.text == L"Hello" && translator.commits == 1,
+          "a duplicate completion after composition end cannot submit a second time");
     return failures ? 1 : 0;
 }

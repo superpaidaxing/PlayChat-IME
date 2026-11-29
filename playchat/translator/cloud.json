@@ -1,0 +1,10 @@
+{
+ "enabled": false,
+ "endpoint": "",
+ "token": "",
+ "ca": "",
+ "budgetMs": 2500,
+ "connectMs": 800,
+ "minHan": 8,
+ "note": "Public build: no relay configured, translation is fully local. See playchat/cloud-relay/README.md to self-host."
+}

@@ -11,10 +11,10 @@ namespace
 
 // 系统用来标识 TSF 输入法的「语言:{CLSID}{Profile GUID}」串。
 // 与 windows/src/Global/Globals.cpp 的 MetasequoiaIMECLSID、MetasequoiaIMEGuidProfile 保持一致。
-constexpr wchar_t kProfileId[] = L"0804:{E3062E9A-D834-4637-8958-ED8CFA427D01}{4D59B1B4-D503-44AE-9259-BAD9BB2778AB}";
+constexpr wchar_t kProfileId[] = L"0804:{adf79c1c-4bfb-52eb-9636-606978b96b31}{9856b2e5-8d1e-58b3-9c7b-2757158eb039}";
 // 水杉的 TSF 语言配置在系统里的注册位置，用来区分「没注册」和「没装中文语言」。
-constexpr wchar_t kTipProfileKey[] = L"SOFTWARE\\Microsoft\\CTF\\TIP\\{E3062E9A-D834-4637-8958-ED8CFA427D01}"
-                                     L"\\LanguageProfile\\0x00000804\\{4D59B1B4-D503-44AE-9259-BAD9BB2778AB}";
+constexpr wchar_t kTipProfileKey[] = L"SOFTWARE\\Microsoft\\CTF\\TIP\\{adf79c1c-4bfb-52eb-9636-606978b96b31}"
+                                     L"\\LanguageProfile\\0x00000804\\{9856b2e5-8d1e-58b3-9c7b-2757158eb039}";
 
 constexpr wchar_t kUserProfileKey[] = L"Control Panel\\International\\User Profile";
 

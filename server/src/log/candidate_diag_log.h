@@ -17,6 +17,7 @@ namespace DiagnosticLog
 // When disabled, call sites pay for one relaxed atomic load and do not format
 // strings or touch the filesystem.
 bool IsEnabled();
+long long PerformanceCounter();
 
 // Appends one timestamped line to the Server log. Thread-safe, bounded by
 // rotation and retention, never throws.

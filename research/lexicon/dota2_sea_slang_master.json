@@ -1,0 +1,4345 @@
+{
+  "version": "1.0.0",
+  "counts": {
+    "heroes": 127,
+    "items_curated": 96,
+    "abilities_and_mechanics": 85,
+    "sea_communication_examples": 22,
+    "valve_raw_items": 401,
+    "valve_raw_abilities": 1067
+  },
+  "heroes": [
+    {
+      "id": 1,
+      "internal_name": "npc_dota_hero_antimage",
+      "official_zh": "敌法师",
+      "official_en": "Anti-Mage",
+      "en_short": "AM",
+      "zh_aliases": [
+        "敌法师",
+        "敌法",
+        "AM"
+      ],
+      "en_aliases": [
+        "Anti-Mage",
+        "AM"
+      ]
+    },
+    {
+      "id": 2,
+      "internal_name": "npc_dota_hero_axe",
+      "official_zh": "斧王",
+      "official_en": "Axe",
+      "en_short": "Axe",
+      "zh_aliases": [
+        "斧王",
+        "大斧头"
+      ],
+      "en_aliases": [
+        "Axe"
+      ]
+    },
+    {
+      "id": 3,
+      "internal_name": "npc_dota_hero_bane",
+      "official_zh": "祸乱之源",
+      "official_en": "Bane",
+      "en_short": "Bane",
+      "zh_aliases": [
+        "祸乱之源",
+        "祸乱",
+        "痛苦之源"
+      ],
+      "en_aliases": [
+        "Bane"
+      ]
+    },
+    {
+      "id": 4,
+      "internal_name": "npc_dota_hero_bloodseeker",
+      "official_zh": "血魔",
+      "official_en": "Bloodseeker",
+      "en_short": "Bloodseeker",
+      "zh_aliases": [
+        "血魔",
+        "大血魔",
+        "BS"
+      ],
+      "en_aliases": [
+        "Bloodseeker",
+        "BS"
+      ]
+    },
+    {
+      "id": 5,
+      "internal_name": "npc_dota_hero_crystal_maiden",
+      "official_zh": "水晶室女",
+      "official_en": "Crystal Maiden",
+      "en_short": "CM",
+      "zh_aliases": [
+        "水晶室女",
+        "冰女",
+        "CM"
+      ],
+      "en_aliases": [
+        "Crystal Maiden",
+        "CM"
+      ]
+    },
+    {
+      "id": 6,
+      "internal_name": "npc_dota_hero_drow_ranger",
+      "official_zh": "卓尔游侠",
+      "official_en": "Drow Ranger",
+      "en_short": "Drow",
+      "zh_aliases": [
+        "卓尔游侠",
+        "小黑",
+        "DR"
+      ],
+      "en_aliases": [
+        "Drow Ranger",
+        "Drow",
+        "DR"
+      ]
+    },
+    {
+      "id": 7,
+      "internal_name": "npc_dota_hero_earthshaker",
+      "official_zh": "撼地者",
+      "official_en": "Earthshaker",
+      "en_short": "ES",
+      "zh_aliases": [
+        "撼地者",
+        "牛头",
+        "小牛",
+        "神牛",
+        "ES"
+      ],
+      "en_aliases": [
+        "Earthshaker",
+        "ES",
+        "Shaker"
+      ]
+    },
+    {
+      "id": 8,
+      "internal_name": "npc_dota_hero_juggernaut",
+      "official_zh": "主宰",
+      "official_en": "Juggernaut",
+      "en_short": "Jugg",
+      "zh_aliases": [
+        "主宰",
+        "剑圣",
+        "Jugg"
+      ],
+      "en_aliases": [
+        "Juggernaut",
+        "Jugg"
+      ]
+    },
+    {
+      "id": 9,
+      "internal_name": "npc_dota_hero_mirana",
+      "official_zh": "米拉娜",
+      "official_en": "Mirana",
+      "en_short": "Mirana",
+      "zh_aliases": [
+        "米拉娜",
+        "白虎",
+        "POM"
+      ],
+      "en_aliases": [
+        "Mirana",
+        "POM"
+      ]
+    },
+    {
+      "id": 11,
+      "internal_name": "npc_dota_hero_nevermore",
+      "official_zh": "影魔",
+      "official_en": "Shadow Fiend",
+      "en_short": "SF",
+      "zh_aliases": [
+        "影魔",
+        "SF",
+        "奈文摩尔"
+      ],
+      "en_aliases": [
+        "Shadow Fiend",
+        "SF"
+      ]
+    },
+    {
+      "id": 10,
+      "internal_name": "npc_dota_hero_morphling",
+      "official_zh": "变体精灵",
+      "official_en": "Morphling",
+      "en_short": "Morph",
+      "zh_aliases": [
+        "变体精灵",
+        "水人",
+        "Morph"
+      ],
+      "en_aliases": [
+        "Morphling",
+        "Morph"
+      ]
+    },
+    {
+      "id": 12,
+      "internal_name": "npc_dota_hero_phantom_lancer",
+      "official_zh": "幻影长矛手",
+      "official_en": "Phantom Lancer",
+      "en_short": "PL",
+      "zh_aliases": [
+        "幻影长矛手",
+        "猴子",
+        "PL"
+      ],
+      "en_aliases": [
+        "Phantom Lancer",
+        "PL"
+      ]
+    },
+    {
+      "id": 13,
+      "internal_name": "npc_dota_hero_puck",
+      "official_zh": "帕克",
+      "official_en": "Puck",
+      "en_short": "Puck",
+      "zh_aliases": [
+        "帕克",
+        "仙女龙"
+      ],
+      "en_aliases": [
+        "Puck"
+      ]
+    },
+    {
+      "id": 14,
+      "internal_name": "npc_dota_hero_pudge",
+      "official_zh": "帕吉",
+      "official_en": "Pudge",
+      "en_short": "Pudge",
+      "zh_aliases": [
+        "帕吉",
+        "屠夫",
+        "胖子"
+      ],
+      "en_aliases": [
+        "Pudge"
+      ]
+    },
+    {
+      "id": 15,
+      "internal_name": "npc_dota_hero_razor",
+      "official_zh": "雷泽",
+      "official_en": "Razor",
+      "en_short": "Razor",
+      "zh_aliases": [
+        "雷泽",
+        "电魂",
+        "电棍"
+      ],
+      "en_aliases": [
+        "Razor"
+      ]
+    },
+    {
+      "id": 16,
+      "internal_name": "npc_dota_hero_sand_king",
+      "official_zh": "沙王",
+      "official_en": "Sand King",
+      "en_short": "SK",
+      "zh_aliases": [
+        "沙王",
+        "SK"
+      ],
+      "en_aliases": [
+        "Sand King",
+        "SK"
+      ]
+    },
+    {
+      "id": 17,
+      "internal_name": "npc_dota_hero_storm_spirit",
+      "official_zh": "风暴之灵",
+      "official_en": "Storm Spirit",
+      "en_short": "Storm",
+      "zh_aliases": [
+        "风暴之灵",
+        "蓝猫",
+        "Storm"
+      ],
+      "en_aliases": [
+        "Storm Spirit",
+        "Storm"
+      ]
+    },
+    {
+      "id": 18,
+      "internal_name": "npc_dota_hero_sven",
+      "official_zh": "斯温",
+      "official_en": "Sven",
+      "en_short": "Sven",
+      "zh_aliases": [
+        "斯温",
+        "流浪剑客",
+        "流浪"
+      ],
+      "en_aliases": [
+        "Sven"
+      ]
+    },
+    {
+      "id": 19,
+      "internal_name": "npc_dota_hero_tiny",
+      "official_zh": "小小",
+      "official_en": "Tiny",
+      "en_short": "Tiny",
+      "zh_aliases": [
+        "小小",
+        "山岭巨人"
+      ],
+      "en_aliases": [
+        "Tiny"
+      ]
+    },
+    {
+      "id": 20,
+      "internal_name": "npc_dota_hero_vengefulspirit",
+      "official_zh": "复仇之魂",
+      "official_en": "Vengeful Spirit",
+      "en_short": "Venge",
+      "zh_aliases": [
+        "复仇之魂",
+        "VS"
+      ],
+      "en_aliases": [
+        "Vengeful Spirit",
+        "Venge",
+        "VS"
+      ]
+    },
+    {
+      "id": 21,
+      "internal_name": "npc_dota_hero_windrunner",
+      "official_zh": "风行者",
+      "official_en": "Windranger",
+      "en_short": "WR",
+      "zh_aliases": [
+        "风行者",
+        "风行",
+        "WR"
+      ],
+      "en_aliases": [
+        "Windranger",
+        "WR",
+        "Wind"
+      ]
+    },
+    {
+      "id": 22,
+      "internal_name": "npc_dota_hero_zuus",
+      "official_zh": "宙斯",
+      "official_en": "Zeus",
+      "en_short": "Zeus",
+      "zh_aliases": [
+        "宙斯",
+        "众神之王"
+      ],
+      "en_aliases": [
+        "Zeus"
+      ]
+    },
+    {
+      "id": 23,
+      "internal_name": "npc_dota_hero_kunkka",
+      "official_zh": "昆卡",
+      "official_en": "Kunkka",
+      "en_short": "Kunkka",
+      "zh_aliases": [
+        "昆卡",
+        "船长"
+      ],
+      "en_aliases": [
+        "Kunkka"
+      ]
+    },
+    {
+      "id": 25,
+      "internal_name": "npc_dota_hero_lina",
+      "official_zh": "莉娜",
+      "official_en": "Lina",
+      "en_short": "Lina",
+      "zh_aliases": [
+        "莉娜",
+        "火女",
+        "秀逗魔导士"
+      ],
+      "en_aliases": [
+        "Lina"
+      ]
+    },
+    {
+      "id": 31,
+      "internal_name": "npc_dota_hero_lich",
+      "official_zh": "巫妖",
+      "official_en": "Lich",
+      "en_short": "Lich",
+      "zh_aliases": [
+        "巫妖"
+      ],
+      "en_aliases": [
+        "Lich"
+      ]
+    },
+    {
+      "id": 26,
+      "internal_name": "npc_dota_hero_lion",
+      "official_zh": "莱恩",
+      "official_en": "Lion",
+      "en_short": "Lion",
+      "zh_aliases": [
+        "莱恩",
+        "恶魔巫师"
+      ],
+      "en_aliases": [
+        "Lion"
+      ]
+    },
+    {
+      "id": 27,
+      "internal_name": "npc_dota_hero_shadow_shaman",
+      "official_zh": "暗影萨满",
+      "official_en": "Shadow Shaman",
+      "en_short": "Shaman",
+      "zh_aliases": [
+        "暗影萨满",
+        "小Y",
+        "萨满"
+      ],
+      "en_aliases": [
+        "Shadow Shaman",
+        "Shaman",
+        "SS"
+      ]
+    },
+    {
+      "id": 28,
+      "internal_name": "npc_dota_hero_slardar",
+      "official_zh": "斯拉达",
+      "official_en": "Slardar",
+      "en_short": "Slardar",
+      "zh_aliases": [
+        "斯拉达",
+        "大鱼",
+        "大鱼人"
+      ],
+      "en_aliases": [
+        "Slardar"
+      ]
+    },
+    {
+      "id": 29,
+      "internal_name": "npc_dota_hero_tidehunter",
+      "official_zh": "潮汐猎人",
+      "official_en": "Tidehunter",
+      "en_short": "Tide",
+      "zh_aliases": [
+        "潮汐猎人",
+        "潮汐"
+      ],
+      "en_aliases": [
+        "Tidehunter",
+        "Tide"
+      ]
+    },
+    {
+      "id": 30,
+      "internal_name": "npc_dota_hero_witch_doctor",
+      "official_zh": "巫医",
+      "official_en": "Witch Doctor",
+      "en_short": "WD",
+      "zh_aliases": [
+        "巫医",
+        "WD"
+      ],
+      "en_aliases": [
+        "Witch Doctor",
+        "WD"
+      ]
+    },
+    {
+      "id": 32,
+      "internal_name": "npc_dota_hero_riki",
+      "official_zh": "力丸",
+      "official_en": "Riki",
+      "en_short": "Riki",
+      "zh_aliases": [
+        "力丸",
+        "隐刺",
+        "隐形刺客"
+      ],
+      "en_aliases": [
+        "Riki"
+      ]
+    },
+    {
+      "id": 33,
+      "internal_name": "npc_dota_hero_enigma",
+      "official_zh": "谜团",
+      "official_en": "Enigma",
+      "en_short": "Enigma",
+      "zh_aliases": [
+        "谜团"
+      ],
+      "en_aliases": [
+        "Enigma"
+      ]
+    },
+    {
+      "id": 34,
+      "internal_name": "npc_dota_hero_tinker",
+      "official_zh": "修补匠",
+      "official_en": "Tinker",
+      "en_short": "Tinker",
+      "zh_aliases": [
+        "修补匠",
+        "TK"
+      ],
+      "en_aliases": [
+        "Tinker",
+        "TK"
+      ]
+    },
+    {
+      "id": 35,
+      "internal_name": "npc_dota_hero_sniper",
+      "official_zh": "狙击手",
+      "official_en": "Sniper",
+      "en_short": "Sniper",
+      "zh_aliases": [
+        "狙击手",
+        "火枪",
+        "矮人火枪手"
+      ],
+      "en_aliases": [
+        "Sniper"
+      ]
+    },
+    {
+      "id": 36,
+      "internal_name": "npc_dota_hero_necrolyte",
+      "official_zh": "瘟疫法师",
+      "official_en": "Necrophos",
+      "en_short": "Necro",
+      "zh_aliases": [
+        "瘟疫法师",
+        "死灵法",
+        "NEC"
+      ],
+      "en_aliases": [
+        "Necrophos",
+        "Necro",
+        "NEC"
+      ]
+    },
+    {
+      "id": 37,
+      "internal_name": "npc_dota_hero_warlock",
+      "official_zh": "术士",
+      "official_en": "Warlock",
+      "en_short": "Warlock",
+      "zh_aliases": [
+        "术士"
+      ],
+      "en_aliases": [
+        "Warlock"
+      ]
+    },
+    {
+      "id": 38,
+      "internal_name": "npc_dota_hero_beastmaster",
+      "official_zh": "兽王",
+      "official_en": "Beastmaster",
+      "en_short": "Beastmaster",
+      "zh_aliases": [
+        "兽王",
+        "BM"
+      ],
+      "en_aliases": [
+        "Beastmaster",
+        "BM"
+      ]
+    },
+    {
+      "id": 39,
+      "internal_name": "npc_dota_hero_queenofpain",
+      "official_zh": "痛苦女王",
+      "official_en": "Queen of Pain",
+      "en_short": "QoP",
+      "zh_aliases": [
+        "痛苦女王",
+        "女王",
+        "QOP"
+      ],
+      "en_aliases": [
+        "Queen of Pain",
+        "QoP"
+      ]
+    },
+    {
+      "id": 40,
+      "internal_name": "npc_dota_hero_venomancer",
+      "official_zh": "剧毒术士",
+      "official_en": "Venomancer",
+      "en_short": "Veno",
+      "zh_aliases": [
+        "剧毒术士",
+        "剧毒"
+      ],
+      "en_aliases": [
+        "Venomancer",
+        "Veno"
+      ]
+    },
+    {
+      "id": 41,
+      "internal_name": "npc_dota_hero_faceless_void",
+      "official_zh": "虚空假面",
+      "official_en": "Faceless Void",
+      "en_short": "Void",
+      "zh_aliases": [
+        "虚空假面",
+        "虚空",
+        "FV",
+        "J8脸"
+      ],
+      "en_aliases": [
+        "Faceless Void",
+        "Void",
+        "FV"
+      ]
+    },
+    {
+      "id": 42,
+      "internal_name": "npc_dota_hero_skeleton_king",
+      "official_zh": "冥魂大帝",
+      "official_en": "Wraith King",
+      "en_short": "WK",
+      "zh_aliases": [
+        "冥魂大帝",
+        "骷髅王",
+        "WK",
+        "SNK"
+      ],
+      "en_aliases": [
+        "Wraith King",
+        "WK"
+      ]
+    },
+    {
+      "id": 43,
+      "internal_name": "npc_dota_hero_death_prophet",
+      "official_zh": "死亡先知",
+      "official_en": "Death Prophet",
+      "en_short": "DP",
+      "zh_aliases": [
+        "死亡先知",
+        "DP"
+      ],
+      "en_aliases": [
+        "Death Prophet",
+        "DP"
+      ]
+    },
+    {
+      "id": 44,
+      "internal_name": "npc_dota_hero_phantom_assassin",
+      "official_zh": "幻影刺客",
+      "official_en": "Phantom Assassin",
+      "en_short": "PA",
+      "zh_aliases": [
+        "幻影刺客",
+        "幻刺",
+        "PA"
+      ],
+      "en_aliases": [
+        "Phantom Assassin",
+        "PA"
+      ]
+    },
+    {
+      "id": 45,
+      "internal_name": "npc_dota_hero_pugna",
+      "official_zh": "帕格纳",
+      "official_en": "Pugna",
+      "en_short": "Pugna",
+      "zh_aliases": [
+        "帕格纳",
+        "骨法"
+      ],
+      "en_aliases": [
+        "Pugna"
+      ]
+    },
+    {
+      "id": 46,
+      "internal_name": "npc_dota_hero_templar_assassin",
+      "official_zh": "圣堂刺客",
+      "official_en": "Templar Assassin",
+      "en_short": "TA",
+      "zh_aliases": [
+        "圣堂刺客",
+        "圣堂",
+        "TA"
+      ],
+      "en_aliases": [
+        "Templar Assassin",
+        "TA"
+      ]
+    },
+    {
+      "id": 47,
+      "internal_name": "npc_dota_hero_viper",
+      "official_zh": "冥界亚龙",
+      "official_en": "Viper",
+      "en_short": "Viper",
+      "zh_aliases": [
+        "冥界亚龙",
+        "毒龙"
+      ],
+      "en_aliases": [
+        "Viper"
+      ]
+    },
+    {
+      "id": 48,
+      "internal_name": "npc_dota_hero_luna",
+      "official_zh": "露娜",
+      "official_en": "Luna",
+      "en_short": "Luna",
+      "zh_aliases": [
+        "露娜",
+        "月骑"
+      ],
+      "en_aliases": [
+        "Luna"
+      ]
+    },
+    {
+      "id": 49,
+      "internal_name": "npc_dota_hero_dragon_knight",
+      "official_zh": "龙骑士",
+      "official_en": "Dragon Knight",
+      "en_short": "DK",
+      "zh_aliases": [
+        "龙骑士",
+        "龙骑",
+        "DK"
+      ],
+      "en_aliases": [
+        "Dragon Knight",
+        "DK"
+      ]
+    },
+    {
+      "id": 50,
+      "internal_name": "npc_dota_hero_dazzle",
+      "official_zh": "戴泽",
+      "official_en": "Dazzle",
+      "en_short": "Dazzle",
+      "zh_aliases": [
+        "戴泽",
+        "暗牧"
+      ],
+      "en_aliases": [
+        "Dazzle"
+      ]
+    },
+    {
+      "id": 51,
+      "internal_name": "npc_dota_hero_rattletrap",
+      "official_zh": "发条技师",
+      "official_en": "Clockwerk",
+      "en_short": "Clock",
+      "zh_aliases": [
+        "发条技师",
+        "发条",
+        "CG"
+      ],
+      "en_aliases": [
+        "Clockwerk",
+        "Clock"
+      ]
+    },
+    {
+      "id": 52,
+      "internal_name": "npc_dota_hero_leshrac",
+      "official_zh": "拉席克",
+      "official_en": "Leshrac",
+      "en_short": "Lesh",
+      "zh_aliases": [
+        "拉席克",
+        "老鹿",
+        "TS"
+      ],
+      "en_aliases": [
+        "Leshrac",
+        "Lesh",
+        "TS"
+      ]
+    },
+    {
+      "id": 53,
+      "internal_name": "npc_dota_hero_furion",
+      "official_zh": "自然先知",
+      "official_en": "Nature's Prophet",
+      "en_short": "NP",
+      "zh_aliases": [
+        "自然先知",
+        "先知",
+        "NP"
+      ],
+      "en_aliases": [
+        "Nature's Prophet",
+        "NP",
+        "Furion"
+      ]
+    },
+    {
+      "id": 54,
+      "internal_name": "npc_dota_hero_life_stealer",
+      "official_zh": "噬魂鬼",
+      "official_en": "Lifestealer",
+      "en_short": "LS",
+      "zh_aliases": [
+        "噬魂鬼",
+        "小狗",
+        "LS"
+      ],
+      "en_aliases": [
+        "Lifestealer",
+        "LS",
+        "Naix"
+      ]
+    },
+    {
+      "id": 55,
+      "internal_name": "npc_dota_hero_dark_seer",
+      "official_zh": "黑暗贤者",
+      "official_en": "Dark Seer",
+      "en_short": "DS",
+      "zh_aliases": [
+        "黑暗贤者",
+        "黑贤",
+        "DS"
+      ],
+      "en_aliases": [
+        "Dark Seer",
+        "DS"
+      ]
+    },
+    {
+      "id": 56,
+      "internal_name": "npc_dota_hero_clinkz",
+      "official_zh": "克林克兹",
+      "official_en": "Clinkz",
+      "en_short": "Clinkz",
+      "zh_aliases": [
+        "克林克兹",
+        "小骷髅",
+        "骨弓"
+      ],
+      "en_aliases": [
+        "Clinkz"
+      ]
+    },
+    {
+      "id": 57,
+      "internal_name": "npc_dota_hero_omniknight",
+      "official_zh": "全能骑士",
+      "official_en": "Omniknight",
+      "en_short": "Omni",
+      "zh_aliases": [
+        "全能骑士",
+        "全能"
+      ],
+      "en_aliases": [
+        "Omniknight",
+        "Omni"
+      ]
+    },
+    {
+      "id": 58,
+      "internal_name": "npc_dota_hero_enchantress",
+      "official_zh": "魅惑魔女",
+      "official_en": "Enchantress",
+      "en_short": "Ench",
+      "zh_aliases": [
+        "魅惑魔女",
+        "小鹿"
+      ],
+      "en_aliases": [
+        "Enchantress",
+        "Ench"
+      ]
+    },
+    {
+      "id": 59,
+      "internal_name": "npc_dota_hero_huskar",
+      "official_zh": "哈斯卡",
+      "official_en": "Huskar",
+      "en_short": "Huskar",
+      "zh_aliases": [
+        "哈斯卡",
+        "神灵",
+        "神灵武士"
+      ],
+      "en_aliases": [
+        "Huskar"
+      ]
+    },
+    {
+      "id": 60,
+      "internal_name": "npc_dota_hero_night_stalker",
+      "official_zh": "暗夜魔王",
+      "official_en": "Night Stalker",
+      "en_short": "NS",
+      "zh_aliases": [
+        "暗夜魔王",
+        "夜魔",
+        "NS"
+      ],
+      "en_aliases": [
+        "Night Stalker",
+        "NS"
+      ]
+    },
+    {
+      "id": 61,
+      "internal_name": "npc_dota_hero_broodmother",
+      "official_zh": "育母蜘蛛",
+      "official_en": "Broodmother",
+      "en_short": "Brood",
+      "zh_aliases": [
+        "育母蜘蛛",
+        "蜘蛛"
+      ],
+      "en_aliases": [
+        "Broodmother",
+        "Brood"
+      ]
+    },
+    {
+      "id": 62,
+      "internal_name": "npc_dota_hero_bounty_hunter",
+      "official_zh": "赏金猎人",
+      "official_en": "Bounty Hunter",
+      "en_short": "BH",
+      "zh_aliases": [
+        "赏金猎人",
+        "赏金",
+        "BH"
+      ],
+      "en_aliases": [
+        "Bounty Hunter",
+        "BH"
+      ]
+    },
+    {
+      "id": 63,
+      "internal_name": "npc_dota_hero_weaver",
+      "official_zh": "编织者",
+      "official_en": "Weaver",
+      "en_short": "Weaver",
+      "zh_aliases": [
+        "编织者",
+        "蚂蚁"
+      ],
+      "en_aliases": [
+        "Weaver"
+      ]
+    },
+    {
+      "id": 64,
+      "internal_name": "npc_dota_hero_jakiro",
+      "official_zh": "杰奇洛",
+      "official_en": "Jakiro",
+      "en_short": "Jakiro",
+      "zh_aliases": [
+        "杰奇洛",
+        "双头龙",
+        "THD"
+      ],
+      "en_aliases": [
+        "Jakiro"
+      ]
+    },
+    {
+      "id": 65,
+      "internal_name": "npc_dota_hero_batrider",
+      "official_zh": "蝙蝠骑士",
+      "official_en": "Batrider",
+      "en_short": "Bat",
+      "zh_aliases": [
+        "蝙蝠骑士",
+        "蝙蝠",
+        "Bat"
+      ],
+      "en_aliases": [
+        "Batrider",
+        "Bat"
+      ]
+    },
+    {
+      "id": 66,
+      "internal_name": "npc_dota_hero_chen",
+      "official_zh": "陈",
+      "official_en": "Chen",
+      "en_short": "Chen",
+      "zh_aliases": [
+        "陈",
+        "圣骑士"
+      ],
+      "en_aliases": [
+        "Chen"
+      ]
+    },
+    {
+      "id": 67,
+      "internal_name": "npc_dota_hero_spectre",
+      "official_zh": "幽鬼",
+      "official_en": "Spectre",
+      "en_short": "Spec",
+      "zh_aliases": [
+        "幽鬼",
+        "UG",
+        "Spec"
+      ],
+      "en_aliases": [
+        "Spectre",
+        "Spec"
+      ]
+    },
+    {
+      "id": 69,
+      "internal_name": "npc_dota_hero_doom_bringer",
+      "official_zh": "末日使者",
+      "official_en": "Doom",
+      "en_short": "Doom",
+      "zh_aliases": [
+        "末日使者",
+        "末日",
+        "Doom"
+      ],
+      "en_aliases": [
+        "Doom"
+      ]
+    },
+    {
+      "id": 68,
+      "internal_name": "npc_dota_hero_ancient_apparition",
+      "official_zh": "远古冰魄",
+      "official_en": "Ancient Apparition",
+      "en_short": "AA",
+      "zh_aliases": [
+        "远古冰魄",
+        "冰魂",
+        "AA"
+      ],
+      "en_aliases": [
+        "Ancient Apparition",
+        "AA"
+      ]
+    },
+    {
+      "id": 70,
+      "internal_name": "npc_dota_hero_ursa",
+      "official_zh": "熊战士",
+      "official_en": "Ursa",
+      "en_short": "Ursa",
+      "zh_aliases": [
+        "熊战士",
+        "拍拍",
+        "拍拍熊"
+      ],
+      "en_aliases": [
+        "Ursa"
+      ]
+    },
+    {
+      "id": 71,
+      "internal_name": "npc_dota_hero_spirit_breaker",
+      "official_zh": "裂魂人",
+      "official_en": "Spirit Breaker",
+      "en_short": "Bara",
+      "zh_aliases": [
+        "裂魂人",
+        "白牛",
+        "SB"
+      ],
+      "en_aliases": [
+        "Spirit Breaker",
+        "Bara",
+        "SB"
+      ]
+    },
+    {
+      "id": 72,
+      "internal_name": "npc_dota_hero_gyrocopter",
+      "official_zh": "矮人直升机",
+      "official_en": "Gyrocopter",
+      "en_short": "Gyro",
+      "zh_aliases": [
+        "矮人直升机",
+        "飞机",
+        "Gyro"
+      ],
+      "en_aliases": [
+        "Gyrocopter",
+        "Gyro"
+      ]
+    },
+    {
+      "id": 73,
+      "internal_name": "npc_dota_hero_alchemist",
+      "official_zh": "炼金术士",
+      "official_en": "Alchemist",
+      "en_short": "Alch",
+      "zh_aliases": [
+        "炼金术士",
+        "炼金",
+        "GA"
+      ],
+      "en_aliases": [
+        "Alchemist",
+        "Alch"
+      ]
+    },
+    {
+      "id": 74,
+      "internal_name": "npc_dota_hero_invoker",
+      "official_zh": "祈求者",
+      "official_en": "Invoker",
+      "en_short": "Invoker",
+      "zh_aliases": [
+        "祈求者",
+        "卡尔",
+        "Voker"
+      ],
+      "en_aliases": [
+        "Invoker",
+        "Voker"
+      ]
+    },
+    {
+      "id": 75,
+      "internal_name": "npc_dota_hero_silencer",
+      "official_zh": "沉默术士",
+      "official_en": "Silencer",
+      "en_short": "Silencer",
+      "zh_aliases": [
+        "沉默术士",
+        "沉默"
+      ],
+      "en_aliases": [
+        "Silencer"
+      ]
+    },
+    {
+      "id": 76,
+      "internal_name": "npc_dota_hero_obsidian_destroyer",
+      "official_zh": "殁境神蚀者",
+      "official_en": "Outworld Destroyer",
+      "en_short": "OD",
+      "zh_aliases": [
+        "殁境神蚀者",
+        "黑鸟",
+        "OD"
+      ],
+      "en_aliases": [
+        "Outworld Destroyer",
+        "OD"
+      ]
+    },
+    {
+      "id": 77,
+      "internal_name": "npc_dota_hero_lycan",
+      "official_zh": "狼人",
+      "official_en": "Lycan",
+      "en_short": "Lycan",
+      "zh_aliases": [
+        "狼人"
+      ],
+      "en_aliases": [
+        "Lycan"
+      ]
+    },
+    {
+      "id": 78,
+      "internal_name": "npc_dota_hero_brewmaster",
+      "official_zh": "酒仙",
+      "official_en": "Brewmaster",
+      "en_short": "Brew",
+      "zh_aliases": [
+        "酒仙",
+        "熊猫",
+        "熊猫酒仙"
+      ],
+      "en_aliases": [
+        "Brewmaster",
+        "Brew"
+      ]
+    },
+    {
+      "id": 79,
+      "internal_name": "npc_dota_hero_shadow_demon",
+      "official_zh": "暗影恶魔",
+      "official_en": "Shadow Demon",
+      "en_short": "SD",
+      "zh_aliases": [
+        "暗影恶魔",
+        "毒狗",
+        "SD"
+      ],
+      "en_aliases": [
+        "Shadow Demon",
+        "SD"
+      ]
+    },
+    {
+      "id": 80,
+      "internal_name": "npc_dota_hero_lone_druid",
+      "official_zh": "独行德鲁伊",
+      "official_en": "Lone Druid",
+      "en_short": "LD",
+      "zh_aliases": [
+        "独行德鲁伊",
+        "德鲁伊",
+        "熊德",
+        "LD"
+      ],
+      "en_aliases": [
+        "Lone Druid",
+        "LD"
+      ]
+    },
+    {
+      "id": 81,
+      "internal_name": "npc_dota_hero_chaos_knight",
+      "official_zh": "混沌骑士",
+      "official_en": "Chaos Knight",
+      "en_short": "CK",
+      "zh_aliases": [
+        "混沌骑士",
+        "混沌",
+        "CK"
+      ],
+      "en_aliases": [
+        "Chaos Knight",
+        "CK"
+      ]
+    },
+    {
+      "id": 82,
+      "internal_name": "npc_dota_hero_meepo",
+      "official_zh": "米波",
+      "official_en": "Meepo",
+      "en_short": "Meepo",
+      "zh_aliases": [
+        "米波",
+        "地卜师"
+      ],
+      "en_aliases": [
+        "Meepo"
+      ]
+    },
+    {
+      "id": 83,
+      "internal_name": "npc_dota_hero_treant",
+      "official_zh": "树精卫士",
+      "official_en": "Treant Protector",
+      "en_short": "Treant",
+      "zh_aliases": [
+        "树精卫士",
+        "大树"
+      ],
+      "en_aliases": [
+        "Treant Protector",
+        "Treant"
+      ]
+    },
+    {
+      "id": 84,
+      "internal_name": "npc_dota_hero_ogre_magi",
+      "official_zh": "食人魔魔法师",
+      "official_en": "Ogre Magi",
+      "en_short": "Ogre",
+      "zh_aliases": [
+        "食人魔魔法师",
+        "蓝胖",
+        "OM"
+      ],
+      "en_aliases": [
+        "Ogre Magi",
+        "Ogre"
+      ]
+    },
+    {
+      "id": 85,
+      "internal_name": "npc_dota_hero_undying",
+      "official_zh": "不朽尸王",
+      "official_en": "Undying",
+      "en_short": "Undying",
+      "zh_aliases": [
+        "不朽尸王",
+        "尸王"
+      ],
+      "en_aliases": [
+        "Undying"
+      ]
+    },
+    {
+      "id": 86,
+      "internal_name": "npc_dota_hero_rubick",
+      "official_zh": "拉比克",
+      "official_en": "Rubick",
+      "en_short": "Rubick",
+      "zh_aliases": [
+        "拉比克",
+        "大魔导师"
+      ],
+      "en_aliases": [
+        "Rubick"
+      ]
+    },
+    {
+      "id": 87,
+      "internal_name": "npc_dota_hero_disruptor",
+      "official_zh": "干扰者",
+      "official_en": "Disruptor",
+      "en_short": "Disruptor",
+      "zh_aliases": [
+        "干扰者",
+        "萨尔"
+      ],
+      "en_aliases": [
+        "Disruptor"
+      ]
+    },
+    {
+      "id": 88,
+      "internal_name": "npc_dota_hero_nyx_assassin",
+      "official_zh": "司夜刺客",
+      "official_en": "Nyx Assassin",
+      "en_short": "Nyx",
+      "zh_aliases": [
+        "司夜刺客",
+        "小强",
+        "Nyx"
+      ],
+      "en_aliases": [
+        "Nyx Assassin",
+        "Nyx"
+      ]
+    },
+    {
+      "id": 89,
+      "internal_name": "npc_dota_hero_naga_siren",
+      "official_zh": "娜迦海妖",
+      "official_en": "Naga Siren",
+      "en_short": "Naga",
+      "zh_aliases": [
+        "娜迦海妖",
+        "小娜迦",
+        "Naga"
+      ],
+      "en_aliases": [
+        "Naga Siren",
+        "Naga"
+      ]
+    },
+    {
+      "id": 90,
+      "internal_name": "npc_dota_hero_keeper_of_the_light",
+      "official_zh": "光之守卫",
+      "official_en": "Keeper of the Light",
+      "en_short": "KotL",
+      "zh_aliases": [
+        "光之守卫",
+        "光法",
+        "KOTL"
+      ],
+      "en_aliases": [
+        "Keeper of the Light",
+        "KotL"
+      ]
+    },
+    {
+      "id": 91,
+      "internal_name": "npc_dota_hero_wisp",
+      "official_zh": "艾欧",
+      "official_en": "Io",
+      "en_short": "Io",
+      "zh_aliases": [
+        "艾欧",
+        "小精灵",
+        "IO"
+      ],
+      "en_aliases": [
+        "Io",
+        "Wisp"
+      ]
+    },
+    {
+      "id": 92,
+      "internal_name": "npc_dota_hero_visage",
+      "official_zh": "维萨吉",
+      "official_en": "Visage",
+      "en_short": "Visage",
+      "zh_aliases": [
+        "维萨吉",
+        "死灵龙"
+      ],
+      "en_aliases": [
+        "Visage"
+      ]
+    },
+    {
+      "id": 93,
+      "internal_name": "npc_dota_hero_slark",
+      "official_zh": "斯拉克",
+      "official_en": "Slark",
+      "en_short": "Slark",
+      "zh_aliases": [
+        "斯拉克",
+        "小鱼",
+        "小鱼人"
+      ],
+      "en_aliases": [
+        "Slark"
+      ]
+    },
+    {
+      "id": 94,
+      "internal_name": "npc_dota_hero_medusa",
+      "official_zh": "美杜莎",
+      "official_en": "Medusa",
+      "en_short": "Medusa",
+      "zh_aliases": [
+        "美杜莎",
+        "一姐",
+        "Dusa"
+      ],
+      "en_aliases": [
+        "Medusa",
+        "Dusa"
+      ]
+    },
+    {
+      "id": 95,
+      "internal_name": "npc_dota_hero_troll_warlord",
+      "official_zh": "巨魔战将",
+      "official_en": "Troll Warlord",
+      "en_short": "Troll",
+      "zh_aliases": [
+        "巨魔战将",
+        "巨魔",
+        "Troll"
+      ],
+      "en_aliases": [
+        "Troll Warlord",
+        "Troll"
+      ]
+    },
+    {
+      "id": 96,
+      "internal_name": "npc_dota_hero_centaur",
+      "official_zh": "半人马战行者",
+      "official_en": "Centaur Warrunner",
+      "en_short": "Centaur",
+      "zh_aliases": [
+        "半人马战行者",
+        "人马",
+        "CW"
+      ],
+      "en_aliases": [
+        "Centaur Warrunner",
+        "Centaur"
+      ]
+    },
+    {
+      "id": 97,
+      "internal_name": "npc_dota_hero_magnataur",
+      "official_zh": "马格纳斯",
+      "official_en": "Magnus",
+      "en_short": "Magnus",
+      "zh_aliases": [
+        "马格纳斯",
+        "猛犸",
+        "Mag"
+      ],
+      "en_aliases": [
+        "Magnus",
+        "Mag"
+      ]
+    },
+    {
+      "id": 98,
+      "internal_name": "npc_dota_hero_shredder",
+      "official_zh": "伐木机",
+      "official_en": "Timbersaw",
+      "en_short": "Timber",
+      "zh_aliases": [
+        "伐木机",
+        "Timber"
+      ],
+      "en_aliases": [
+        "Timbersaw",
+        "Timber"
+      ]
+    },
+    {
+      "id": 99,
+      "internal_name": "npc_dota_hero_bristleback",
+      "official_zh": "钢背兽",
+      "official_en": "Bristleback",
+      "en_short": "Bristle",
+      "zh_aliases": [
+        "钢背兽",
+        "钢背",
+        "BB"
+      ],
+      "en_aliases": [
+        "Bristleback",
+        "Bristle",
+        "BB"
+      ]
+    },
+    {
+      "id": 100,
+      "internal_name": "npc_dota_hero_tusk",
+      "official_zh": "巨牙海民",
+      "official_en": "Tusk",
+      "en_short": "Tusk",
+      "zh_aliases": [
+        "巨牙海民",
+        "海民"
+      ],
+      "en_aliases": [
+        "Tusk"
+      ]
+    },
+    {
+      "id": 101,
+      "internal_name": "npc_dota_hero_skywrath_mage",
+      "official_zh": "天怒法师",
+      "official_en": "Skywrath Mage",
+      "en_short": "Sky",
+      "zh_aliases": [
+        "天怒法师",
+        "天怒",
+        "Sky"
+      ],
+      "en_aliases": [
+        "Skywrath Mage",
+        "Sky"
+      ]
+    },
+    {
+      "id": 102,
+      "internal_name": "npc_dota_hero_abaddon",
+      "official_zh": "亚巴顿",
+      "official_en": "Abaddon",
+      "en_short": "Abaddon",
+      "zh_aliases": [
+        "亚巴顿",
+        "死骑",
+        "LOA"
+      ],
+      "en_aliases": [
+        "Abaddon"
+      ]
+    },
+    {
+      "id": 103,
+      "internal_name": "npc_dota_hero_elder_titan",
+      "official_zh": "上古巨神",
+      "official_en": "Elder Titan",
+      "en_short": "ET",
+      "zh_aliases": [
+        "上古巨神",
+        "大牛",
+        "ET"
+      ],
+      "en_aliases": [
+        "Elder Titan",
+        "ET"
+      ]
+    },
+    {
+      "id": 104,
+      "internal_name": "npc_dota_hero_legion_commander",
+      "official_zh": "军团指挥官",
+      "official_en": "Legion Commander",
+      "en_short": "LC",
+      "zh_aliases": [
+        "军团指挥官",
+        "军团",
+        "LC"
+      ],
+      "en_aliases": [
+        "Legion Commander",
+        "LC"
+      ]
+    },
+    {
+      "id": 106,
+      "internal_name": "npc_dota_hero_ember_spirit",
+      "official_zh": "灰烬之灵",
+      "official_en": "Ember Spirit",
+      "en_short": "Ember",
+      "zh_aliases": [
+        "灰烬之灵",
+        "火猫",
+        "Ember"
+      ],
+      "en_aliases": [
+        "Ember Spirit",
+        "Ember"
+      ]
+    },
+    {
+      "id": 107,
+      "internal_name": "npc_dota_hero_earth_spirit",
+      "official_zh": "大地之灵",
+      "official_en": "Earth Spirit",
+      "en_short": "Earth Spirit",
+      "zh_aliases": [
+        "大地之灵",
+        "土猫"
+      ],
+      "en_aliases": [
+        "Earth Spirit"
+      ]
+    },
+    {
+      "id": 109,
+      "internal_name": "npc_dota_hero_terrorblade",
+      "official_zh": "恐怖利刃",
+      "official_en": "Terrorblade",
+      "en_short": "TB",
+      "zh_aliases": [
+        "恐怖利刃",
+        "TB",
+        "灵魂守卫"
+      ],
+      "en_aliases": [
+        "Terrorblade",
+        "TB"
+      ]
+    },
+    {
+      "id": 110,
+      "internal_name": "npc_dota_hero_phoenix",
+      "official_zh": "凤凰",
+      "official_en": "Phoenix",
+      "en_short": "Phoenix",
+      "zh_aliases": [
+        "凤凰"
+      ],
+      "en_aliases": [
+        "Phoenix"
+      ]
+    },
+    {
+      "id": 111,
+      "internal_name": "npc_dota_hero_oracle",
+      "official_zh": "神谕者",
+      "official_en": "Oracle",
+      "en_short": "Oracle",
+      "zh_aliases": [
+        "神谕者",
+        "神谕"
+      ],
+      "en_aliases": [
+        "Oracle"
+      ]
+    },
+    {
+      "id": 105,
+      "internal_name": "npc_dota_hero_techies",
+      "official_zh": "工程师",
+      "official_en": "Techies",
+      "en_short": "Techies",
+      "zh_aliases": [
+        "工程师",
+        "炸弹人"
+      ],
+      "en_aliases": [
+        "Techies"
+      ]
+    },
+    {
+      "id": 112,
+      "internal_name": "npc_dota_hero_winter_wyvern",
+      "official_zh": "寒冬飞龙",
+      "official_en": "Winter Wyvern",
+      "en_short": "WW",
+      "zh_aliases": [
+        "寒冬飞龙",
+        "冰龙",
+        "WW"
+      ],
+      "en_aliases": [
+        "Winter Wyvern",
+        "WW",
+        "Wyvern"
+      ]
+    },
+    {
+      "id": 113,
+      "internal_name": "npc_dota_hero_arc_warden",
+      "official_zh": "天穹守望者",
+      "official_en": "Arc Warden",
+      "en_short": "Arc",
+      "zh_aliases": [
+        "天穹守望者",
+        "电狗",
+        "AW"
+      ],
+      "en_aliases": [
+        "Arc Warden",
+        "Arc"
+      ]
+    },
+    {
+      "id": 108,
+      "internal_name": "npc_dota_hero_abyssal_underlord",
+      "official_zh": "孽主",
+      "official_en": "Underlord",
+      "en_short": "Underlord",
+      "zh_aliases": [
+        "孽主",
+        "大屁股",
+        "深渊领主"
+      ],
+      "en_aliases": [
+        "Underlord"
+      ]
+    },
+    {
+      "id": 114,
+      "internal_name": "npc_dota_hero_monkey_king",
+      "official_zh": "齐天大圣",
+      "official_en": "Monkey King",
+      "en_short": "MK",
+      "zh_aliases": [
+        "齐天大圣",
+        "大圣",
+        "MK"
+      ],
+      "en_aliases": [
+        "Monkey King",
+        "MK"
+      ]
+    },
+    {
+      "id": 120,
+      "internal_name": "npc_dota_hero_pangolier",
+      "official_zh": "石鳞剑士",
+      "official_en": "Pangolier",
+      "en_short": "Pango",
+      "zh_aliases": [
+        "石鳞剑士",
+        "滚滚",
+        "Pango"
+      ],
+      "en_aliases": [
+        "Pangolier",
+        "Pango"
+      ]
+    },
+    {
+      "id": 119,
+      "internal_name": "npc_dota_hero_dark_willow",
+      "official_zh": "邪影芳灵",
+      "official_en": "Dark Willow",
+      "en_short": "Willow",
+      "zh_aliases": [
+        "邪影芳灵",
+        "小花仙",
+        "花仙子",
+        "DW"
+      ],
+      "en_aliases": [
+        "Dark Willow",
+        "Willow"
+      ]
+    },
+    {
+      "id": 121,
+      "internal_name": "npc_dota_hero_grimstroke",
+      "official_zh": "天涯墨客",
+      "official_en": "Grimstroke",
+      "en_short": "Grim",
+      "zh_aliases": [
+        "天涯墨客",
+        "墨客",
+        "Grim"
+      ],
+      "en_aliases": [
+        "Grimstroke",
+        "Grim"
+      ]
+    },
+    {
+      "id": 129,
+      "internal_name": "npc_dota_hero_mars",
+      "official_zh": "玛尔斯",
+      "official_en": "Mars",
+      "en_short": "Mars",
+      "zh_aliases": [
+        "玛尔斯",
+        "马尔斯"
+      ],
+      "en_aliases": [
+        "Mars"
+      ]
+    },
+    {
+      "id": 126,
+      "internal_name": "npc_dota_hero_void_spirit",
+      "official_zh": "虚无之灵",
+      "official_en": "Void Spirit",
+      "en_short": "Void Spirit",
+      "zh_aliases": [
+        "虚无之灵",
+        "紫猫"
+      ],
+      "en_aliases": [
+        "Void Spirit"
+      ]
+    },
+    {
+      "id": 128,
+      "internal_name": "npc_dota_hero_snapfire",
+      "official_zh": "电炎绝手",
+      "official_en": "Snapfire",
+      "en_short": "Snapfire",
+      "zh_aliases": [
+        "电炎绝手",
+        "老奶奶"
+      ],
+      "en_aliases": [
+        "Snapfire"
+      ]
+    },
+    {
+      "id": 123,
+      "internal_name": "npc_dota_hero_hoodwink",
+      "official_zh": "森海飞霞",
+      "official_en": "Hoodwink",
+      "en_short": "Hoodwink",
+      "zh_aliases": [
+        "森海飞霞",
+        "松鼠"
+      ],
+      "en_aliases": [
+        "Hoodwink"
+      ]
+    },
+    {
+      "id": 135,
+      "internal_name": "npc_dota_hero_dawnbreaker",
+      "official_zh": "破晓辰星",
+      "official_en": "Dawnbreaker",
+      "en_short": "Dawn",
+      "zh_aliases": [
+        "破晓辰星",
+        "大锤",
+        "DB"
+      ],
+      "en_aliases": [
+        "Dawnbreaker",
+        "Dawn",
+        "DB"
+      ]
+    },
+    {
+      "id": 136,
+      "internal_name": "npc_dota_hero_marci",
+      "official_zh": "玛西",
+      "official_en": "Marci",
+      "en_short": "Marci",
+      "zh_aliases": [
+        "玛西"
+      ],
+      "en_aliases": [
+        "Marci"
+      ]
+    },
+    {
+      "id": 137,
+      "internal_name": "npc_dota_hero_primal_beast",
+      "official_zh": "獸",
+      "official_en": "Primal Beast",
+      "en_short": "Primal Beast",
+      "zh_aliases": [
+        "獸",
+        "兽",
+        "大兽",
+        "PB"
+      ],
+      "en_aliases": [
+        "Primal Beast",
+        "PB"
+      ]
+    },
+    {
+      "id": 138,
+      "internal_name": "npc_dota_hero_muerta",
+      "official_zh": "琼英碧灵",
+      "official_en": "Muerta",
+      "en_short": "Muerta",
+      "zh_aliases": [
+        "琼英碧灵",
+        "奶绿"
+      ],
+      "en_aliases": [
+        "Muerta"
+      ]
+    },
+    {
+      "id": 131,
+      "internal_name": "npc_dota_hero_ringmaster",
+      "official_zh": "百戏大王",
+      "official_en": "Ringmaster",
+      "en_short": "Ringmaster",
+      "zh_aliases": [
+        "百戏大王",
+        "百戏",
+        "马戏团"
+      ],
+      "en_aliases": [
+        "Ringmaster"
+      ]
+    },
+    {
+      "id": 145,
+      "internal_name": "npc_dota_hero_kez",
+      "official_zh": "凯",
+      "official_en": "Kez",
+      "en_short": "Kez",
+      "zh_aliases": [
+        "凯",
+        "鸟人"
+      ],
+      "en_aliases": [
+        "Kez"
+      ]
+    },
+    {
+      "id": 155,
+      "internal_name": "npc_dota_hero_largo",
+      "official_zh": "朗戈",
+      "official_en": "Largo",
+      "en_short": "Largo",
+      "zh_aliases": [
+        "朗戈"
+      ],
+      "en_aliases": [
+        "Largo"
+      ]
+    }
+  ],
+  "items": [
+    {
+      "zh": [
+        "跳刀",
+        "闪烁匕首"
+      ],
+      "en": "Blink Dagger",
+      "short": "blink",
+      "aliases": [
+        "Blink",
+        "Blink Dagger"
+      ]
+    },
+    {
+      "zh": [
+        "力量跳",
+        "力量跳刀",
+        "盛势闪光"
+      ],
+      "en": "Overwhelming Blink",
+      "short": "Strength Blink",
+      "aliases": [
+        "Overwhelming Blink"
+      ]
+    },
+    {
+      "zh": [
+        "敏捷跳",
+        "敏捷跳刀",
+        "迅疾闪光"
+      ],
+      "en": "Swift Blink",
+      "short": "Swift Blink",
+      "aliases": [
+        "Swift Blink"
+      ]
+    },
+    {
+      "zh": [
+        "智力跳",
+        "智力跳刀",
+        "秘奥闪光"
+      ],
+      "en": "Arcane Blink",
+      "short": "Arcane Blink",
+      "aliases": [
+        "Arcane Blink"
+      ]
+    },
+    {
+      "zh": [
+        "黑皇",
+        "黑皇杖",
+        "BKB"
+      ],
+      "en": "Black King Bar",
+      "short": "BKB",
+      "aliases": [
+        "BKB",
+        "Black King Bar"
+      ]
+    },
+    {
+      "zh": [
+        "羊刀",
+        "邪恶镰刀"
+      ],
+      "en": "Scythe of Vyse",
+      "short": "hex",
+      "aliases": [
+        "hex",
+        "Scythe of Vyse",
+        "sheepstick"
+      ]
+    },
+    {
+      "zh": [
+        "推推",
+        "推推棒",
+        "原力法杖"
+      ],
+      "en": "Force Staff",
+      "short": "Force Staff",
+      "aliases": [
+        "Force Staff",
+        "force"
+      ]
+    },
+    {
+      "zh": [
+        "大推推",
+        "飓风长戟",
+        "魔龙枪"
+      ],
+      "en": "Hurricane Pike",
+      "short": "Pike",
+      "aliases": [
+        "Hurricane Pike",
+        "Pike"
+      ]
+    },
+    {
+      "zh": [
+        "吹风",
+        "Eul的神圣法杖",
+        "风杖"
+      ],
+      "en": "Eul's Scepter",
+      "short": "Eul's",
+      "aliases": [
+        "Eul's",
+        "Eul",
+        "Euls"
+      ]
+    },
+    {
+      "zh": [
+        "大吹风",
+        "风之杖"
+      ],
+      "en": "Wind Waker",
+      "short": "Wind Waker",
+      "aliases": [
+        "Wind Waker"
+      ]
+    },
+    {
+      "zh": [
+        "微光",
+        "微光披风"
+      ],
+      "en": "Glimmer Cape",
+      "short": "glimmer",
+      "aliases": [
+        "Glimmer Cape",
+        "glimmer"
+      ]
+    },
+    {
+      "zh": [
+        "绿杖",
+        "幽魂权杖"
+      ],
+      "en": "Ghost Scepter",
+      "short": "Ghost Scepter",
+      "aliases": [
+        "Ghost Scepter",
+        "ghost"
+      ]
+    },
+    {
+      "zh": [
+        "虚灵刀",
+        "虚灵之刃"
+      ],
+      "en": "Ethereal Blade",
+      "short": "E-Blade",
+      "aliases": [
+        "Ethereal Blade",
+        "E-Blade",
+        "eblade"
+      ]
+    },
+    {
+      "zh": [
+        "否决",
+        "否决坠饰"
+      ],
+      "en": "Nullifier",
+      "short": "Nullifier",
+      "aliases": [
+        "Nullifier"
+      ]
+    },
+    {
+      "zh": [
+        "紫怨"
+      ],
+      "en": "Orchid Malevolence",
+      "short": "Orchid",
+      "aliases": [
+        "Orchid",
+        "Orchid Malevolence"
+      ]
+    },
+    {
+      "zh": [
+        "大紫怨",
+        "血棘"
+      ],
+      "en": "Bloodthorn",
+      "short": "Bloodthorn",
+      "aliases": [
+        "Bloodthorn"
+      ]
+    },
+    {
+      "zh": [
+        "散失",
+        "净魂之刃"
+      ],
+      "en": "Diffusal Blade",
+      "short": "Diffusal",
+      "aliases": [
+        "Diffusal",
+        "Diffusal Blade"
+      ]
+    },
+    {
+      "zh": [
+        "大散失",
+        "散魂剑"
+      ],
+      "en": "Disperser",
+      "short": "Disperser",
+      "aliases": [
+        "Disperser"
+      ]
+    },
+    {
+      "zh": [
+        "分身",
+        "分身斧",
+        "幻影斧"
+      ],
+      "en": "Manta Style",
+      "short": "Manta",
+      "aliases": [
+        "Manta",
+        "Manta Style"
+      ]
+    },
+    {
+      "zh": [
+        "狂战",
+        "狂战斧"
+      ],
+      "en": "Battle Fury",
+      "short": "Battle Fury",
+      "aliases": [
+        "Battle Fury",
+        "BF"
+      ]
+    },
+    {
+      "zh": [
+        "大炮",
+        "代达罗斯之殇"
+      ],
+      "en": "Daedalus",
+      "short": "Daedalus",
+      "aliases": [
+        "Daedalus"
+      ]
+    },
+    {
+      "zh": [
+        "水晶剑"
+      ],
+      "en": "Crystalys",
+      "short": "Crystalys",
+      "aliases": [
+        "Crystalys"
+      ]
+    },
+    {
+      "zh": [
+        "金箍棒"
+      ],
+      "en": "Monkey King Bar",
+      "short": "MKB",
+      "aliases": [
+        "MKB",
+        "Monkey King Bar"
+      ]
+    },
+    {
+      "zh": [
+        "冰眼",
+        "斯嘉蒂之眼"
+      ],
+      "en": "Eye of Skadi",
+      "short": "Skadi",
+      "aliases": [
+        "Skadi",
+        "Eye of Skadi"
+      ]
+    },
+    {
+      "zh": [
+        "撒旦",
+        "撒旦之邪力"
+      ],
+      "en": "Satanic",
+      "short": "Satanic",
+      "aliases": [
+        "Satanic"
+      ]
+    },
+    {
+      "zh": [
+        "龙心",
+        "恐鳌之心"
+      ],
+      "en": "Heart of Tarrasque",
+      "short": "Heart",
+      "aliases": [
+        "Heart",
+        "Heart of Tarrasque"
+      ]
+    },
+    {
+      "zh": [
+        "强袭",
+        "强袭胸甲"
+      ],
+      "en": "Assault Cuirass",
+      "short": "AC",
+      "aliases": [
+        "AC",
+        "Assault Cuirass"
+      ]
+    },
+    {
+      "zh": [
+        "希瓦",
+        "冰甲",
+        "希瓦的守护"
+      ],
+      "en": "Shiva's Guard",
+      "short": "Shiva's",
+      "aliases": [
+        "Shiva's",
+        "Shivas",
+        "Shiva's Guard"
+      ]
+    },
+    {
+      "zh": [
+        "笛子",
+        "洞察烟斗",
+        "烟斗"
+      ],
+      "en": "Pipe of Insight",
+      "short": "Pipe",
+      "aliases": [
+        "Pipe",
+        "Pipe of Insight"
+      ]
+    },
+    {
+      "zh": [
+        "赤红甲"
+      ],
+      "en": "Crimson Guard",
+      "short": "Crimson",
+      "aliases": [
+        "Crimson Guard",
+        "Crimson"
+      ]
+    },
+    {
+      "zh": [
+        "刃甲"
+      ],
+      "en": "Blade Mail",
+      "short": "Blade Mail",
+      "aliases": [
+        "Blade Mail",
+        "BM"
+      ]
+    },
+    {
+      "zh": [
+        "莲花",
+        "清莲宝珠"
+      ],
+      "en": "Lotus Orb",
+      "short": "Lotus",
+      "aliases": [
+        "Lotus",
+        "Lotus Orb"
+      ]
+    },
+    {
+      "zh": [
+        "林肯",
+        "林肯法球"
+      ],
+      "en": "Linken's Sphere",
+      "short": "Linken's",
+      "aliases": [
+        "Linken's",
+        "Linkens",
+        "Linken's Sphere"
+      ]
+    },
+    {
+      "zh": [
+        "A杖",
+        "蓝杖",
+        "阿哈利姆神杖"
+      ],
+      "en": "Aghanim's Scepter",
+      "short": "Aghs",
+      "aliases": [
+        "Aghs",
+        "Scepter",
+        "Aghanim's Scepter"
+      ]
+    },
+    {
+      "zh": [
+        "魔晶",
+        "阿哈利姆魔晶"
+      ],
+      "en": "Aghanim's Shard",
+      "short": "Shard",
+      "aliases": [
+        "Shard",
+        "Aghanim's Shard"
+      ]
+    },
+    {
+      "zh": [
+        "刷新",
+        "刷新球"
+      ],
+      "en": "Refresher Orb",
+      "short": "Refresher",
+      "aliases": [
+        "Refresher",
+        "Refresher Orb"
+      ]
+    },
+    {
+      "zh": [
+        "圣剑"
+      ],
+      "en": "Divine Rapier",
+      "short": "Rapier",
+      "aliases": [
+        "Rapier",
+        "Divine Rapier"
+      ]
+    },
+    {
+      "zh": [
+        "不朽盾",
+        "复活盾",
+        "盾"
+      ],
+      "en": "Aegis of the Immortal",
+      "short": "Aegis",
+      "aliases": [
+        "Aegis"
+      ]
+    },
+    {
+      "zh": [
+        "奶酪"
+      ],
+      "en": "Cheese",
+      "short": "Cheese",
+      "aliases": [
+        "Cheese"
+      ]
+    },
+    {
+      "zh": [
+        "刷新碎片",
+        "刷新球碎片"
+      ],
+      "en": "Refresher Shard",
+      "short": "Refresher Shard",
+      "aliases": [
+        "Refresher Shard"
+      ]
+    },
+    {
+      "zh": [
+        "真眼",
+        "岗哨守卫"
+      ],
+      "en": "Sentry Ward",
+      "short": "sentry",
+      "aliases": [
+        "sentry",
+        "sentries",
+        "Sentry Ward"
+      ]
+    },
+    {
+      "zh": [
+        "假眼",
+        "侦察守卫"
+      ],
+      "en": "Observer Ward",
+      "short": "obs",
+      "aliases": [
+        "obs",
+        "ward",
+        "Observer Ward"
+      ]
+    },
+    {
+      "zh": [
+        "显影之尘",
+        "粉"
+      ],
+      "en": "Dust of Appearance",
+      "short": "dust",
+      "aliases": [
+        "dust",
+        "Dust of Appearance"
+      ]
+    },
+    {
+      "zh": [
+        "诡计之雾",
+        "雾"
+      ],
+      "en": "Smoke of Deceit",
+      "short": "smoke",
+      "aliases": [
+        "smoke",
+        "Smoke of Deceit"
+      ]
+    },
+    {
+      "zh": [
+        "真视宝石",
+        "宝石"
+      ],
+      "en": "Gem of True Sight",
+      "short": "Gem",
+      "aliases": [
+        "Gem",
+        "Gem of True Sight"
+      ]
+    },
+    {
+      "zh": [
+        "魔瓶",
+        "瓶子"
+      ],
+      "en": "Bottle",
+      "short": "bottle",
+      "aliases": [
+        "bottle"
+      ]
+    },
+    {
+      "zh": [
+        "回城",
+        "TP",
+        "回城卷轴"
+      ],
+      "en": "Town Portal Scroll",
+      "short": "TP",
+      "aliases": [
+        "TP",
+        "tp"
+      ]
+    },
+    {
+      "zh": [
+        "飞鞋",
+        "远行鞋"
+      ],
+      "en": "Boots of Travel",
+      "short": "BoTs",
+      "aliases": [
+        "BoTs",
+        "Travel Boots",
+        "Boots of Travel"
+      ]
+    },
+    {
+      "zh": [
+        "假腿",
+        "动力鞋"
+      ],
+      "en": "Power Treads",
+      "short": "Treads",
+      "aliases": [
+        "Power Treads",
+        "Treads"
+      ]
+    },
+    {
+      "zh": [
+        "相位",
+        "相位鞋"
+      ],
+      "en": "Phase Boots",
+      "short": "Phase Boots",
+      "aliases": [
+        "Phase Boots",
+        "Phase"
+      ]
+    },
+    {
+      "zh": [
+        "秘法",
+        "秘法鞋",
+        "奥术鞋"
+      ],
+      "en": "Arcane Boots",
+      "short": "Arcane Boots",
+      "aliases": [
+        "Arcane Boots",
+        "Arcanes"
+      ]
+    },
+    {
+      "zh": [
+        "绿鞋",
+        "静谧之鞋"
+      ],
+      "en": "Tranquil Boots",
+      "short": "Tranquils",
+      "aliases": [
+        "Tranquil Boots",
+        "Tranquils"
+      ]
+    },
+    {
+      "zh": [
+        "大绿鞋",
+        "宽容之靴"
+      ],
+      "en": "Boots of Bearing",
+      "short": "Boots of Bearing",
+      "aliases": [
+        "Boots of Bearing"
+      ]
+    },
+    {
+      "zh": [
+        "大梅肯",
+        "卫士胫甲"
+      ],
+      "en": "Guardian Greaves",
+      "short": "Greaves",
+      "aliases": [
+        "Greaves",
+        "Guardian Greaves"
+      ]
+    },
+    {
+      "zh": [
+        "梅肯",
+        "梅肯斯姆"
+      ],
+      "en": "Mekansm",
+      "short": "Mek",
+      "aliases": [
+        "Mek",
+        "Mekansm"
+      ]
+    },
+    {
+      "zh": [
+        "隐刀",
+        "影刃"
+      ],
+      "en": "Shadow Blade",
+      "short": "Shadow Blade",
+      "aliases": [
+        "Shadow Blade",
+        "SB"
+      ]
+    },
+    {
+      "zh": [
+        "大隐刀",
+        "白银之锋"
+      ],
+      "en": "Silver Edge",
+      "short": "Silver Edge",
+      "aliases": [
+        "Silver Edge"
+      ]
+    },
+    {
+      "zh": [
+        "辉耀"
+      ],
+      "en": "Radiance",
+      "short": "Radiance",
+      "aliases": [
+        "Radiance"
+      ]
+    },
+    {
+      "zh": [
+        "蝴蝶"
+      ],
+      "en": "Butterfly",
+      "short": "Butterfly",
+      "aliases": [
+        "Butterfly"
+      ]
+    },
+    {
+      "zh": [
+        "双刀",
+        "散夜对剑"
+      ],
+      "en": "Sange and Yasha",
+      "short": "SnY",
+      "aliases": [
+        "SnY",
+        "Sange and Yasha"
+      ]
+    },
+    {
+      "zh": [
+        "散慧",
+        "散慧对剑"
+      ],
+      "en": "Kaya and Sange",
+      "short": "KnS",
+      "aliases": [
+        "KnS",
+        "Kaya and Sange"
+      ]
+    },
+    {
+      "zh": [
+        "慧夜",
+        "慧夜对剑"
+      ],
+      "en": "Yasha and Kaya",
+      "short": "YnK",
+      "aliases": [
+        "YnK",
+        "Yasha and Kaya"
+      ]
+    },
+    {
+      "zh": [
+        "雷锤",
+        "电锤",
+        "漩涡"
+      ],
+      "en": "Maelstrom",
+      "short": "Maelstrom",
+      "aliases": [
+        "Maelstrom"
+      ]
+    },
+    {
+      "zh": [
+        "大电锤",
+        "大雷锤",
+        "雷神之锤"
+      ],
+      "en": "Mjollnir",
+      "short": "Mjollnir",
+      "aliases": [
+        "Mjollnir"
+      ]
+    },
+    {
+      "zh": [
+        "大雷索",
+        "缚灵索"
+      ],
+      "en": "Gleipnir",
+      "short": "Gleipnir",
+      "aliases": [
+        "Gleipnir"
+      ]
+    },
+    {
+      "zh": [
+        "阿托斯",
+        "阿托斯之棍"
+      ],
+      "en": "Rod of Atos",
+      "short": "Atos",
+      "aliases": [
+        "Atos",
+        "Rod of Atos"
+      ]
+    },
+    {
+      "zh": [
+        "黯灭"
+      ],
+      "en": "Desolator",
+      "short": "Deso",
+      "aliases": [
+        "Desolator",
+        "Deso"
+      ]
+    },
+    {
+      "zh": [
+        "晕锤",
+        "碎颅锤"
+      ],
+      "en": "Skull Basher",
+      "short": "Basher",
+      "aliases": [
+        "Basher",
+        "Skull Basher"
+      ]
+    },
+    {
+      "zh": [
+        "大晕锤",
+        "深渊",
+        "深渊之刃"
+      ],
+      "en": "Abyssal Blade",
+      "short": "Abyssal",
+      "aliases": [
+        "Abyssal",
+        "Abyssal Blade"
+      ]
+    },
+    {
+      "zh": [
+        "天堂",
+        "天堂之戟"
+      ],
+      "en": "Heaven's Halberd",
+      "short": "Halberd",
+      "aliases": [
+        "Halberd",
+        "Heaven's Halberd"
+      ]
+    },
+    {
+      "zh": [
+        "骨灰",
+        "骨灰盒",
+        "影之灵龛"
+      ],
+      "en": "Urn of Shadows",
+      "short": "Urn",
+      "aliases": [
+        "Urn",
+        "Urn of Shadows"
+      ]
+    },
+    {
+      "zh": [
+        "大骨灰",
+        "魂之灵瓮"
+      ],
+      "en": "Spirit Vessel",
+      "short": "Vessel",
+      "aliases": [
+        "Vessel",
+        "Spirit Vessel"
+      ]
+    },
+    {
+      "zh": [
+        "永恒之盘",
+        "盘子"
+      ],
+      "en": "Aeon Disk",
+      "short": "Aeon Disk",
+      "aliases": [
+        "Aeon Disk"
+      ]
+    },
+    {
+      "zh": [
+        "点金",
+        "点金手",
+        "迈达斯之手"
+      ],
+      "en": "Hand of Midas",
+      "short": "Midas",
+      "aliases": [
+        "Midas",
+        "Hand of Midas"
+      ]
+    },
+    {
+      "zh": [
+        "鱼叉",
+        "鱼叉长戟"
+      ],
+      "en": "Harpoon",
+      "short": "Harpoon",
+      "aliases": [
+        "Harpoon"
+      ]
+    },
+    {
+      "zh": [
+        "连击刀",
+        "回音战刃"
+      ],
+      "en": "Echo Sabre",
+      "short": "Echo Sabre",
+      "aliases": [
+        "Echo Sabre"
+      ]
+    },
+    {
+      "zh": [
+        "绝刃"
+      ],
+      "en": "Khanda",
+      "short": "Khanda",
+      "aliases": [
+        "Khanda"
+      ]
+    },
+    {
+      "zh": [
+        "灵匣"
+      ],
+      "en": "Phylactery",
+      "short": "Phylactery",
+      "aliases": [
+        "Phylactery"
+      ]
+    },
+    {
+      "zh": [
+        "圣斧"
+      ],
+      "en": "Parasma",
+      "short": "Parasma",
+      "aliases": [
+        "Parasma"
+      ]
+    },
+    {
+      "zh": [
+        "法克",
+        "法师克星"
+      ],
+      "en": "Mage Slayer",
+      "short": "Mage Slayer",
+      "aliases": [
+        "Mage Slayer"
+      ]
+    },
+    {
+      "zh": [
+        "玲珑心"
+      ],
+      "en": "Octarine Core",
+      "short": "Octarine",
+      "aliases": [
+        "Octarine",
+        "Octarine Core"
+      ]
+    },
+    {
+      "zh": [
+        "血精",
+        "血精石"
+      ],
+      "en": "Bloodstone",
+      "short": "Bloodstone",
+      "aliases": [
+        "Bloodstone"
+      ]
+    },
+    {
+      "zh": [
+        "永世法衣",
+        "法衣"
+      ],
+      "en": "Eternal Shroud",
+      "short": "Eternal Shroud",
+      "aliases": [
+        "Eternal Shroud",
+        "Shroud"
+      ]
+    },
+    {
+      "zh": [
+        "红杖",
+        "大根",
+        "达贡之神力"
+      ],
+      "en": "Dagon",
+      "short": "Dagon",
+      "aliases": [
+        "Dagon"
+      ]
+    },
+    {
+      "zh": [
+        "臂章"
+      ],
+      "en": "Armlet of Mordiggian",
+      "short": "Armlet",
+      "aliases": [
+        "Armlet"
+      ]
+    },
+    {
+      "zh": [
+        "疯脸",
+        "疯狂面具"
+      ],
+      "en": "Mask of Madness",
+      "short": "MoM",
+      "aliases": [
+        "MoM",
+        "Mask of Madness"
+      ]
+    },
+    {
+      "zh": [
+        "先锋盾"
+      ],
+      "en": "Vanguard",
+      "short": "Vanguard",
+      "aliases": [
+        "Vanguard"
+      ]
+    },
+    {
+      "zh": [
+        "以太",
+        "以太透镜"
+      ],
+      "en": "Aether Lens",
+      "short": "Aether Lens",
+      "aliases": [
+        "Aether Lens"
+      ]
+    },
+    {
+      "zh": [
+        "大炎阳",
+        "炎阳纹章",
+        "大勋章"
+      ],
+      "en": "Solar Crest",
+      "short": "Solar Crest",
+      "aliases": [
+        "Solar Crest",
+        "Solar"
+      ]
+    },
+    {
+      "zh": [
+        "银月",
+        "银月之晶"
+      ],
+      "en": "Moon Shard",
+      "short": "Moon Shard",
+      "aliases": [
+        "Moon Shard"
+      ]
+    },
+    {
+      "zh": [
+        "支配",
+        "支配头盔"
+      ],
+      "en": "Helm of the Dominator",
+      "short": "Dominator",
+      "aliases": [
+        "Dominator",
+        "HotD"
+      ]
+    },
+    {
+      "zh": [
+        "大支配",
+        "统御头盔"
+      ],
+      "en": "Helm of the Overlord",
+      "short": "Overlord",
+      "aliases": [
+        "Helm of the Overlord"
+      ]
+    },
+    {
+      "zh": [
+        "祭品",
+        "弗拉迪米尔的祭品"
+      ],
+      "en": "Vladmir's Offering",
+      "short": "Vlads",
+      "aliases": [
+        "Vlads",
+        "Vladmir's"
+      ]
+    },
+    {
+      "zh": [
+        "陨星锤",
+        "流星锤"
+      ],
+      "en": "Meteor Hammer",
+      "short": "Meteor Hammer",
+      "aliases": [
+        "Meteor Hammer"
+      ]
+    },
+    {
+      "zh": [
+        "大魔棒",
+        "魔杖"
+      ],
+      "en": "Magic Wand",
+      "short": "wand",
+      "aliases": [
+        "wand",
+        "Magic Wand"
+      ]
+    },
+    {
+      "zh": [
+        "银灵披风",
+        "护身披风"
+      ],
+      "en": "Cloak",
+      "short": "cloak",
+      "aliases": [
+        "cloak"
+      ]
+    }
+  ],
+  "abilities_and_mechanics": [
+    {
+      "zh": [
+        "大招",
+        "大"
+      ],
+      "en": "ult",
+      "aliases": [
+        "ult",
+        "ultimate"
+      ]
+    },
+    {
+      "zh": [
+        "闪现",
+        "闪烁",
+        "B"
+      ],
+      "en": "blink",
+      "aliases": [
+        "blink"
+      ]
+    },
+    {
+      "zh": [
+        "买活"
+      ],
+      "en": "buyback",
+      "aliases": [
+        "buyback",
+        "bb"
+      ]
+    },
+    {
+      "zh": [
+        "交买活",
+        "买活了"
+      ],
+      "en": "bought back",
+      "aliases": [
+        "bought back",
+        "used buyback",
+        "bb"
+      ]
+    },
+    {
+      "zh": [
+        "留钱买活",
+        "存买活"
+      ],
+      "en": "save for buyback",
+      "aliases": [
+        "save for buyback",
+        "save bb"
+      ]
+    },
+    {
+      "zh": [
+        "开雾",
+        "打雾"
+      ],
+      "en": "smoke",
+      "aliases": [
+        "smoke",
+        "smoke gank"
+      ]
+    },
+    {
+      "zh": [
+        "破雾"
+      ],
+      "en": "smoke broke",
+      "aliases": [
+        "smoke broke",
+        "broke smoke"
+      ]
+    },
+    {
+      "zh": [
+        "开团",
+        "先手"
+      ],
+      "en": "engage",
+      "aliases": [
+        "engage",
+        "initiate",
+        "go",
+        "fight"
+      ]
+    },
+    {
+      "zh": [
+        "反手",
+        "反打"
+      ],
+      "en": "counter-initiate",
+      "aliases": [
+        "counter-initiate",
+        "turn",
+        "counter"
+      ]
+    },
+    {
+      "zh": [
+        "绕后"
+      ],
+      "en": "flank",
+      "aliases": [
+        "flank",
+        "wrap around"
+      ]
+    },
+    {
+      "zh": [
+        "拉扯"
+      ],
+      "en": "kite",
+      "aliases": [
+        "kite",
+        "play slow"
+      ]
+    },
+    {
+      "zh": [
+        "集火"
+      ],
+      "en": "focus",
+      "aliases": [
+        "focus",
+        "burst"
+      ]
+    },
+    {
+      "zh": [
+        "肉山",
+        "Roshan"
+      ],
+      "en": "Roshan",
+      "aliases": [
+        "Roshan",
+        "Rosh"
+      ]
+    },
+    {
+      "zh": [
+        "魔方",
+        "痛苦魔方"
+      ],
+      "en": "Tormentor",
+      "aliases": [
+        "Tormentor",
+        "torm"
+      ]
+    },
+    {
+      "zh": [
+        "智慧神符",
+        "智慧符",
+        "经验符"
+      ],
+      "en": "wisdom rune",
+      "aliases": [
+        "wisdom rune",
+        "wisdom"
+      ]
+    },
+    {
+      "zh": [
+        "水符"
+      ],
+      "en": "water rune",
+      "aliases": [
+        "water rune"
+      ]
+    },
+    {
+      "zh": [
+        "赏金符"
+      ],
+      "en": "bounty rune",
+      "aliases": [
+        "bounty rune",
+        "bounty"
+      ]
+    },
+    {
+      "zh": [
+        "双倍符"
+      ],
+      "en": "DD",
+      "aliases": [
+        "DD",
+        "double damage"
+      ]
+    },
+    {
+      "zh": [
+        "急速符"
+      ],
+      "en": "haste",
+      "aliases": [
+        "haste",
+        "haste rune"
+      ]
+    },
+    {
+      "zh": [
+        "隐身符"
+      ],
+      "en": "invis",
+      "aliases": [
+        "invis",
+        "invisibility rune"
+      ]
+    },
+    {
+      "zh": [
+        "奥数符"
+      ],
+      "en": "arcane rune",
+      "aliases": [
+        "arcane rune"
+      ]
+    },
+    {
+      "zh": [
+        "恢复符"
+      ],
+      "en": "regen rune",
+      "aliases": [
+        "regen rune"
+      ]
+    },
+    {
+      "zh": [
+        "护盾符"
+      ],
+      "en": "shield rune",
+      "aliases": [
+        "shield rune"
+      ]
+    },
+    {
+      "zh": [
+        "莲花池",
+        "大莲花"
+      ],
+      "en": "lotus pool",
+      "aliases": [
+        "lotus pool",
+        "lotus"
+      ]
+    },
+    {
+      "zh": [
+        "双生门",
+        "传送门"
+      ],
+      "en": "twin gate",
+      "aliases": [
+        "twin gate",
+        "gate"
+      ]
+    },
+    {
+      "zh": [
+        "前哨"
+      ],
+      "en": "outpost",
+      "aliases": [
+        "outpost"
+      ]
+    },
+    {
+      "zh": [
+        "观察者",
+        "灯"
+      ],
+      "en": "watcher",
+      "aliases": [
+        "watcher"
+      ]
+    },
+    {
+      "zh": [
+        "插眼",
+        "做视野"
+      ],
+      "en": "ward",
+      "aliases": [
+        "ward",
+        "place wards"
+      ]
+    },
+    {
+      "zh": [
+        "排眼",
+        "反眼"
+      ],
+      "en": "deward",
+      "aliases": [
+        "deward"
+      ]
+    },
+    {
+      "zh": [
+        "拉野"
+      ],
+      "en": "pull creeps",
+      "aliases": [
+        "pull",
+        "pull creeps"
+      ]
+    },
+    {
+      "zh": [
+        "拉双野"
+      ],
+      "en": "double pull",
+      "aliases": [
+        "double pull"
+      ]
+    },
+    {
+      "zh": [
+        "囤野",
+        "拉远古"
+      ],
+      "en": "stack ancients",
+      "aliases": [
+        "stack",
+        "stack ancients"
+      ]
+    },
+    {
+      "zh": [
+        "封野"
+      ],
+      "en": "block camp",
+      "aliases": [
+        "block camp",
+        "block the camp"
+      ]
+    },
+    {
+      "zh": [
+        "控线"
+      ],
+      "en": "control lane equilibrium",
+      "aliases": [
+        "freeze lane",
+        "hold lane",
+        "lane equilibrium"
+      ]
+    },
+    {
+      "zh": [
+        "推线"
+      ],
+      "en": "push the wave",
+      "aliases": [
+        "push wave",
+        "shove wave",
+        "push"
+      ]
+    },
+    {
+      "zh": [
+        "带线"
+      ],
+      "en": "split push",
+      "aliases": [
+        "split push",
+        "push lanes"
+      ]
+    },
+    {
+      "zh": [
+        "上高",
+        "逼高"
+      ],
+      "en": "push high ground",
+      "aliases": [
+        "push hg",
+        "push high ground",
+        "go hg"
+      ]
+    },
+    {
+      "zh": [
+        "守高"
+      ],
+      "en": "defend high ground",
+      "aliases": [
+        "def hg",
+        "defend high ground"
+      ]
+    },
+    {
+      "zh": [
+        "兵营",
+        "破路"
+      ],
+      "en": "racks",
+      "aliases": [
+        "rax",
+        "racks",
+        "barracks"
+      ]
+    },
+    {
+      "zh": [
+        "超级兵"
+      ],
+      "en": "mega creeps",
+      "aliases": [
+        "megas",
+        "mega creeps"
+      ]
+    },
+    {
+      "zh": [
+        "基地",
+        "拆基地",
+        "一波基地"
+      ],
+      "en": "throne",
+      "aliases": [
+        "throne",
+        "ancient",
+        "end"
+      ]
+    },
+    {
+      "zh": [
+        "越塔"
+      ],
+      "en": "dive tower",
+      "aliases": [
+        "dive",
+        "dive tower"
+      ]
+    },
+    {
+      "zh": [
+        "抗塔"
+      ],
+      "en": "tank tower",
+      "aliases": [
+        "tank tower",
+        "tank"
+      ]
+    },
+    {
+      "zh": [
+        "断兵"
+      ],
+      "en": "cut waves",
+      "aliases": [
+        "cut waves",
+        "cut creeps"
+      ]
+    },
+    {
+      "zh": [
+        "卡位"
+      ],
+      "en": "body block",
+      "aliases": [
+        "block",
+        "body block"
+      ]
+    },
+    {
+      "zh": [
+        "断TP",
+        "留控制断TP"
+      ],
+      "en": "cancel TP",
+      "aliases": [
+        "cancel TP",
+        "stop TP"
+      ]
+    },
+    {
+      "zh": [
+        "交TP",
+        "TP了"
+      ],
+      "en": "TPed",
+      "aliases": [
+        "TPed",
+        "used TP"
+      ]
+    },
+    {
+      "zh": [
+        "没TP",
+        "TP冷却"
+      ],
+      "en": "no TP",
+      "aliases": [
+        "no TP",
+        "TP on cd"
+      ]
+    },
+    {
+      "zh": [
+        "大哥",
+        "一号位"
+      ],
+      "en": "carry",
+      "aliases": [
+        "carry",
+        "pos 1"
+      ]
+    },
+    {
+      "zh": [
+        "中单",
+        "二号位"
+      ],
+      "en": "mid",
+      "aliases": [
+        "mid",
+        "pos 2"
+      ]
+    },
+    {
+      "zh": [
+        "劣单",
+        "三号位"
+      ],
+      "en": "offlane",
+      "aliases": [
+        "offlane",
+        "pos 3"
+      ]
+    },
+    {
+      "zh": [
+        "四号位"
+      ],
+      "en": "pos 4",
+      "aliases": [
+        "pos 4",
+        "soft support"
+      ]
+    },
+    {
+      "zh": [
+        "五号位",
+        "酱油",
+        "辅助"
+      ],
+      "en": "support",
+      "aliases": [
+        "pos 5",
+        "support",
+        "supp"
+      ]
+    },
+    {
+      "zh": [
+        "黑洞"
+      ],
+      "en": "Black Hole",
+      "aliases": [
+        "Black Hole",
+        "BH"
+      ]
+    },
+    {
+      "zh": [
+        "猛犸大",
+        "两极反转"
+      ],
+      "en": "RP",
+      "aliases": [
+        "RP",
+        "Reverse Polarity"
+      ]
+    },
+    {
+      "zh": [
+        "潮汐大",
+        "毁灭"
+      ],
+      "en": "Ravage",
+      "aliases": [
+        "Ravage"
+      ]
+    },
+    {
+      "zh": [
+        "虚空大",
+        "罩子",
+        "时间结界"
+      ],
+      "en": "Chrono",
+      "aliases": [
+        "Chrono",
+        "Chronosphere"
+      ]
+    },
+    {
+      "zh": [
+        "无敌斩"
+      ],
+      "en": "Omnislash",
+      "aliases": [
+        "Omnislash",
+        "omni"
+      ]
+    },
+    {
+      "zh": [
+        "末日大"
+      ],
+      "en": "Doom",
+      "aliases": [
+        "Doom"
+      ]
+    },
+    {
+      "zh": [
+        "时间膨胀"
+      ],
+      "en": "Time Dilation",
+      "aliases": [
+        "Time Dilation"
+      ]
+    },
+    {
+      "zh": [
+        "屠夫钩",
+        "钩子"
+      ],
+      "en": "hook",
+      "aliases": [
+        "hook",
+        "Meat Hook"
+      ]
+    },
+    {
+      "zh": [
+        "白牛冲",
+        "暗影冲刺"
+      ],
+      "en": "charge",
+      "aliases": [
+        "charge",
+        "charging"
+      ]
+    },
+    {
+      "zh": [
+        "小Y蛇棒",
+        "蛇棒"
+      ],
+      "en": "Serpent Wards",
+      "aliases": [
+        "wards",
+        "Serpent Wards"
+      ]
+    },
+    {
+      "zh": [
+        "决斗"
+      ],
+      "en": "Duel",
+      "aliases": [
+        "Duel"
+      ]
+    },
+    {
+      "zh": [
+        "噩梦",
+        "睡"
+      ],
+      "en": "Nightmare",
+      "aliases": [
+        "Nightmare"
+      ]
+    },
+    {
+      "zh": [
+        "魔爪",
+        "拉"
+      ],
+      "en": "Fiend's Grip",
+      "aliases": [
+        "Grip",
+        "Fiend's Grip"
+      ]
+    },
+    {
+      "zh": [
+        "冰女大",
+        "极寒领域"
+      ],
+      "en": "Freezing Field",
+      "aliases": [
+        "Freezing Field",
+        "ult"
+      ]
+    },
+    {
+      "zh": [
+        "海象神拳"
+      ],
+      "en": "Walrus Punch",
+      "aliases": [
+        "Walrus Punch",
+        "punch"
+      ]
+    },
+    {
+      "zh": [
+        "雪球"
+      ],
+      "en": "Snowball",
+      "aliases": [
+        "Snowball"
+      ]
+    },
+    {
+      "zh": [
+        "变蛋",
+        "超新星"
+      ],
+      "en": "Egg",
+      "aliases": [
+        "Egg",
+        "Supernova"
+      ]
+    },
+    {
+      "zh": [
+        "墓碑"
+      ],
+      "en": "Tombstone",
+      "aliases": [
+        "Tombstone",
+        "tomb"
+      ]
+    },
+    {
+      "zh": [
+        "薄葬"
+      ],
+      "en": "Shallow Grave",
+      "aliases": [
+        "Grave",
+        "Shallow Grave"
+      ]
+    },
+    {
+      "zh": [
+        "虚妄之诺"
+      ],
+      "en": "False Promise",
+      "aliases": [
+        "False Promise",
+        "ult"
+      ]
+    },
+    {
+      "zh": [
+        "天火",
+        "阳炎冲击"
+      ],
+      "en": "Sun Strike",
+      "aliases": [
+        "Sun Strike",
+        "SS"
+      ]
+    },
+    {
+      "zh": [
+        "吹风磁暴",
+        "EMP"
+      ],
+      "en": "EMP",
+      "aliases": [
+        "EMP"
+      ]
+    },
+    {
+      "zh": [
+        "鬼步"
+      ],
+      "en": "Ghost Walk",
+      "aliases": [
+        "Ghost Walk"
+      ]
+    },
+    {
+      "zh": [
+        "月蚀"
+      ],
+      "en": "Eclipse",
+      "aliases": [
+        "Eclipse"
+      ]
+    },
+    {
+      "zh": [
+        "全局沉默"
+      ],
+      "en": "Global Silence",
+      "aliases": [
+        "Global",
+        "Global Silence"
+      ]
+    },
+    {
+      "zh": [
+        "小黑沉默",
+        "狂风"
+      ],
+      "en": "Gust",
+      "aliases": [
+        "Gust",
+        "silence"
+      ]
+    },
+    {
+      "zh": [
+        "大树大",
+        "疯狂生长"
+      ],
+      "en": "Overgrowth",
+      "aliases": [
+        "Overgrowth",
+        "ult"
+      ]
+    },
+    {
+      "zh": [
+        "猴子大",
+        "并列"
+      ],
+      "en": "Juxtapose",
+      "aliases": [
+        "Juxtapose"
+      ]
+    },
+    {
+      "zh": [
+        "幻象"
+      ],
+      "en": "illusion",
+      "aliases": [
+        "illusion",
+        "illu"
+      ]
+    },
+    {
+      "zh": [
+        "真身"
+      ],
+      "en": "real hero",
+      "aliases": [
+        "real one",
+        "real hero"
+      ]
+    },
+    {
+      "zh": [
+        "狂暴",
+        "魔免"
+      ],
+      "en": "Rage",
+      "aliases": [
+        "Rage",
+        "debuff immunity",
+        "magic immune"
+      ]
+    },
+    {
+      "zh": [
+        "钻",
+        "感染"
+      ],
+      "en": "Infest",
+      "aliases": [
+        "Infest"
+      ]
+    }
+  ],
+  "sea_communication": [
+    {
+      "zh": "暂停一下，队友掉了",
+      "en": "pause pls, teammate dc",
+      "tag": "pause"
+    },
+    {
+      "zh": "稍等，他马上回来",
+      "en": "wait a sec, he's coming back",
+      "tag": "pause"
+    },
+    {
+      "zh": "我有点卡，延迟很高，抱歉",
+      "en": "lagging, high ping sry",
+      "tag": "network"
+    },
+    {
+      "zh": "刚才那波我的锅",
+      "en": "my bad on that fight",
+      "tag": "social"
+    },
+    {
+      "zh": "稳住能赢，别急别浪",
+      "en": "chill we scale, don't throw",
+      "tag": "morale"
+    },
+    {
+      "zh": "打得好兄弟",
+      "en": "wp bro",
+      "tag": "morale"
+    },
+    {
+      "zh": "谢谢辅助买眼",
+      "en": "ty support for wards",
+      "tag": "social"
+    },
+    {
+      "zh": "中路消失了，上路小心",
+      "en": "mid miss, careful top",
+      "tag": "callout"
+    },
+    {
+      "zh": "下路小心，可能开雾来抓了",
+      "en": "care bot, might be smoke gank",
+      "tag": "callout"
+    },
+    {
+      "zh": "别追了，直接拿盾",
+      "en": "stop chasing, just take Roshan",
+      "tag": "objective"
+    },
+    {
+      "zh": "全员别死，留钱买活",
+      "en": "don't die, save for buyback",
+      "tag": "buyback"
+    },
+    {
+      "zh": "先清兵线再上高",
+      "en": "push waves first before going high ground",
+      "tag": "hg"
+    },
+    {
+      "zh": "能直接一波吗？",
+      "en": "can we end?",
+      "tag": "end"
+    },
+    {
+      "zh": "对面没买活，直接拆基地",
+      "en": "they have no buyback, hit throne",
+      "tag": "end"
+    },
+    {
+      "zh": "让我先发育五分钟，别接团",
+      "en": "let me farm 5 mins, avoid fights",
+      "tag": "tempo"
+    },
+    {
+      "zh": "帮我拉一波双野，谢谢",
+      "en": "pls double pull for me, ty",
+      "tag": "lane"
+    },
+    {
+      "zh": "给中路灌个瓶",
+      "en": "refill bottle mid pls",
+      "tag": "lane"
+    },
+    {
+      "zh": "上路能换路吗，这线太难打",
+      "en": "can we swap lanes? top is unplayable",
+      "tag": "lane"
+    },
+    {
+      "zh": "买点粉，对面有隐身",
+      "en": "carry dust, they have invis",
+      "tag": "vision"
+    },
+    {
+      "zh": "没蓝了，我先回泉水",
+      "en": "oom, going back to fountain",
+      "tag": "status"
+    },
+    {
+      "zh": "我有大，可以随时开雾抓人",
+      "en": "ult ready, we can smoke anytime",
+      "tag": "status"
+    },
+    {
+      "zh": "我没大，先别打，等三十秒",
+      "en": "no ult yet, don't fight, wait 30s",
+      "tag": "status"
+    }
+  ],
+  "trap_avoidance_rules": {
+    "开团": {
+      "good": [
+        "engage",
+        "initiate",
+        "fight",
+        "go"
+      ],
+      "forbidden": [
+        "start the band",
+        "open group",
+        "open the group"
+      ]
+    },
+    "大招": {
+      "good": [
+        "ult",
+        "ultimate"
+      ],
+      "forbidden": [
+        "big trick",
+        "big move",
+        "big招"
+      ]
+    },
+    "没有大招/没大": {
+      "good": [
+        "no ult",
+        "ult is on cooldown",
+        "don't have ult"
+      ],
+      "forbidden": [
+        "didn't do anything",
+        "no big trick"
+      ]
+    },
+    "羊刀": {
+      "good": [
+        "hex",
+        "Scythe of Vyse",
+        "Scythe"
+      ],
+      "forbidden": [
+        "sheep knife",
+        "goat knife",
+        "mutton knife"
+      ]
+    },
+    "买活": {
+      "good": [
+        "buyback",
+        "bb"
+      ],
+      "forbidden": [
+        "buy live",
+        "buy life",
+        "buy living"
+      ]
+    },
+    "白牛": {
+      "good": [
+        "Bara",
+        "Spirit Breaker",
+        "SB"
+      ],
+      "forbidden": [
+        "white cow",
+        "white bull"
+      ]
+    },
+    "开雾": {
+      "good": [
+        "smoke",
+        "smoke gank"
+      ],
+      "forbidden": [
+        "open fog",
+        "turn on fog"
+      ]
+    },
+    "闪现": {
+      "good": [
+        "blink",
+        "Blink Dagger"
+      ],
+      "forbidden": [
+        "flash",
+        "omitted"
+      ]
+    },
+    "真眼/假眼": {
+      "good": [
+        "sentry",
+        "obs",
+        "ward"
+      ],
+      "forbidden": [
+        "true eye",
+        "fake eye"
+      ]
+    },
+    "肉山": {
+      "good": [
+        "Roshan",
+        "Rosh"
+      ],
+      "forbidden": [
+        "meat mountain",
+        "flesh mountain"
+      ]
+    },
+    "痛苦魔方/魔方": {
+      "good": [
+        "Tormentor"
+      ],
+      "forbidden": [
+        "Rubik's cube",
+        "magic cube"
+      ]
+    },
+    "小狗": {
+      "good": [
+        "Lifestealer",
+        "LS",
+        "Naix"
+      ],
+      "forbidden": [
+        "puppy",
+        "little dog"
+      ]
+    },
+    "小黑": {
+      "good": [
+        "Drow",
+        "Drow Ranger"
+      ],
+      "forbidden": [
+        "little black"
+      ]
+    },
+    "小鱼/小鱼人": {
+      "good": [
+        "Slark"
+      ],
+      "forbidden": [
+        "little fish",
+        "small fish"
+      ]
+    },
+    "猴子": {
+      "good": [
+        "PL",
+        "Phantom Lancer"
+      ],
+      "forbidden": [
+        "monkey"
+      ]
+    },
+    "蚂蚁": {
+      "good": [
+        "Weaver"
+      ],
+      "forbidden": [
+        "ant"
+      ]
+    },
+    "蜘蛛": {
+      "good": [
+        "Brood",
+        "Broodmother"
+      ],
+      "forbidden": [
+        "spider"
+      ]
+    },
+    "飞机": {
+      "good": [
+        "Gyro",
+        "Gyrocopter"
+      ],
+      "forbidden": [
+        "airplane",
+        "plane"
+      ]
+    },
+    "大树": {
+      "good": [
+        "Treant",
+        "Treant Protector"
+      ],
+      "forbidden": [
+        "big tree"
+      ]
+    },
+    "人马": {
+      "good": [
+        "Centaur",
+        "Centaur Warrunner"
+      ],
+      "forbidden": [
+        "horse",
+        "centaur man"
+      ]
+    },
+    "圣剑": {
+      "good": [
+        "Rapier",
+        "Divine Rapier"
+      ],
+      "forbidden": [
+        "sacred sword",
+        "holy sword"
+      ]
+    },
+    "冰眼": {
+      "good": [
+        "Skadi",
+        "Eye of Skadi"
+      ],
+      "forbidden": [
+        "ice eye"
+      ]
+    },
+    "推推": {
+      "good": [
+        "Force Staff",
+        "force"
+      ],
+      "forbidden": [
+        "push push"
+      ]
+    },
+    "吹风": {
+      "good": [
+        "Eul's",
+        "Eul's Scepter"
+      ],
+      "forbidden": [
+        "blow wind"
+      ]
+    },
+    "狂战": {
+      "good": [
+        "Battle Fury",
+        "BF"
+      ],
+      "forbidden": [
+        "berserker",
+        "crazy battle"
+      ]
+    }
+  }
+}
